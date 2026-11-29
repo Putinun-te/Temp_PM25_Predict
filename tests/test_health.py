@@ -1,6 +1,6 @@
 from datetime import date, datetime
 
-from pm25.health import check_health, render
+from pm25.health import SIGNATURE_PREFIX, check_health, render, signature
 
 TODAY = date(2026, 11, 13)
 DAYS = ("today", "tomorrow", "day2", "day3", "day4", "day5", "day6")
@@ -116,3 +116,29 @@ def test_models_on_an_older_feature_list_are_reported():
     assert len(problems) == 1 and "pm25_h2, temp_c_h2." in problems[0]
     registry["daily"] = {"pm25_h1": new, "pm25_h2": {**new, "promoted_at": "2026-11-12T06:00"}}
     assert check_health(FORECAST, QUALITY, None, TODAY, HOURLY, registry=registry) == []
+
+
+def test_failed_openapi_check_is_reported():
+    assert check_health(FORECAST, QUALITY, None, TODAY, HOURLY, contract="success") == []
+    assert check_health(FORECAST, QUALITY, None, TODAY, HOURLY, contract="skipped") == []
+    problems = check_health(FORECAST, QUALITY, None, TODAY, HOURLY, contract="failure")
+    assert len(problems) == 1 and "OpenAPI description" in problems[0]
+
+
+def test_signature_ignores_numbers_but_not_names():
+    def coverage(held, days):
+        return f"Live accuracy: temp_c tomorrow: the 80 % range held only {held}% of outcomes over the last 30 days ({days} days scored, chance p=0.00{days % 9})."
+
+    assert signature([coverage(44, 16)]) == signature([coverage(47, 17)])
+    assert signature([coverage(44, 16)]) != signature([coverage(44, 16), "The hourly forecast has no hours."])
+    old = "No forecast was published today. The newest forecast is for 2026-11-12, so the daily workflow probably failed."
+    assert signature([old]) == signature([old.replace("2026-11-12", "2026-11-13")])
+    stale = "These daily models were trained on a different feature list from the newest one and are still published: {}."
+    assert signature([stale.format("pm25_h2")]) != signature([stale.format("pm25_h3")])
+    assert signature(["a", "b"]) == signature(["b", "a"])
+
+
+def test_render_carries_the_signature():
+    problems = ["The hourly forecast has no hours."]
+    assert render(problems, TODAY).rstrip().endswith(f"{SIGNATURE_PREFIX}{signature(problems)} -->")
+    assert SIGNATURE_PREFIX not in render([], TODAY)

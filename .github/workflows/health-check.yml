@@ -4,9 +4,11 @@ name: Health check
 # published today, station data is more than two days old, the quality gate
 # failed, the model has fallen behind persistence, or the hourly or station
 # forecasts are missing, an hourly run did not publish, or the live ranges hold
-# too few outcomes, it opens (or updates) a
-# GitHub issue labelled pipeline-health, which emails the repository owner.
-# The issue is closed automatically on the next healthy run.
+# too few outcomes, or the published data no longer matches the API's OpenAPI
+# description, it opens (or updates) a GitHub issue labelled pipeline-health,
+# which emails the repository owner. It comments only when the kinds of problems
+# change, so a known problem does not send an email every run; the run still
+# fails each time. The issue is closed automatically on the next healthy run.
 on:
   workflow_dispatch:
   schedule:
@@ -51,10 +53,24 @@ jobs:
             git worktree add --detach state FETCH_HEAD
           fi
 
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: api/package-lock.json
+
+      - name: Check the published data against the OpenAPI description
+        id: contract
+        continue-on-error: true
+        working-directory: api
+        run: |
+          npm ci
+          npm run check:live
+
       - name: Check health
         id: health
         continue-on-error: true
-        run: python -m pm25 health --output health.md
+        run: python -m pm25 health --output health.md --contract "${{ steps.contract.outcome }}"
 
       - name: Open or update the alert issue
         if: ${{ steps.health.outcome == 'failure' }}
@@ -63,7 +79,15 @@ jobs:
           gh label create "$LABEL" --color B60205 --description "Automatic pipeline alert" --force
           number=$(gh issue list --label "$LABEL" --state open --json number --jq '.[0].number')
           if [ -n "$number" ]; then
-            gh issue comment "$number" --body-file health.md
+            # The newest comment (or the issue itself) holds the last reported signature.
+            last=$(gh issue view "$number" --json body,comments \
+              --jq '([.body] + [.comments[].body]) | last' | grep -o 'health-signature: [0-9a-f]*' || true)
+            now=$(grep -o 'health-signature: [0-9a-f]*' health.md || true)
+            if [ -n "$now" ] && [ "$last" = "$now" ]; then
+              echo "Same problems as the last report on issue #$number; no new comment." | tee -a "$GITHUB_STEP_SUMMARY"
+            else
+              gh issue comment "$number" --body-file health.md
+            fi
           else
             gh issue create --title "Pipeline health alert" --label "$LABEL" --body-file health.md
           fi

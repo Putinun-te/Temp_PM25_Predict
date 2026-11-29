@@ -3,12 +3,17 @@
 Runs after the daily forecast, on the saved data branch. A failed daily run,
 stale station data, a failed quality gate, a model that has fallen behind
 persistence, a missing hourly forecast, missing station forecasts or an Azure
-SQL load that did not bring in today's runs each produce a problem. The workflow turns problems into a GitHub
-issue, which emails the repository owner.
+SQL load that did not bring in today's runs each produce a problem, as does
+published data that no longer matches the API's OpenAPI description. The
+workflow turns problems into a GitHub issue, which emails the repository owner.
+It comments again only when the set of problems changes (see `signature`), so a
+known problem that lasts for weeks does not send an email every run.
 """
 
 from __future__ import annotations
 
+import hashlib
+import re
 from datetime import date, datetime, time
 from typing import Any
 
@@ -19,6 +24,9 @@ MAX_DATA_AGE_DAYS = 2
 HOURLY_DEADLINES = ((time(20, 30), 16, "evening"), (time(14, 30), 9, "afternoon"))
 MORNING_KNOWN_HOUR = 3
 STATION_DAYS = ("today", "tomorrow", "day2", "day3", "day4", "day5", "day6")
+# Numbers, dates and times that are not part of a name such as pm25_h2.
+_NUMBER = re.compile(r"(?<![A-Za-z_\d])\d+(?:[.:\-T]\d+)*%?")
+SIGNATURE_PREFIX = "<!-- health-signature: "
 
 
 def check_health(
@@ -30,11 +38,14 @@ def check_health(
     sql_load: dict[str, Any] | None = None,
     now: datetime | None = None,
     registry: dict[str, Any] | None = None,
+    contract: str | None = None,
 ) -> list[str]:
     """Return a list of problems in plain English. An empty list means healthy.
 
     `now` is the Bangkok time of the check, which sets the hourly run that
     should have published by then. Without it only the morning run is expected.
+    `contract` is the outcome of the OpenAPI check of the published data
+    ("success", "failure" or None when it did not run).
     """
     problems: list[str] = []
     if forecast is None:
@@ -65,7 +76,22 @@ def check_health(
         problems.append("Data quality checks failed: " + "; ".join(failed or ["see the report"]) + ".")
     if accuracy:
         problems.extend(f"Live accuracy: {alert}." for alert in accuracy.get("alerts", []))
+    if contract == "failure":
+        problems.append(
+            "The published data no longer matches the OpenAPI description (/api/openapi.json), so clients "
+            "built from it may break. See the OpenAPI step of the health check run."
+        )
     return problems
+
+
+def signature(problems: list[str]) -> str:
+    """Return a short key for the kinds of problems, ignoring the numbers in them.
+
+    A coverage that moves from 44 % to 47 % keeps the key; a new problem, a
+    resolved one or another model name changes it.
+    """
+    kinds = sorted({_NUMBER.sub("#", problem) for problem in problems})
+    return hashlib.sha256("\n".join(kinds).encode()).hexdigest()[:12]
 
 
 def _station_problems(stations: list[dict[str, Any]]) -> list[str]:
@@ -161,4 +187,5 @@ def render(problems: list[str], today: date) -> str:
         return f"Pipeline healthy on {today}."
     lines = [f"Pipeline health check found {len(problems)} problem(s) on {today}:", ""]
     lines += [f"- {problem}" for problem in problems]
+    lines += ["", f"{SIGNATURE_PREFIX}{signature(problems)} -->"]
     return "\n".join(lines) + "\n"

@@ -617,6 +617,7 @@ def _health(args: argparse.Namespace, config: Config) -> int:
         _read_json(gold / SQL_LOAD_FILENAME),
         pd.Timestamp.now(tz=TIMEZONE).tz_localize(None).to_pydatetime(),
         _read_json(config.models_dir / REGISTRY_FILENAME),
+        args.contract,
     )
     text = render(problems, _as_of().date())
     if args.output:
@@ -803,6 +804,11 @@ def main(argv: list[str] | None = None) -> int:
     )
     health = commands.add_parser("health", help="check that today's outputs are fresh")
     health.add_argument("--output", help="also write the result as Markdown to this file")
+    health.add_argument(
+        "--contract",
+        choices=("success", "failure", "skipped", "cancelled"),
+        help="outcome of the OpenAPI check of the published data",
+    )
     health.set_defaults(handler=_health)
     weekly = commands.add_parser("weekly", help="summarise the last seven days as Markdown")
     weekly.add_argument("--output", help="also write the summary to this file")

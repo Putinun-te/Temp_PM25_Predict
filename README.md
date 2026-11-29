@@ -16,7 +16,7 @@ Every job reads the `data` branch, adds to it and writes it back as a single com
 |---|---|---|
 | 07:17 | Daily forecast | Fetches missing hours, checks data quality, retrains weekly, forecasts, scores past forecasts, loads Azure SQL |
 | 10:00 | Power BI refresh | Imports the views from Azure SQL |
-| 10:37 | Health check | Opens a GitHub issue if any output is missing or stale |
+| 10:37 | Health check | Opens a GitHub issue if any output is missing or stale, or the published JSON no longer matches the OpenAPI description; comments again only when the kinds of problems change |
 | 13:03 | Hourly update | Repeats the hourly forecast with station hours up to 09:00, adds TMD values the morning missed |
 | 14:37 | Health check | Also checks that the afternoon hourly update used hours up to 09:00 |
 | 19:03 | Hourly update | Repeats it again with hours up to 16:00 |
@@ -77,7 +77,7 @@ Base URL: https://func-pm25-api-d0b8.azurewebsites.net/api
 | `/accuracy` | Live accuracy over 7, 30 and 90 days |
 | `/stations` | Daily values per reference station for the last 14 days |
 
-Ranges default to the last 30 days and can cover at most 400 days. Bad parameters return 400 with a message. Responses may gain fields; the description lists the ones clients can rely on. `.github/workflows/deploy-api.yml` tests, builds and deploys on every change to `api/`. Before deploying it checks the published JSON files against the description (`npm run check:live` in `api/`), so a pipeline change that breaks the contract stops the deploy. After Azure ends, the same JSON stays available directly from the `data` branch on raw.githubusercontent.com.
+Ranges default to the last 30 days and can cover at most 400 days. Bad parameters return 400 with a message. Responses may gain fields; the description lists the ones clients can rely on. `.github/workflows/deploy-api.yml` tests, builds and deploys on every change to `api/`. Before deploying it checks the published JSON files against the description (`npm run check:live` in `api/`), so a pipeline change that breaks the contract stops the deploy. The health check runs the same check three times a day, so a pipeline change that breaks it is reported even when the API itself did not change. After Azure ends, the same JSON stays available directly from the `data` branch on raw.githubusercontent.com.
 
 ## Azure resources
 
