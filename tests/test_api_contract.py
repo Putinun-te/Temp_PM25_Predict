@@ -1,0 +1,111 @@
+"""The pipeline's JSON outputs match the API's OpenAPI description.
+
+api/openapi.json is a copy of the description the API serves (its TypeScript
+tests keep the copy in step). Checking the outputs here catches a change that
+would break API clients in the pull request, before the data branch changes.
+"""
+
+import json
+from pathlib import Path
+
+import pandas as pd
+import pytest
+from jsonschema import Draft202012Validator
+
+from pm25.features import EXOGENOUS_COLUMNS, TARGETS
+from pm25.ingest import OpenAQSensor
+from pm25.monitor import summarize
+from pm25.predict import build_forecast
+from pm25.station_model import forecast_stations, merge_pm10
+from pm25.stations import station_days
+
+SPEC = json.loads((Path(__file__).parents[1] / "api" / "openapi.json").read_text(encoding="utf-8"))
+AS_OF = pd.Timestamp("2026-11-13")
+NOW = "2026-11-13T07:17:00+07:00"
+
+
+def errors(schema: str, document: object) -> list[str]:
+    validator = Draft202012Validator(
+        {"$ref": f"#/components/schemas/{schema}", "components": SPEC["components"]}
+    )
+    return [f"{'/'.join(map(str, error.absolute_path))}: {error.message}" for error in validator.iter_errors(document)]
+
+
+def city_inputs():
+    index = pd.date_range("2024-01-01", AS_OF - pd.Timedelta(days=1), freq="D", name="date")
+    targets = pd.DataFrame({"pm25": 20.0, "pm10": 30.0}, index=index)
+    exogenous = pd.DataFrame({name: 1.0 for name in EXOGENOUS_COLUMNS}, index=index)
+    return targets, exogenous
+
+
+def registry():
+    return {
+        "daily": {f"{t}_h{h}": {"method": "persistence", "residual_q80": 5.0} for t in TARGETS for h in range(1, 8)},
+        "monthly": {f"{t}_m{m}": {"method": "climatology", "residual_q80": 4.0} for t in TARGETS for m in (2, 3, 4)},
+    }
+
+
+def station_forecast(target: str, locations: list[int]):
+    targets, exogenous = city_inputs()
+    stations = pd.DataFrame({location: 20.0 + i for i, location in enumerate(locations)}, index=targets.index)
+    entries = {f"{target}_h{h}": {"method": "persistence", "residual_q80": 5.0} for h in range(1, 8)}
+    return forecast_stations(stations, targets, exogenous, entries, Path("unused"), AS_OF, {}, target)
+
+
+def test_forecast_document_matches_the_description(tmp_path):
+    targets, exogenous = city_inputs()
+    forecast = build_forecast(targets, exogenous, registry(), tmp_path, AS_OF, NOW)
+    forecast["station_forecasts"] = merge_pm10(station_forecast("pm25", [701, 906]), station_forecast("pm10", [906]))
+    assert errors("Forecast", forecast) == []
+    assert "pm10" in forecast["station_forecasts"][1]["today"]
+
+
+def test_a_station_with_pm10_but_no_pm25_day_still_matches():
+    # merge_pm10 can add a day the PM2.5 forecast lacks.
+    merged = merge_pm10([{"location_id": 906}], [{"location_id": 906, "today": {"pm10": 44.0}}])
+    assert errors("Forecast", {
+        "as_of": "2026-11-13", "latest_data_date": "2026-11-12", "daily": [], "monthly": [], "station_forecasts": merged,
+    }) == []
+
+
+def test_accuracy_summary_matches_the_description():
+    days = pd.date_range("2026-10-01", periods=40, freq="D")
+    scored = pd.DataFrame(
+        {
+            "as_of": [(d - pd.Timedelta(days=1)).date().isoformat() for d in days],
+            "period": [d.date().isoformat() for d in days],
+            "label": "tomorrow",
+            "target": "pm25",
+            "source": "forecast",
+            "method": "random_forest",
+            "forecast": 20.0,
+            "low": 15.0,
+            "high": 25.0,
+            "actual": 21.0,
+            "persistence": 22.0,
+            "abs_error": 1.0,
+            "persistence_abs_error": 1.0,
+            "in_range": True,
+        }
+    )
+    assert errors("Accuracy", summarize(scored, NOW)) == []
+
+
+def test_station_days_match_the_description():
+    start = pd.Timestamp("2026-11-12", tz="Asia/Bangkok").tz_convert("UTC")
+    openaq = pd.DataFrame(
+        {"time": pd.date_range(start, periods=24, freq="h"), "sensor_id": 1, "parameter": "pm25", "value": 20.0}
+    )
+    stations = station_days(openaq, AS_OF, NOW, (OpenAQSensor(1, "pm25", 5545),), days=2)
+    assert errors("Stations", stations) == []
+
+
+@pytest.mark.parametrize(
+    ("schema", "document"),
+    [
+        ("Forecast", {"as_of": "2026-11-13"}),
+        ("Stations", {"dates": ["13 Nov"], "stations": []}),
+    ],
+)
+def test_a_broken_document_is_caught(schema, document):
+    assert errors(schema, document) != []

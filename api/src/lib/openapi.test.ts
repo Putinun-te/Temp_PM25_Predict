@@ -1,3 +1,4 @@
+import { readFileSync, writeFileSync } from "node:fs";
 import { Ajv2020 } from "ajv/dist/2020.js";
 import { describe, expect, it } from "vitest";
 import { ENDPOINTS, SPEC } from "./openapi";
@@ -12,7 +13,16 @@ function errors(schema: string, body: unknown): string[] {
   return validate(body) ? [] : (validate.errors ?? []).slice(0, 5).map((e) => `${e.instancePath} ${e.message}`);
 }
 
+// The Python tests read this copy to check the pipeline's outputs against the same schemas.
+const SAVED = new URL("../../openapi.json", import.meta.url);
+const SAVED_TEXT = JSON.stringify(SPEC, null, 2) + "\n";
+
 describe("OpenAPI description", () => {
+  it("matches the saved copy in api/openapi.json (npm run spec rewrites it)", () => {
+    if (process.env.UPDATE_SPEC === "1") writeFileSync(SAVED, SAVED_TEXT);
+    expect(readFileSync(SAVED, "utf8")).toBe(SAVED_TEXT);
+  });
+
   it("describes every endpoint the help lists, and no others", () => {
     const listed = Object.keys(ENDPOINTS).map((path) => path.split("?")[0]).concat("/api/help").sort();
     expect(Object.keys(SPEC.paths).sort()).toEqual(listed);

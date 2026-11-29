@@ -1,0 +1,1466 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Bangkok PM2.5 forecast API",
+    "version": "1.0.0",
+    "description": "Read-only, public API over the forecast data branch. Times are Bangkok time. Ranges default to the last 30 days and can cover at most 400 days. Responses may hold more fields than listed here."
+  },
+  "servers": [
+    {
+      "url": "/"
+    }
+  ],
+  "paths": {
+    "/api/help": {
+      "get": {
+        "summary": "List of endpoints",
+        "responses": {
+          "200": {
+            "description": "Endpoint list",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Help"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "502": {
+            "description": "The data source is unavailable; try again later",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/openapi.json": {
+      "get": {
+        "summary": "This description",
+        "responses": {
+          "200": {
+            "description": "OpenAPI document"
+          }
+        }
+      }
+    },
+    "/api/forecast": {
+      "get": {
+        "summary": "Latest forecast",
+        "description": "The next seven days, the next three months, and each station for the same seven days.",
+        "responses": {
+          "200": {
+            "description": "Latest forecast",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Forecast"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "502": {
+            "description": "The data source is unavailable; try again later",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/measured": {
+      "get": {
+        "summary": "Measured Bangkok daily values",
+        "parameters": [
+          {
+            "name": "target",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "pm25",
+                "pm10",
+                "temp_c",
+                "rh_pct"
+              ],
+              "default": "pm25"
+            }
+          },
+          {
+            "name": "from",
+            "in": "query",
+            "description": "First date, YYYY-MM-DD. Default: 29 days before `to`.",
+            "schema": {
+              "type": "string",
+              "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+            }
+          },
+          {
+            "name": "to",
+            "in": "query",
+            "description": "Last date, YYYY-MM-DD. Default: the newest date with data.",
+            "schema": {
+              "type": "string",
+              "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Daily values; a day without data has value null",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Measured"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "A bad parameter",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "502": {
+            "description": "The data source is unavailable; try again later",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/forecasts": {
+      "get": {
+        "summary": "Every published daily forecast in a range of target dates",
+        "parameters": [
+          {
+            "name": "target",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "pm25",
+                "pm10",
+                "temp_c",
+                "rh_pct"
+              ],
+              "default": "pm25"
+            }
+          },
+          {
+            "name": "from",
+            "in": "query",
+            "description": "First date, YYYY-MM-DD. Default: 29 days before `to`.",
+            "schema": {
+              "type": "string",
+              "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+            }
+          },
+          {
+            "name": "to",
+            "in": "query",
+            "description": "Last date, YYYY-MM-DD. Default: the newest date with data.",
+            "schema": {
+              "type": "string",
+              "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+            }
+          },
+          {
+            "name": "label",
+            "in": "query",
+            "description": "One horizon only",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "today",
+                "tomorrow",
+                "day2",
+                "day3",
+                "day4",
+                "day5",
+                "day6"
+              ]
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Published forecasts",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Forecasts"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "A bad parameter",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "502": {
+            "description": "The data source is unavailable; try again later",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/hourly": {
+      "get": {
+        "summary": "Hourly PM2.5 and PM10 forecast to 23:00 tomorrow",
+        "responses": {
+          "200": {
+            "description": "Hourly forecast",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Hourly"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "502": {
+            "description": "The data source is unavailable; try again later",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/accuracy": {
+      "get": {
+        "summary": "Live accuracy over 7, 30 and 90 days",
+        "responses": {
+          "200": {
+            "description": "Live accuracy",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Accuracy"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "502": {
+            "description": "The data source is unavailable; try again later",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/stations": {
+      "get": {
+        "summary": "Daily values per reference station, last 14 days",
+        "responses": {
+          "200": {
+            "description": "Station values",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Stations"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "502": {
+            "description": "The data source is unavailable; try again later",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "Error": {
+        "type": "object",
+        "required": [
+          "error"
+        ],
+        "properties": {
+          "error": {
+            "type": "string"
+          }
+        }
+      },
+      "Help": {
+        "type": "object",
+        "required": [
+          "name",
+          "endpoints"
+        ],
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "source": {
+            "type": "string"
+          },
+          "note": {
+            "type": "string"
+          },
+          "endpoints": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "string"
+            }
+          }
+        }
+      },
+      "DailyForecast": {
+        "type": "object",
+        "required": [
+          "date",
+          "label",
+          "horizon_days"
+        ],
+        "properties": {
+          "date": {
+            "type": "string",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+          },
+          "label": {
+            "type": "string",
+            "enum": [
+              "today",
+              "tomorrow",
+              "day2",
+              "day3",
+              "day4",
+              "day5",
+              "day6"
+            ]
+          },
+          "horizon_days": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "pm25": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "description": "Forecast value"
+          },
+          "pm25_low": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "description": "Low end of the 80 % range"
+          },
+          "pm25_high": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "description": "High end of the 80 % range"
+          },
+          "pm25_method": {
+            "type": "string",
+            "description": "Method that made the forecast"
+          },
+          "pm10": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "description": "Forecast value"
+          },
+          "pm10_low": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "description": "Low end of the 80 % range"
+          },
+          "pm10_high": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "description": "High end of the 80 % range"
+          },
+          "pm10_method": {
+            "type": "string",
+            "description": "Method that made the forecast"
+          },
+          "temp_c": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "description": "Forecast value"
+          },
+          "temp_c_low": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "description": "Low end of the 80 % range"
+          },
+          "temp_c_high": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "description": "High end of the 80 % range"
+          },
+          "temp_c_method": {
+            "type": "string",
+            "description": "Method that made the forecast"
+          },
+          "rh_pct": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "description": "Forecast value"
+          },
+          "rh_pct_low": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "description": "Low end of the 80 % range"
+          },
+          "rh_pct_high": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "description": "High end of the 80 % range"
+          },
+          "rh_pct_method": {
+            "type": "string",
+            "description": "Method that made the forecast"
+          },
+          "pm25_p_above_standard": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "pm25_p_above": {
+            "type": [
+              "array",
+              "null"
+            ],
+            "description": "Chance that the value is above each threshold",
+            "items": {
+              "type": "object",
+              "required": [
+                "threshold",
+                "p"
+              ],
+              "properties": {
+                "threshold": {
+                  "type": "number"
+                },
+                "p": {
+                  "type": [
+                    "number",
+                    "null"
+                  ],
+                  "minimum": 0,
+                  "maximum": 1
+                }
+              }
+            }
+          },
+          "pm10_p_above_standard": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "pm10_p_above": {
+            "type": [
+              "array",
+              "null"
+            ],
+            "description": "Chance that the value is above each threshold",
+            "items": {
+              "type": "object",
+              "required": [
+                "threshold",
+                "p"
+              ],
+              "properties": {
+                "threshold": {
+                  "type": "number"
+                },
+                "p": {
+                  "type": [
+                    "number",
+                    "null"
+                  ],
+                  "minimum": 0,
+                  "maximum": 1
+                }
+              }
+            }
+          },
+          "temp_c_model": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "description": "Model forecast before the bias correction"
+          },
+          "temp_c_bias": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "description": "Half the mean error of the last 30 scored days, added to the model forecast"
+          },
+          "tmd_temp_c": {
+            "type": "number",
+            "description": "Thai Meteorological Department forecast, for reference"
+          },
+          "tmd_temp_c_min": {
+            "type": "number"
+          },
+          "tmd_temp_c_max": {
+            "type": "number"
+          },
+          "tmd_rh_pct": {
+            "type": "number"
+          }
+        }
+      },
+      "MonthlyForecast": {
+        "type": "object",
+        "required": [
+          "month",
+          "months_ahead"
+        ],
+        "properties": {
+          "month": {
+            "type": "string",
+            "pattern": "^\\d{4}-\\d{2}$"
+          },
+          "months_ahead": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "pm25": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "description": "Forecast value"
+          },
+          "pm25_low": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "description": "Low end of the 80 % range"
+          },
+          "pm25_high": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "description": "High end of the 80 % range"
+          },
+          "pm25_method": {
+            "type": "string",
+            "description": "Method that made the forecast"
+          },
+          "pm10": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "description": "Forecast value"
+          },
+          "pm10_low": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "description": "Low end of the 80 % range"
+          },
+          "pm10_high": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "description": "High end of the 80 % range"
+          },
+          "pm10_method": {
+            "type": "string",
+            "description": "Method that made the forecast"
+          },
+          "temp_c": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "description": "Forecast value"
+          },
+          "temp_c_low": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "description": "Low end of the 80 % range"
+          },
+          "temp_c_high": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "description": "High end of the 80 % range"
+          },
+          "temp_c_method": {
+            "type": "string",
+            "description": "Method that made the forecast"
+          },
+          "rh_pct": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "description": "Forecast value"
+          },
+          "rh_pct_low": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "description": "Low end of the 80 % range"
+          },
+          "rh_pct_high": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "description": "High end of the 80 % range"
+          },
+          "rh_pct_method": {
+            "type": "string",
+            "description": "Method that made the forecast"
+          }
+        }
+      },
+      "StationDay": {
+        "type": "object",
+        "required": [
+          "pm25"
+        ],
+        "properties": {
+          "pm25": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "low": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "high": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "method": {
+            "type": "string"
+          },
+          "p_above_standard": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "p_above": {
+            "type": [
+              "array",
+              "null"
+            ],
+            "description": "Chance that the value is above each threshold",
+            "items": {
+              "type": "object",
+              "required": [
+                "threshold",
+                "p"
+              ],
+              "properties": {
+                "threshold": {
+                  "type": "number"
+                },
+                "p": {
+                  "type": [
+                    "number",
+                    "null"
+                  ],
+                  "minimum": 0,
+                  "maximum": 1
+                }
+              }
+            }
+          },
+          "pm10": {
+            "$ref": "#/components/schemas/StationPm10",
+            "description": "Only at stations that measure PM10"
+          }
+        }
+      },
+      "StationPm10": {
+        "type": "object",
+        "required": [
+          "pm10"
+        ],
+        "properties": {
+          "pm10": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "low": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "high": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "method": {
+            "type": "string"
+          },
+          "p_above_standard": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "p_above": {
+            "type": [
+              "array",
+              "null"
+            ],
+            "description": "Chance that the value is above each threshold",
+            "items": {
+              "type": "object",
+              "required": [
+                "threshold",
+                "p"
+              ],
+              "properties": {
+                "threshold": {
+                  "type": "number"
+                },
+                "p": {
+                  "type": [
+                    "number",
+                    "null"
+                  ],
+                  "minimum": 0,
+                  "maximum": 1
+                }
+              }
+            }
+          }
+        }
+      },
+      "Forecast": {
+        "type": "object",
+        "required": [
+          "as_of",
+          "latest_data_date",
+          "daily",
+          "monthly",
+          "station_forecasts"
+        ],
+        "properties": {
+          "schema_version": {
+            "type": "integer"
+          },
+          "generated_at": {
+            "type": "string"
+          },
+          "as_of": {
+            "type": "string",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+          },
+          "latest_data_date": {
+            "type": "string",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+          },
+          "data_age_days": {
+            "type": "integer"
+          },
+          "status": {
+            "type": "string"
+          },
+          "units": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "string"
+            }
+          },
+          "daily": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/DailyForecast"
+            }
+          },
+          "monthly": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/MonthlyForecast"
+            }
+          },
+          "gistda": {
+            "type": "object",
+            "properties": {
+              "source": {
+                "type": "string"
+              },
+              "observed_at": {
+                "type": "string"
+              },
+              "pm25_hourly": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "pm25_24h_mean": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              }
+            }
+          },
+          "station_forecasts": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "location_id"
+              ],
+              "properties": {
+                "location_id": {
+                  "type": "integer"
+                },
+                "today": {
+                  "$ref": "#/components/schemas/StationDay"
+                },
+                "tomorrow": {
+                  "$ref": "#/components/schemas/StationDay"
+                },
+                "day2": {
+                  "$ref": "#/components/schemas/StationDay"
+                },
+                "day3": {
+                  "$ref": "#/components/schemas/StationDay"
+                },
+                "day4": {
+                  "$ref": "#/components/schemas/StationDay"
+                },
+                "day5": {
+                  "$ref": "#/components/schemas/StationDay"
+                },
+                "day6": {
+                  "$ref": "#/components/schemas/StationDay"
+                }
+              }
+            }
+          }
+        }
+      },
+      "Measured": {
+        "type": "object",
+        "required": [
+          "target",
+          "from",
+          "to",
+          "values"
+        ],
+        "properties": {
+          "target": {
+            "type": "string",
+            "enum": [
+              "pm25",
+              "pm10",
+              "temp_c",
+              "rh_pct"
+            ]
+          },
+          "from": {
+            "type": "string",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+          },
+          "to": {
+            "type": "string",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+          },
+          "values": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "date",
+                "value"
+              ],
+              "properties": {
+                "date": {
+                  "type": "string",
+                  "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+                },
+                "value": {
+                  "type": [
+                    "number",
+                    "null"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      },
+      "Forecasts": {
+        "type": "object",
+        "required": [
+          "target",
+          "label",
+          "from",
+          "to",
+          "forecasts"
+        ],
+        "properties": {
+          "target": {
+            "type": "string",
+            "enum": [
+              "pm25",
+              "pm10",
+              "temp_c",
+              "rh_pct"
+            ]
+          },
+          "label": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              "today",
+              "tomorrow",
+              "day2",
+              "day3",
+              "day4",
+              "day5",
+              "day6",
+              null
+            ]
+          },
+          "from": {
+            "type": "string",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+          },
+          "to": {
+            "type": "string",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+          },
+          "forecasts": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "issued",
+                "date",
+                "label",
+                "value",
+                "low",
+                "high",
+                "method"
+              ],
+              "properties": {
+                "issued": {
+                  "type": "string",
+                  "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+                },
+                "date": {
+                  "type": "string",
+                  "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+                },
+                "label": {
+                  "type": "string",
+                  "enum": [
+                    "today",
+                    "tomorrow",
+                    "day2",
+                    "day3",
+                    "day4",
+                    "day5",
+                    "day6"
+                  ]
+                },
+                "value": {
+                  "type": [
+                    "number",
+                    "null"
+                  ]
+                },
+                "low": {
+                  "type": [
+                    "number",
+                    "null"
+                  ]
+                },
+                "high": {
+                  "type": [
+                    "number",
+                    "null"
+                  ]
+                },
+                "method": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      },
+      "Hourly": {
+        "type": "object",
+        "required": [
+          "as_of",
+          "inputs_through",
+          "hours"
+        ],
+        "properties": {
+          "generated_at": {
+            "type": "string"
+          },
+          "as_of": {
+            "type": "string",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+          },
+          "timezone": {
+            "type": "string"
+          },
+          "unit": {
+            "type": "string"
+          },
+          "method": {
+            "type": "string"
+          },
+          "pm10_method": {
+            "type": "string"
+          },
+          "inputs_through": {
+            "type": "string",
+            "description": "Newest measured hour the forecast uses"
+          },
+          "measured": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "time"
+              ],
+              "properties": {
+                "time": {
+                  "type": "string"
+                },
+                "pm25": {
+                  "type": [
+                    "number",
+                    "null"
+                  ]
+                },
+                "pm10": {
+                  "type": [
+                    "number",
+                    "null"
+                  ]
+                }
+              }
+            }
+          },
+          "hours": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "time",
+                "pm25"
+              ],
+              "properties": {
+                "time": {
+                  "type": "string"
+                },
+                "day": {
+                  "type": "string"
+                },
+                "pm25": {
+                  "type": [
+                    "number",
+                    "null"
+                  ]
+                },
+                "low": {
+                  "type": [
+                    "number",
+                    "null"
+                  ]
+                },
+                "high": {
+                  "type": [
+                    "number",
+                    "null"
+                  ]
+                },
+                "p_above": {
+                  "type": [
+                    "array",
+                    "null"
+                  ],
+                  "description": "Chance that the value is above each threshold",
+                  "items": {
+                    "type": "object",
+                    "required": [
+                      "threshold",
+                      "p"
+                    ],
+                    "properties": {
+                      "threshold": {
+                        "type": "number"
+                      },
+                      "p": {
+                        "type": [
+                          "number",
+                          "null"
+                        ],
+                        "minimum": 0,
+                        "maximum": 1
+                      }
+                    }
+                  }
+                },
+                "pm10": {
+                  "type": [
+                    "number",
+                    "null"
+                  ]
+                },
+                "pm10_low": {
+                  "type": [
+                    "number",
+                    "null"
+                  ]
+                },
+                "pm10_high": {
+                  "type": [
+                    "number",
+                    "null"
+                  ]
+                },
+                "pm10_p_above": {
+                  "type": [
+                    "array",
+                    "null"
+                  ],
+                  "description": "Chance that the value is above each threshold",
+                  "items": {
+                    "type": "object",
+                    "required": [
+                      "threshold",
+                      "p"
+                    ],
+                    "properties": {
+                      "threshold": {
+                        "type": "number"
+                      },
+                      "p": {
+                        "type": [
+                          "number",
+                          "null"
+                        ],
+                        "minimum": 0,
+                        "maximum": 1
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "Accuracy": {
+        "type": "object",
+        "required": [
+          "latest_scored",
+          "rows",
+          "alerts"
+        ],
+        "properties": {
+          "generated_at": {
+            "type": "string"
+          },
+          "latest_scored": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "windows": {
+            "type": "array",
+            "items": {
+              "type": "integer"
+            }
+          },
+          "rows": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "target",
+                "label",
+                "window_days",
+                "n"
+              ],
+              "properties": {
+                "target": {
+                  "type": "string",
+                  "enum": [
+                    "pm25",
+                    "pm10",
+                    "temp_c",
+                    "rh_pct"
+                  ]
+                },
+                "label": {
+                  "type": "string"
+                },
+                "source": {
+                  "type": "string"
+                },
+                "window_days": {
+                  "type": "integer"
+                },
+                "n": {
+                  "type": "integer"
+                },
+                "mae": {
+                  "type": [
+                    "number",
+                    "null"
+                  ]
+                },
+                "persistence_mae": {
+                  "type": [
+                    "number",
+                    "null"
+                  ]
+                },
+                "skill_vs_persistence": {
+                  "type": [
+                    "number",
+                    "null"
+                  ]
+                },
+                "coverage": {
+                  "type": [
+                    "number",
+                    "null"
+                  ]
+                }
+              }
+            }
+          },
+          "alerts": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      },
+      "Stations": {
+        "type": "object",
+        "required": [
+          "dates",
+          "stations"
+        ],
+        "properties": {
+          "generated_at": {
+            "type": "string"
+          },
+          "dates": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+            }
+          },
+          "stations": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "location_id",
+                "name",
+                "latitude",
+                "longitude"
+              ],
+              "properties": {
+                "location_id": {
+                  "type": "integer"
+                },
+                "name": {
+                  "type": "string"
+                },
+                "locality": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "latitude": {
+                  "type": "number"
+                },
+                "longitude": {
+                  "type": "number"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

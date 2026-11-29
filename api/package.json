@@ -10,7 +10,8 @@
     "build": "tsc",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
-    "check:live": "CHECK_LIVE=1 vitest run src/lib/openapi.test.ts"
+    "check:live": "CHECK_LIVE=1 vitest run src/lib/openapi.test.ts",
+    "spec": "UPDATE_SPEC=1 vitest run src/lib/openapi.test.ts"
   },
   "dependencies": {
     "@azure/functions": "4.17.0"

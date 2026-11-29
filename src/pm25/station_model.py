@@ -215,11 +215,15 @@ def forecast_stations(
 
 
 def merge_pm10(stations: list[dict[str, Any]], pm10: list[dict[str, Any]]) -> list[dict[str, Any]]:
-    """Add each station's PM10 forecast under `pm10` of its daily entries."""
+    """Add each station's PM10 forecast under `pm10` of its daily entries.
+
+    A day without a PM2.5 forecast gets `pm25: null`, so every day has the
+    field the API description requires.
+    """
     by_location = {item["location_id"]: item for item in pm10}
     for station in stations:
         extra = by_location.get(station["location_id"], {})
         for label in LABELS.values():
             if label in extra:
-                station.setdefault(label, {})["pm10"] = extra[label]
+                station.setdefault(label, {"pm25": None})["pm10"] = extra[label]
     return stations
