@@ -1,0 +1,41 @@
+# Project summary: Bangkok air quality forecast
+
+A one-page overview for a portfolio or internship application. The full results are in [results.md](results.md) and the model card in the [README](../README.md).
+
+**Repository:** https://github.com/Putinun-te/Temp_PM25_Predict
+
+## In one paragraph
+
+An automated pipeline that forecasts PM2.5, PM10, temperature and humidity for Bangkok from public data, seven days ahead (daily, city-wide and for 20 stations) and hour by hour to the end of tomorrow. It publishes a range and the chance of exceeding the Thai PM2.5 standard with every forecast, and scores every published forecast against what was measured. GitHub Actions runs everything; there is no server to maintain. A dashboard, a JSON API with an OpenAPI description and a Power BI report read the results.
+
+## Results
+
+- The model cuts the error of the best simple rule by 10 to 30 %. For example, PM2.5 tomorrow: 4.28 µg/m³ mean absolute error against 5.29 for "same as yesterday", out of sample.
+- A forecast slot publishes a model only if it beats every simple rule by 1 % over all test folds and over the newest 90 days; otherwise it publishes the rule.
+- Ranges meant to hold 80 % of outcomes are checked on held-out data, and live coverage is monitored.
+
+## What it shows
+
+| Area | What was done |
+|---|---|
+| Data engineering | Incremental ingestion from five public sources (OpenAQ, Open-Meteo, NASA FIRMS, TMD, GISTDA); bronze/silver/gold layers on a git branch; data quality checks; loading into Azure SQL |
+| Machine learning | Walk-forward evaluation with no look-ahead, baselines for every forecast, a promotion gate, gradient boosting and random forests, calibrated ranges and exceedance probabilities, bias correction |
+| Experiment discipline | Every candidate feature tested with and without it on the same folds; rejected ideas recorded with their numbers (wind-weighted fire power, ventilation, adaptive ranges), with scripts in `experiments/` |
+| MLOps and monitoring | Scheduled retraining, live scoring of every forecast, a health check three times a day that opens a GitHub issue on stale or degraded output, a weekly summary issue |
+| Software engineering | Python package with about 240 pytest tests; TypeScript API (Azure Functions) and Next.js dashboard with Vitest; an OpenAPI contract checked from both sides, so a pipeline change that would break API clients fails in CI |
+| Cloud and BI | Azure Functions, App Service, Blob Storage, Azure SQL and Power BI, all optional: the forecast keeps running without them |
+
+## Tech stack
+
+Python (pandas, scikit-learn, joblib, pytest) · GitHub Actions · TypeScript · Next.js, Chart.js, Leaflet · Azure Functions, Azure SQL, App Service · Power BI · Firebase · OpenAPI 3.1, JSON Schema
+
+## Lessons worth telling
+
+- **Beat the baseline or say so.** A model goes live only where it beats simple rules, and the gate has switched slots back to a rule more than once.
+- **No hindsight in training.** Using the weather forecast as it was issued before each day, not the observed weather, was the single biggest gain, and the only honest way to get it.
+- **Score the selection, not only the winner.** Choosing a range method on one year and reporting it on the same year made humidity ranges look fixed (84 %); repeating the choice a year earlier showed about 70 %.
+- **Watch the outputs, not just the jobs.** A job can succeed and publish nothing new, so the health check reads the published files back.
+
+## สรุปภาษาไทย
+
+ระบบพยากรณ์ PM2.5, PM10, อุณหภูมิ และความชื้นของกรุงเทพฯ จากข้อมูลสาธารณะ ล่วงหน้า 7 วัน (รายวัน ทั้งเมืองและ 20 สถานี) และรายชั่วโมงจนถึงสิ้นวันพรุ่งนี้ ทุกค่าพยากรณ์มีช่วงความเชื่อมั่นและโอกาสเกินมาตรฐาน และถูกให้คะแนนเทียบกับค่าที่วัดได้จริงทุกวัน GitHub Actions รันทั้งหมดโดยไม่มีเซิร์ฟเวอร์ของตัวเอง ผลแสดงผ่าน dashboard, JSON API (มี OpenAPI) และ Power BI โมเดลลดความคลาดเคลื่อนจากวิธีพื้นฐานที่ดีที่สุดได้ 10–30 % และเผยแพร่เฉพาะช่องที่ชนะวิธีพื้นฐานเท่านั้น
