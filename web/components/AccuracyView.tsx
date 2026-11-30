@@ -1,10 +1,11 @@
 "use client";
 
-import { useEffect, useState } from "react";
-import { accuracyTable, chanceTable, matchPercent, recentScored } from "@/lib/accuracy";
+import { useEffect, useMemo, useState } from "react";
+import { accuracyTable, chanceTable, matchPercent, recentScored, scoredLabels, scoredSeries } from "@/lib/accuracy";
 import { dataBase, loadAccuracy } from "@/lib/data";
 import { dayLabel, fmt } from "@/lib/format";
 import type { AccuracySummary, ScoredForecast } from "@/lib/types";
+import AccuracyChart from "./AccuracyChart";
 import { useLang } from "./LangProvider";
 
 const TARGET_NAMES: Record<string, { en: string; th: string }> = {
@@ -13,6 +14,9 @@ const TARGET_NAMES: Record<string, { en: string; th: string }> = {
   temp_c: { en: "Temperature", th: "อุณหภูมิ" },
   rh_pct: { en: "Humidity", th: "ความชื้น" },
 };
+
+const UNITS: Record<string, string> = { pm25: "µg/m³", pm10: "µg/m³", temp_c: "°C", rh_pct: "%" };
+const CHART_DAYS = 60;
 
 const EXTRA_KINDS = {
   hourly: "kindHourly",
@@ -42,6 +46,8 @@ export default function AccuracyView() {
   const [scored, setScored] = useState<ScoredForecast[]>([]);
   const [loaded, setLoaded] = useState(false);
   const [windowDays, setWindowDays] = useState(30);
+  const [chartTarget, setChartTarget] = useState("pm25");
+  const [chartLabel, setChartLabel] = useState("tomorrow");
 
   useEffect(() => {
     loadAccuracy(dataBase(window.location.search)).then((result) => {
@@ -60,6 +66,13 @@ export default function AccuracyView() {
   );
   const chances = summary ? chanceTable(summary, windowDays) : [];
   const recent = recentScored(scored, "pm25", "tomorrow", 14);
+  const chartLabels = scoredLabels(scored, chartTarget);
+  const shownLabel = chartLabels.includes(chartLabel) ? chartLabel : (chartLabels[0] ?? chartLabel);
+  const series = useMemo(() => scoredSeries(scored, chartTarget, shownLabel, CHART_DAYS), [scored, chartTarget, shownLabel]);
+  const chartText = useMemo(
+    () => ({ measured: t("actual"), forecast: t("forecast"), range: t("publishedRange") }),
+    [t],
+  );
 
   return (
     <>
@@ -210,6 +223,37 @@ export default function AccuracyView() {
               </tbody>
             </table>
           </div>
+        </>
+      )}
+
+      {scored.length > 0 && (
+        <>
+          <h2>{t("accuracyChartTitle")}</h2>
+          <div className="lang" role="group" aria-label={t("target")}>
+            {Object.keys(UNITS).map((target) => (
+              <button key={target} type="button" aria-pressed={chartTarget === target} className={chartTarget === target ? "active" : ""} onClick={() => setChartTarget(target)}>
+                {TARGET_NAMES[target]?.[lang] ?? target}
+              </button>
+            ))}
+          </div>
+          <div className="lang" role="group" aria-label={t("horizon")}>
+            {chartLabels.map((label) => (
+              <button key={label} type="button" aria-pressed={shownLabel === label} className={shownLabel === label ? "active" : ""} onClick={() => setChartLabel(label)}>
+                {dayLabel(label, t)}
+              </button>
+            ))}
+          </div>
+          <div className="chart">
+            {series.length > 0 && (
+              <AccuracyChart
+                points={series}
+                unit={`${TARGET_NAMES[chartTarget]?.[lang] ?? chartTarget} (${UNITS[chartTarget]})`}
+                labels={chartText}
+                description={`${TARGET_NAMES[chartTarget]?.en ?? chartTarget} forecast for ${shownLabel} against measured daily means, newest ${CHART_DAYS} scored days`}
+              />
+            )}
+          </div>
+          <p className="note">{t("accuracyChartNote")}</p>
         </>
       )}
 

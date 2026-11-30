@@ -67,6 +67,38 @@ export function recentScored(rows: ScoredForecast[], target: string, label: stri
     .slice(0, count);
 }
 
+export interface SeriesPoint {
+  date: string;
+  forecast: number;
+  low: number | null;
+  high: number | null;
+  actual: number;
+}
+
+/** Our scored forecasts for one target and horizon on their newest measured days, oldest first. */
+export function scoredSeries(rows: ScoredForecast[], target: string, label: string, days: number): SeriesPoint[] {
+  return rows
+    .filter(
+      (row) =>
+        row.source === "forecast" && row.target === target && row.label === label && row.forecast !== null && row.actual !== null,
+    )
+    .sort((a, b) => a.period.localeCompare(b.period))
+    .slice(-days)
+    .map((row) => ({
+      date: row.period,
+      forecast: row.forecast as number,
+      low: row.low ?? null,
+      high: row.high ?? null,
+      actual: row.actual as number,
+    }));
+}
+
+/** Horizons with at least one scored forecast of ours for a target, in day order. */
+export function scoredLabels(rows: ScoredForecast[], target: string): string[] {
+  const found = new Set(rows.filter((row) => row.source === "forecast" && row.target === target && row.actual !== null).map((row) => row.label));
+  return LABEL_ORDER.filter((label) => found.has(label));
+}
+
 /** Share of the measured value the forecast got right: 100 minus the error percent, never below 0. */
 export function matchPercent(errorPercent: number | null | undefined): number | null {
   if (errorPercent === null || errorPercent === undefined || Number.isNaN(errorPercent)) return null;

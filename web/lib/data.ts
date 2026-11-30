@@ -132,6 +132,8 @@ export function toScoredRows(records: Record<string, string>[]): ScoredForecast[
     target: row.target ?? "",
     source: row.source ?? "",
     forecast: toNumber(row.forecast),
+    low: toNumber(row.low),
+    high: toNumber(row.high),
     actual: toNumber(row.actual),
     abs_error: toNumber(row.abs_error),
   }));

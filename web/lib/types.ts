@@ -239,6 +239,9 @@ export interface ScoredForecast {
   target: string;
   source: string;
   forecast: number | null;
+  /** The published 80 % range; missing in files written before ranges were scored. */
+  low?: number | null;
+  high?: number | null;
   actual: number | null;
   abs_error: number | null;
 }

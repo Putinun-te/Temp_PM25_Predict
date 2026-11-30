@@ -133,6 +133,12 @@ const STRINGS = {
   kindHourlyPm10Evening: { en: "Hourly PM10, evening update", th: "PM10 รายชั่วโมง รอบเย็น" },
   baselineMae: { en: "Baseline MAE", th: "MAE วิธีพื้นฐาน" },
   recentErrors: { en: "Recent PM2.5 forecasts for tomorrow", th: "พยากรณ์ PM2.5 วันพรุ่งนี้ล่าสุด" },
+  accuracyChartTitle: { en: "Forecast against measured", th: "พยากรณ์เทียบค่าที่วัดได้" },
+  accuracyChartNote: {
+    en: "Each point is the forecast published for that day at the chosen horizon, next to the daily mean measured afterwards. The band is the published range, meant to hold 80 % of outcomes. Newest 60 scored days.",
+    th: "แต่ละจุดคือค่าพยากรณ์ที่เผยแพร่ไว้สำหรับวันนั้นตามระยะล่วงหน้าที่เลือก เทียบกับค่าเฉลี่ยรายวันที่วัดได้ภายหลัง แถบสีคือช่วงที่เผยแพร่ ซึ่งควรครอบคลุมผลจริง 80 % แสดง 60 วันล่าสุดที่ให้คะแนนแล้ว",
+  },
+  publishedRange: { en: "Published range (80 %)", th: "ช่วงที่เผยแพร่ (80 %)" },
   date: { en: "Date", th: "วันที่" },
   forecast: { en: "Forecast", th: "พยากรณ์" },
   actual: { en: "Measured", th: "วัดได้" },
