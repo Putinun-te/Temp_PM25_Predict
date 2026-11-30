@@ -6,9 +6,10 @@ name: Health check
 # forecasts are missing, an hourly run did not publish, or the live ranges hold
 # too few outcomes, or the published data no longer matches the API's OpenAPI
 # description, it opens (or updates) a GitHub issue labelled pipeline-health,
-# which emails the repository owner. It comments only when the kinds of problems
-# change, so a known problem does not send an email every run; the run still
-# fails each time. The issue is closed automatically on the next healthy run.
+# which emails the repository owner. It comments, and fails the run, only when
+# the kinds of problems change; a known problem passes with a warning while the
+# issue stays open, so it does not send an email every run. The issue is closed
+# automatically on the next healthy run.
 on:
   workflow_dispatch:
   schedule:
@@ -84,7 +85,11 @@ jobs:
               --jq '([.body] + [.comments[].body]) | last' | grep -o 'health-signature: [0-9a-f]*' || true)
             now=$(grep -o 'health-signature: [0-9a-f]*' health.md || true)
             if [ -n "$now" ] && [ "$last" = "$now" ]; then
+              # Already reported and the issue is still open: pass with a warning, so GitHub
+              # does not email a failed run for a problem the owner already knows about.
               echo "Same problems as the last report on issue #$number; no new comment." | tee -a "$GITHUB_STEP_SUMMARY"
+              echo "::warning title=Known problem::Unchanged since the last report on issue #$number"
+              exit 0
             else
               gh issue comment "$number" --body-file health.md
             fi
