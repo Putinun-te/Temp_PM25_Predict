@@ -13,6 +13,8 @@ import pytest
 from jsonschema import Draft202012Validator
 
 from pm25.features import EXOGENOUS_COLUMNS, TARGETS
+from pm25.hourly import forecast_hourly
+from pm25.hourly import merge_pm10 as merge_hourly_pm10
 from pm25.ingest import OpenAQSensor
 from pm25.monitor import summarize
 from pm25.predict import build_forecast
@@ -68,6 +70,27 @@ def test_a_station_with_pm10_but_no_pm25_day_still_matches():
     }) == []
 
 
+def hourly_entry(with_chances: bool) -> dict:
+    # A baseline entry needs no saved model; the document has the same shape either way.
+    entry = {"method": "same_hour", "residual_q80": {"today": 5.0, "tomorrow": 6.0}}
+    if with_chances:
+        spec = {"thresholds": [25.0, 37.5], "edges": [20.0], "quantiles": [[-2.0, 0.0, 2.0], [-10.0, 0.0, 10.0]]}
+        entry["exceedance"] = {"today": spec}
+    return entry
+
+
+def test_hourly_document_matches_the_description(tmp_path):
+    index = pd.date_range("2026-11-01", AS_OF + pd.Timedelta(hours=3), freq="h")
+    pm25 = pd.Series(20.0, index=index, name="pm25")
+    document = forecast_hourly(pm25, pd.DataFrame(), hourly_entry(True), tmp_path, AS_OF, NOW)
+    pm10 = forecast_hourly(pm25 * 1.5, pd.DataFrame(), hourly_entry(False), tmp_path, AS_OF, NOW, target="pm10")
+    merged = merge_hourly_pm10(document, pm10)
+    assert errors("Hourly", merged) == []
+    # Both kinds of hour are checked: with chances (today) and without (tomorrow).
+    assert merged["hours"][0]["p_above"] and merged["hours"][-1]["p_above"] is None
+    assert merged["hours"][0]["pm10"] is not None and merged["measured"][0]["pm10"] is not None
+
+
 def test_accuracy_summary_matches_the_description():
     days = pd.date_range("2026-10-01", periods=40, freq="D")
     scored = pd.DataFrame(
@@ -105,6 +128,7 @@ def test_station_days_match_the_description():
     [
         ("Forecast", {"as_of": "2026-11-13"}),
         ("Stations", {"dates": ["13 Nov"], "stations": []}),
+        ("Hourly", {"as_of": "2026-11-13", "inputs_through": "2026-11-13T03:00", "hours": [{"time": "2026-11-13T04:00"}]}),
     ],
 )
 def test_a_broken_document_is_caught(schema, document):
