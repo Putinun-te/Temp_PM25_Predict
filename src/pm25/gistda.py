@@ -28,7 +28,7 @@ def fetch_gistda_bangkok(
     sleep: Callable[[float], None] = time_module.sleep,
 ) -> dict[str, Any] | None:
     """Return the latest hourly and 24-hour average estimate for Bangkok, or None."""
-    response = get_with_retry(http_get, GISTDA_URL, {}, sleep, pause=0, attempts=3, timeout=30)
+    response = get_with_retry(http_get, GISTDA_URL, {}, sleep, pause=0, timeout=30, waits=(5.0, 10.0))
     rows = response.json().get("data") or []
     row = next((r for r in rows if r.get("pv_idn") == BANGKOK_PROVINCE_ID), None)
     if row is None or row.get("pm25Avg24hr") is None:

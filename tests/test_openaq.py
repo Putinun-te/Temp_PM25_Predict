@@ -190,3 +190,23 @@ def test_requests_are_paced_for_the_free_tier(api):
     api.fill(PM25, end=START)
     fetch_openaq_hours(PM25, START.date(), START.date(), "k", api, api.sleep)
     assert api.waits and api.waits[0] >= 1.0
+
+
+def test_server_errors_are_retried_with_growing_waits(fake_response):
+    from pm25.ingest import RETRY_WAITS, get_with_retry
+
+    # An outage of a few minutes, like Open-Meteo's archive on 2026-12-01, must not end the run.
+    responses = [fake_response({}, status_code=500)] * 4 + [fake_response({"ok": True})]
+    waits: list[float] = []
+    response = get_with_retry(lambda url, **_: responses.pop(0), "u", {}, waits.append, pause=0)
+    assert response.json() == {"ok": True}
+    assert [w for w in waits if w] == list(RETRY_WAITS[:4])
+
+
+def test_a_lasting_outage_still_fails_without_a_wasted_last_wait(fake_response):
+    from pm25.ingest import get_with_retry
+
+    waits: list[float] = []
+    with pytest.raises(requests.HTTPError):
+        get_with_retry(lambda url, **_: fake_response({}, status_code=503), "u", {}, waits.append, pause=0, waits=(1.0, 2.0))
+    assert [w for w in waits if w] == [1.0, 2.0]

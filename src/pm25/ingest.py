@@ -123,6 +123,7 @@ WEATHER = OpenMeteoSource(
 
 
 OPEN_METEO_SECONDS_BETWEEN_REQUESTS = 0.2
+RETRY_WAITS = (15.0, 30.0, 60.0, 120.0, 240.0)  # Seconds before each retry of a failed request
 
 
 def get_with_retry(
@@ -132,14 +133,17 @@ def get_with_retry(
     sleep: Callable[[float], None],
     pause: float,
     headers: Mapping[str, str] | None = None,
-    attempts: int = 5,
     timeout: float = 120,
+    waits: tuple[float, ...] = RETRY_WAITS,
 ) -> Any:
     """GET with pacing, waiting out rate limits and retrying network and server errors.
 
-    Shared CI runners see slow or refused connections now and then, so one
-    failed request must not end the whole run.
+    Shared CI runners see slow or refused connections now and then, and the
+    APIs have outages of a few minutes (Open-Meteo's archive returned 500 for
+    the whole of a 50-second retry on 2026-12-01), so one failed request must
+    not end the whole run. Each retry waits longer, about 7.5 minutes in all.
     """
+    attempts = len(waits) + 1
     options: dict[str, Any] = {"params": params, "timeout": timeout}
     if headers:
         options["headers"] = headers
@@ -151,12 +155,12 @@ def get_with_retry(
         except (requests.ConnectionError, requests.Timeout):
             if attempt == attempts - 1:
                 raise
-            sleep(5 * (attempt + 1))
+            sleep(waits[attempt])
             continue
         if response.status_code == 429:
             sleep(int(response.headers.get("x-ratelimit-reset", 60)) + 1)
-        elif response.status_code >= 500:
-            sleep(5 * (attempt + 1))
+        elif response.status_code >= 500 and attempt < attempts - 1:
+            sleep(waits[attempt])
         else:
             break
     response.raise_for_status()
