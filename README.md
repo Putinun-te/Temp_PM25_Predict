@@ -16,7 +16,7 @@ Every job reads the `data` branch, adds to it and writes it back as a single com
 |---|---|---|
 | 07:17 | Daily forecast | Fetches missing hours, checks data quality, retrains weekly, forecasts, scores past forecasts, loads Azure SQL |
 | 10:00 | Power BI refresh | Imports the views from Azure SQL |
-| 10:37 | Health check | Opens a GitHub issue if any output is missing or stale, or the published JSON no longer matches the OpenAPI description; comments again, and fails the run, only when the kinds of problems change; a known problem passes with a warning while the issue stays open |
+| 10:37 | Health check | Opens a GitHub issue if any output is missing or stale, the published JSON no longer matches the OpenAPI description, or a file on the data branch passes 45 MB; comments again, and fails the run, only when the kinds of problems change; a known problem passes with a warning while the issue stays open |
 | 13:03 | Hourly update | Repeats the hourly forecast with station hours up to 09:00, adds TMD values the morning missed |
 | 14:37 | Health check | Also checks that the afternoon hourly update used hours up to 09:00 |
 | 19:03 | Hourly update | Repeats it again with hours up to 16:00 |

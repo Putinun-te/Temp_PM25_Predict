@@ -4,8 +4,8 @@ name: Health check
 # published today, station data is more than two days old, the quality gate
 # failed, the model has fallen behind persistence, or the hourly or station
 # forecasts are missing, an hourly run did not publish, or the live ranges hold
-# too few outcomes, or the published data no longer matches the API's OpenAPI
-# description, it opens (or updates) a GitHub issue labelled pipeline-health,
+# too few outcomes, the published data no longer matches the API's OpenAPI
+# description, or a file on the data branch nears GitHub's size limit, it opens (or updates) a GitHub issue labelled pipeline-health,
 # which emails the repository owner. It comments, and fails the run, only when
 # the kinds of problems change; a known problem passes with a warning while the
 # issue stays open, so it does not send an email every run. The issue is closed

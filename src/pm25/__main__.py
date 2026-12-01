@@ -605,6 +605,17 @@ def _read_json(path: Path) -> dict | None:
     return json.loads(path.read_text(encoding="utf-8")) if path.exists() else None
 
 
+def _file_sizes(*folders: Path) -> dict[str, int]:
+    """Size in bytes of every file under the folders, named relative to their parent (data/..., models/...)."""
+    return {
+        path.relative_to(folder.parent).as_posix(): path.stat().st_size
+        for folder in folders
+        if folder.exists()
+        for path in folder.rglob("*")
+        if path.is_file()
+    }
+
+
 def _health(args: argparse.Namespace, config: Config) -> int:
     """Exit 1 when the published outputs are stale or untrustworthy."""
     gold = layer(config.data_dir, GOLD)
@@ -618,6 +629,7 @@ def _health(args: argparse.Namespace, config: Config) -> int:
         pd.Timestamp.now(tz=TIMEZONE).tz_localize(None).to_pydatetime(),
         _read_json(config.models_dir / REGISTRY_FILENAME),
         args.contract,
+        _file_sizes(config.data_dir, config.models_dir),
     )
     text = render(problems, _as_of().date())
     if args.output:

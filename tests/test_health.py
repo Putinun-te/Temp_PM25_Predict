@@ -142,3 +142,21 @@ def test_render_carries_the_signature():
     problems = ["The hourly forecast has no hours."]
     assert render(problems, TODAY).rstrip().endswith(f"{SIGNATURE_PREFIX}{signature(problems)} -->")
     assert SIGNATURE_PREFIX not in render([], TODAY)
+
+
+def test_a_file_near_githubs_size_limit_is_reported():
+    from pm25.health import _size_problems
+
+    problems = _size_problems({"data/bronze/openaq_hourly.csv": 46_200_000, "models/temp_c_h4.joblib": 7_700_000})
+    assert len(problems) == 1
+    assert problems[0].startswith("data/bronze/openaq_hourly.csv is 46 MB.")
+    # The size is a number, so a growing file does not count as a new problem.
+    assert signature(problems) == signature(_size_problems({"data/bronze/openaq_hourly.csv": 48_900_000}))
+
+
+def test_file_sizes_are_named_from_the_branch_root(tmp_path):
+    from pm25.__main__ import _file_sizes
+
+    (tmp_path / "data" / "bronze").mkdir(parents=True)
+    (tmp_path / "data" / "bronze" / "a.csv").write_text("12345")
+    assert _file_sizes(tmp_path / "data", tmp_path / "missing") == {"data/bronze/a.csv": 5}

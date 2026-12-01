@@ -29,7 +29,7 @@ At the current rate `openaq_hourly.csv` passes the 50 MB warning around April 20
 ## Plan
 
 1. **Split the hourly station file by year before the end of 2027.** Write `data/bronze/openaq_hourly/2026.csv` and so on, and read all the years back as one table. Each file then stays far under the warning, and only the current year changes each day. This is the only change needed.
-2. **Watch file size in the health check.** A cheap safeguard: report any file on the data branch over 45 MB, so a faster growth rate shows up before GitHub refuses the push.
+2. **Watch file size in the health check (done 2026-12-01).** The health check reports any file on the data branch over 45 MB, so a faster growth rate shows up before GitHub refuses the push.
 3. **Not worth doing now:**
    - Compressing the saved models (`joblib.dump(..., compress=3)`) cuts a weather model from 7.7 to 2.6 MB on disk. Git already compresses what it stores and sends, though, so the repository and each fetch would shrink only a little.
    - Smaller forests (fewer trees or larger leaves) would change the forecasts and need the full gate run.

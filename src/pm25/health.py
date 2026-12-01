@@ -18,6 +18,7 @@ from datetime import date, datetime, time
 from typing import Any
 
 MAX_DATA_AGE_DAYS = 2
+LARGE_FILE_BYTES = 45_000_000  # Below GitHub's 50 MB warning, so there is time to act (docs/data-size.md)
 # Each hourly run should have published by these Bangkok times, with the last
 # measured hour it uses. GitHub can start a run 40 minutes late and station
 # hours can arrive late, so the deadlines leave about an hour and a half.
@@ -27,6 +28,16 @@ STATION_DAYS = ("today", "tomorrow", "day2", "day3", "day4", "day5", "day6")
 # Numbers, dates and times that are not part of a name such as pm25_h2.
 _NUMBER = re.compile(r"(?<![A-Za-z_\d])\d+(?:[.:\-T]\d+)*%?")
 SIGNATURE_PREFIX = "<!-- health-signature: "
+
+
+def _size_problems(file_sizes: dict[str, int]) -> list[str]:
+    """Files close to GitHub's limits: it warns above 50 MB and refuses a push with a file over 100 MB."""
+    return [
+        f"{name} is {size / 1e6:.0f} MB. GitHub warns above 50 MB and refuses a push with a file over "
+        "100 MB, which would stop every run; split or shrink it (see docs/data-size.md)."
+        for name, size in sorted(file_sizes.items())
+        if size > LARGE_FILE_BYTES
+    ]
 
 
 def check_health(
@@ -39,13 +50,15 @@ def check_health(
     now: datetime | None = None,
     registry: dict[str, Any] | None = None,
     contract: str | None = None,
+    file_sizes: dict[str, int] | None = None,
 ) -> list[str]:
     """Return a list of problems in plain English. An empty list means healthy.
 
     `now` is the Bangkok time of the check, which sets the hourly run that
     should have published by then. Without it only the morning run is expected.
     `contract` is the outcome of the OpenAPI check of the published data
-    ("success", "failure" or None when it did not run).
+    ("success", "failure" or None when it did not run). `file_sizes` maps each
+    file on the data branch to its size in bytes.
     """
     problems: list[str] = []
     if forecast is None:
@@ -69,6 +82,7 @@ def check_health(
         problems.extend(_hourly_problems(hourly, today, now))
     problems.extend(_sql_problems(sql_load, today))
     problems.extend(_model_problems(registry))
+    problems.extend(_size_problems(file_sizes or {}))
     if quality is None:
         problems.append("No data quality report found (silver/quality_report.json is missing).")
     elif not quality.get("passed", False):
