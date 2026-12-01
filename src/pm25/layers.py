@@ -1,6 +1,6 @@
 """Medallion storage layout and the data quality gate between bronze and silver.
 
-bronze: raw hourly data as fetched, one CSV per source.
+bronze: raw hourly data as fetched, one CSV per source (station hours: one per year).
 silver: cleaned daily Bangkok series that passed the quality checks.
 gold:   forecast history and evaluation metrics, ready for dashboards.
 """
@@ -16,7 +16,17 @@ from typing import Any
 import pandas as pd
 
 from pm25.features import TIMEZONE, daily_exogenous, daily_targets, with_weather_targets
-from pm25.ingest import AIR_QUALITY, OPENAQ_FILENAME, PARAMETER, SENSOR, TIME, VALUE, WEATHER
+from pm25.ingest import (
+    AIR_QUALITY,
+    OPENAQ_DIRNAME,
+    OPENAQ_FILENAME,
+    PARAMETER,
+    SENSOR,
+    TIME,
+    VALUE,
+    WEATHER,
+    split_openaq_by_year,
+)
 
 BRONZE, SILVER, GOLD = "bronze", "silver", "gold"
 DAILY_FILENAME = "daily_city.csv"
@@ -45,6 +55,8 @@ def migrate_to_medallion(data_dir: Path) -> list[str]:
             target.parent.mkdir(parents=True, exist_ok=True)
             shutil.move(str(source), str(target))
             moved.append(target.name)
+    if split_openaq_by_year(data_dir / BRONZE):
+        moved.append(f"{OPENAQ_DIRNAME}/")
     return moved
 
 

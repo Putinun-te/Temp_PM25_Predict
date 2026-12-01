@@ -35,6 +35,7 @@ from pm25.ingest import (
     WEATHER,
     backfill_open_meteo,
     backfill_openaq,
+    load_openaq,
     load_series,
 )
 from pm25.alerts import CHANNELS, decide
@@ -131,7 +132,7 @@ def _load_inputs(
 
 def _load_bronze(config: Config) -> tuple[pd.DataFrame, pd.DataFrame, pd.DataFrame] | None:
     bronze = layer(config.data_dir, BRONZE)
-    openaq = load_series(bronze / OPENAQ_FILENAME)
+    openaq = load_openaq(bronze)
     air_quality = load_series(bronze / AIR_QUALITY.filename)
     weather = load_series(bronze / WEATHER.filename)
     if openaq.empty or air_quality.empty or weather.empty:
@@ -285,7 +286,7 @@ def _train_extras(
     """
     targets, exogenous = inputs
     bronze = layer(config.data_dir, BRONZE)
-    openaq = load_series(bronze / OPENAQ_FILENAME)
+    openaq = load_openaq(bronze)
     registry = load_registry(config.models_dir)
     metrics_path = config.models_dir / METRICS_FILENAME
     report = json.loads(metrics_path.read_text(encoding="utf-8"))
@@ -415,7 +416,7 @@ def _predict(args: argparse.Namespace, config: Config) -> int:
     if gistda:
         forecast["gistda"] = gistda
     bronze = layer(config.data_dir, BRONZE)
-    openaq = load_series(bronze / OPENAQ_FILENAME)
+    openaq = load_openaq(bronze)
     if registry.get("stations"):
         try:
             per_target = {}
@@ -483,7 +484,7 @@ def _report(args: argparse.Namespace, config: Config) -> int:
     else:
         (gold / HOURLY_FILENAME).unlink(missing_ok=True)
     append_rows(gold / STATION_HISTORY_FILENAME, station_rows(forecast), STATION_KEYS)
-    openaq = load_series(layer(config.data_dir, BRONZE) / OPENAQ_FILENAME)
+    openaq = load_openaq(layer(config.data_dir, BRONZE))
     if not openaq.empty:
         stations = station_days(openaq, pd.Timestamp(forecast["as_of"]), forecast["generated_at"])
         (gold / STATIONS_FILENAME).write_text(json.dumps(stations, indent=1) + "\n", encoding="utf-8")
@@ -502,7 +503,7 @@ def _monitor(args: argparse.Namespace, config: Config) -> int:
     scored = score_history(pd.read_csv(history_path), pd.read_csv(silver_path))
     scored.to_csv(gold / ACCURACY_FILENAME, index=False)
     summary = summarize(scored, _generated_at())
-    openaq = load_series(layer(config.data_dir, BRONZE) / OPENAQ_FILENAME)
+    openaq = load_openaq(layer(config.data_dir, BRONZE))
     try:
         # These scores are additions; a failure must not hide the main accuracy file.
         extras = _score_extras(gold, openaq)
@@ -574,7 +575,7 @@ def _hourly_update(args: argparse.Namespace, config: Config) -> int:
         log.info("No hourly model for hours known up to %02d:00 yet, keeping the current forecast", known_hour)
         return 0
     bronze = layer(config.data_dir, BRONZE)
-    openaq = load_series(bronze / OPENAQ_FILENAME)
+    openaq = load_openaq(bronze)
     if not has_recent_hours(hourly_city(openaq), as_of, known_hour):
         log.warning("Station hours up to %02d:00 have not arrived, keeping the current forecast", known_hour)
         return 0
@@ -722,7 +723,8 @@ def _load_sql(args: argparse.Namespace, config: Config) -> int:
         warehouse.ensure_schema()
         bronze = layer(config.data_dir, BRONZE)
         for filename, table in BRONZE_TABLES.items():
-            count = warehouse.load_bronze(table, load_series(bronze / filename))
+            frame = load_openaq(bronze) if filename == OPENAQ_FILENAME else load_series(bronze / filename)
+            count = warehouse.load_bronze(table, frame)
             log.info("%s: wrote %d rows", table.name, count)
         silver = pd.read_csv(silver_path)
         log.info("%s: wrote %d rows", SILVER_DAILY.name, warehouse.replace(SILVER_DAILY, silver))

@@ -3,6 +3,7 @@ import pytest
 import requests
 
 from pm25.ingest import (
+    OPENAQ_DIRNAME,
     OPENAQ_FILENAME,
     PARAMETER,
     SENSOR,
@@ -11,8 +12,11 @@ from pm25.ingest import (
     OpenAQSensor,
     backfill_openaq,
     fetch_openaq_hours,
+    load_openaq,
     load_series,
+    split_openaq_by_year,
     upsert,
+    upsert_openaq,
 )
 
 PM25 = OpenAQSensor(1, "pm25", 100)
@@ -75,7 +79,7 @@ def test_key_is_sent_in_a_header_and_never_in_the_url(api, tmp_path):
 def test_rows_use_the_start_of_each_hour_in_utc(api, tmp_path):
     api.fill(PM25)
     assert run(api, tmp_path) == 72
-    stored = load_series(tmp_path / OPENAQ_FILENAME)
+    stored = load_openaq(tmp_path)
     assert stored[TIME].min() == START
     assert stored[PARAMETER].unique().tolist() == ["pm25"]
 
@@ -92,7 +96,7 @@ def test_two_sensors_in_the_same_hour_stay_separate(api, tmp_path):
     api.fill(PM25)
     api.fill(PM10)
     assert run(api, tmp_path, sensors=(PM25, PM10)) == 144
-    assert load_series(tmp_path / OPENAQ_FILENAME)[SENSOR].nunique() == 2
+    assert load_openaq(tmp_path)[SENSOR].nunique() == 2
 
 
 def test_late_report_inside_the_lookback_window_is_recovered(api, tmp_path):
@@ -123,15 +127,42 @@ def test_interrupted_first_load_resumes_from_the_last_stored_hour(api, tmp_path)
     end = pd.Timestamp("2024-06-01 00:00", tz="UTC")
     resume = pd.Timestamp("2024-02-01 00:00", tz="UTC")
     times = pd.date_range(start, resume, freq="h")
-    upsert(
-        tmp_path / OPENAQ_FILENAME,
-        pd.DataFrame({TIME: times, SENSOR: 1, PARAMETER: "pm25", VALUE: 5.0}),
-        keys=(TIME, SENSOR),
-    )
+    upsert_openaq(tmp_path, pd.DataFrame({TIME: times, SENSOR: 1, PARAMETER: "pm25", VALUE: 5.0}))
     api.fill(PM25, start=start, end=end)
     run(api, tmp_path, start=start, end=end)
     assert api.calls[0]["params"]["datetime_from"] == "2024-02-01T00:00:00Z"
-    assert len(load_series(tmp_path / OPENAQ_FILENAME)) == len(pd.date_range(start, end, freq="h"))
+    assert len(load_openaq(tmp_path)) == len(pd.date_range(start, end, freq="h"))
+
+
+def station_hours(start: str, end: str, sensor: int = 1) -> pd.DataFrame:
+    times = pd.date_range(pd.Timestamp(start, tz="UTC"), pd.Timestamp(end, tz="UTC"), freq="h")
+    return pd.DataFrame({TIME: times, SENSOR: sensor, PARAMETER: "pm25", VALUE: 5.0})
+
+
+def test_station_hours_are_stored_one_file_per_utc_year(tmp_path):
+    # 2024-12-31 18:00 UTC is already 2025 in Bangkok; the file follows UTC.
+    assert upsert_openaq(tmp_path, station_hours("2024-12-31 18:00", "2025-01-01 05:00")) == 12
+    assert sorted(path.name for path in (tmp_path / OPENAQ_DIRNAME).iterdir()) == ["2024.csv", "2025.csv"]
+    assert len(load_series(tmp_path / OPENAQ_DIRNAME / "2024.csv")) == 6
+    stored = load_openaq(tmp_path)
+    assert stored[TIME].is_monotonic_increasing and len(stored) == 12
+    # Only the year that changed is rewritten; a repeat adds nothing.
+    assert upsert_openaq(tmp_path, station_hours("2025-01-01 05:00", "2025-01-01 06:00")) == 1
+
+
+def test_no_station_files_reads_as_an_empty_table(tmp_path):
+    stored = load_openaq(tmp_path)
+    assert stored.empty and str(stored[TIME].dt.tz) == "UTC"
+
+
+def test_the_single_station_file_is_split_by_year(tmp_path):
+    rows = pd.concat([station_hours("2023-12-31 20:00", "2024-01-01 03:00"), station_hours("2024-06-01", "2024-06-01", 2)])
+    upsert(tmp_path / OPENAQ_FILENAME, rows, keys=(TIME, SENSOR))
+    before = load_series(tmp_path / OPENAQ_FILENAME)
+    assert split_openaq_by_year(tmp_path)
+    assert not (tmp_path / OPENAQ_FILENAME).exists()
+    pd.testing.assert_frame_equal(load_openaq(tmp_path), before)
+    assert not split_openaq_by_year(tmp_path)
 
 
 @pytest.mark.parametrize("bad", [-3.0, 5000.0, None], ids=["negative", "huge", "missing"])

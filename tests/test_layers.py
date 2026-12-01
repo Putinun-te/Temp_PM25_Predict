@@ -60,11 +60,16 @@ def test_missing_week_is_only_a_warning():
 def test_migration_moves_flat_files_into_bronze_and_gold(tmp_path):
     data = tmp_path / "data"
     data.mkdir()
-    (data / "openaq_hourly.csv").write_text("time\n", encoding="utf-8")
+    (data / "openaq_hourly.csv").write_text(
+        "time,sensor_id,parameter,value\n2025-12-31T23:00:00Z,1,pm25,9.0\n2026-01-01T00:00:00Z,1,pm25,8.0\n",
+        encoding="utf-8",
+    )
     (tmp_path / "reports").mkdir()
     (tmp_path / "reports" / "forecast_history.csv").write_text("as_of\n", encoding="utf-8")
     moved = migrate_to_medallion(data)
-    assert sorted(moved) == ["forecast_history.csv", "openaq_hourly.csv"]
-    assert (data / "bronze" / "openaq_hourly.csv").exists()
+    assert sorted(moved) == ["forecast_history.csv", "openaq_hourly.csv", "openaq_hourly/"]
+    # The station file is moved into bronze, then split by year.
+    assert not (data / "bronze" / "openaq_hourly.csv").exists()
+    assert sorted(p.name for p in (data / "bronze" / "openaq_hourly").iterdir()) == ["2025.csv", "2026.csv"]
     assert (data / "gold" / "forecast_history.csv").exists()
     assert migrate_to_medallion(data) == []

@@ -256,7 +256,12 @@ def backfill_open_meteo(
 # --- OpenAQ station data ---
 
 OPENAQ_URL = "https://api.openaq.org/v3/sensors/{sensor_id}/hours"
+# Station hours are stored as one CSV per UTC year (openaq_hourly/2026.csv), so
+# no single file nears GitHub's size limits and only the current year changes
+# each day. OPENAQ_FILENAME is the single file used before December 2026;
+# split_openaq_by_year converts it.
 OPENAQ_FILENAME = "openaq_hourly.csv"
+OPENAQ_DIRNAME = "openaq_hourly"
 SENSOR = "sensor_id"
 PARAMETER = "parameter"
 VALUE = "value"
@@ -313,6 +318,41 @@ MAP_PANEL = (
 )
 OPENAQ_SENSORS = OPENAQ_PANEL + MAP_PANEL
 MAP_ONLY_SENSOR_IDS = frozenset(sensor.sensor_id for sensor in MAP_PANEL)
+
+
+def openaq_year_path(bronze: Path, year: int) -> Path:
+    return bronze / OPENAQ_DIRNAME / f"{year}.csv"
+
+
+def load_openaq(bronze: Path) -> pd.DataFrame:
+    """Read every year of station hours back as one table, oldest first."""
+    frames = [load_series(path) for path in sorted((bronze / OPENAQ_DIRNAME).glob("*.csv"))]
+    frames = [frame for frame in frames if not frame.empty]
+    if not frames:
+        return pd.DataFrame({TIME: pd.DatetimeIndex([], tz="UTC")})
+    return pd.concat(frames, ignore_index=True)
+
+
+def upsert_openaq(bronze: Path, new: pd.DataFrame) -> int:
+    """Merge station hours into the file of each UTC year and return how many were added."""
+    added = 0
+    for year, rows in new.groupby(new[TIME].dt.year):
+        added += upsert(openaq_year_path(bronze, int(year)), rows, keys=(TIME, SENSOR))
+    return added
+
+
+def split_openaq_by_year(bronze: Path) -> bool:
+    """Move the single station file into one file per year. Safe to run every time.
+
+    The single file is deleted only after every year is written, so an
+    interrupted split runs again in full on the next start.
+    """
+    legacy = bronze / OPENAQ_FILENAME
+    if not legacy.exists():
+        return False
+    upsert_openaq(bronze, load_series(legacy))
+    legacy.unlink()
+    return True
 
 
 def city_panel(openaq: pd.DataFrame) -> pd.DataFrame:
@@ -400,8 +440,7 @@ def backfill_openaq(
     Loading runs oldest first and saves as it goes, so an interrupted first load
     resumes from the last stored hour.
     """
-    path = data_dir / OPENAQ_FILENAME
-    stored = load_series(path)
+    stored = load_openaq(data_dir)
     added = 0
     for sensor in sensors:
         mine = stored[stored[SENSOR] == sensor.sensor_id] if SENSOR in stored else stored
@@ -411,5 +450,5 @@ def backfill_openaq(
         gaps = find_gaps(mine[TIME], window_start, end, HOUR)
         for first, last in _date_ranges(gaps, HOUR, max_days=365):
             frame = fetch_openaq_hours(sensor, first, last, api_key, http_get, sleep)
-            added += upsert(path, frame[frame[TIME] <= end], keys=(TIME, SENSOR))
+            added += upsert_openaq(data_dir, frame[frame[TIME] <= end])
     return added
