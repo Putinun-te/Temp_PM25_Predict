@@ -126,6 +126,14 @@ OPEN_METEO_SECONDS_BETWEEN_REQUESTS = 0.2
 RETRY_WAITS = (15.0, 30.0, 60.0, 120.0, 240.0)  # Seconds before each retry of a failed request
 
 
+def _is_json(response: Any) -> bool:
+    try:
+        response.json()
+    except ValueError:  # requests' JSONDecodeError is a ValueError
+        return False
+    return True
+
+
 def get_with_retry(
     http_get: Callable[..., Any],
     url: str,
@@ -142,6 +150,8 @@ def get_with_retry(
     APIs have outages of a few minutes (Open-Meteo's archive returned 500 for
     the whole of a 50-second retry on 2026-12-01), so one failed request must
     not end the whole run. Each retry waits longer, about 7.5 minutes in all.
+    Every caller reads JSON, and an outage can also answer 200 with an empty
+    body (Open-Meteo on 2026-12-02), so that is retried the same way.
     """
     attempts = len(waits) + 1
     options: dict[str, Any] = {"params": params, "timeout": timeout}
@@ -160,6 +170,8 @@ def get_with_retry(
         if response.status_code == 429:
             sleep(int(response.headers.get("x-ratelimit-reset", 60)) + 1)
         elif response.status_code >= 500 and attempt < attempts - 1:
+            sleep(waits[attempt])
+        elif response.status_code < 300 and not _is_json(response) and attempt < attempts - 1:
             sleep(waits[attempt])
         else:
             break

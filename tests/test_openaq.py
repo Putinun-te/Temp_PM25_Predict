@@ -241,3 +241,34 @@ def test_a_lasting_outage_still_fails_without_a_wasted_last_wait(fake_response):
     with pytest.raises(requests.HTTPError):
         get_with_retry(lambda url, **_: fake_response({}, status_code=503), "u", {}, waits.append, pause=0, waits=(1.0, 2.0))
     assert [w for w in waits if w] == [1.0, 2.0]
+
+
+class NotJson:
+    """A 200 answer with an empty body, as Open-Meteo sent on 2026-12-02."""
+
+    status_code = 200
+    headers: dict = {}
+
+    def raise_for_status(self) -> None:
+        pass
+
+    def json(self):
+        raise requests.exceptions.JSONDecodeError("Expecting value", "", 0)
+
+
+def test_an_empty_ok_answer_is_retried(fake_response):
+    from pm25.ingest import RETRY_WAITS, get_with_retry
+
+    responses = [NotJson(), NotJson(), fake_response({"ok": True})]
+    waits: list[float] = []
+    response = get_with_retry(lambda url, **_: responses.pop(0), "u", {}, waits.append, pause=0)
+    assert response.json() == {"ok": True}
+    assert [w for w in waits if w] == list(RETRY_WAITS[:2])
+
+
+def test_an_answer_that_stays_empty_still_fails():
+    from pm25.ingest import get_with_retry
+
+    response = get_with_retry(lambda url, **_: NotJson(), "u", {}, lambda _: None, pause=0)
+    with pytest.raises(ValueError):
+        response.json()
