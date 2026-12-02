@@ -58,3 +58,21 @@ Mean over 14 slots (PM2.5 and PM10 at four horizons, temperature and humidity at
 | Newest 90 days | 0.77 | 0.43 | 0.21 | 18.6 |
 
 ACI aims closest to 80 % but loses to the level ranges on interval score and does not stop coverage dropping for a month at a time. Added to the real range selection with the weekly refit the pipeline uses, it won no slot. Lower interval score is better.
+
+## Against CAMS (started 2026-12-02, too few days to judge)
+
+Does the model beat CAMS, the European global air quality forecast, for Bangkok? The daily run has archived each morning's CAMS PM2.5 forecast for today and tomorrow since 14 November 2026. Both forecasts are issued in the morning and scored against the same measured city daily median. CAMS is also scored with its own mean error removed, using only days measured before each forecast was issued, which a CAMS user could have done.
+
+```bash
+python experiments/compare_cams.py --out out/cams_days.csv
+```
+
+First look, 17 days (14 November to 1 December 2026), µg/m³:
+
+| Day | Our MAE | CAMS MAE | CAMS mean error | Persistence MAE | Days ours was closer |
+|---|---|---|---|---|---|
+| Today | 2.65 | 5.43 | −1.85 | 3.77 | 71 % |
+| Tomorrow | 5.42 | 5.24 | −1.46 | 4.81 | 47 % |
+
+On the 9 to 10 days where CAMS could be corrected for its bias, ours had 1.97 against 4.13 today and 4.18 against 4.65 tomorrow. Today is a clear lead: the model knows yesterday's measured value, and CAMS runs low on average yet swings wide on single days (33.5 forecast against 16.7 measured on 18 November). Tomorrow is level, and in this window the model ran high for about a week (20 to 26 November), which the live accuracy page also shows. Seventeen days of one season say little. Rerun once about 60 days have both forecasts, around the end of January 2027, before deciding whether CAMS goes in as a feature (planned for February).
+

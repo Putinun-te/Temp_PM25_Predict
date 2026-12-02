@@ -1,3 +1,5 @@
+import json
+
 import pandas as pd
 
 from pm25.report import append_history, build_report, forecast_table, write_pdf
@@ -100,3 +102,15 @@ def test_pdf_handles_missing_values(tmp_path):
     path = tmp_path / "report.pdf"
     write_pdf(path, forecast(status="stale", value=None), forecast_table(forecast(value=None)))
     assert path.exists()
+
+
+def test_drivers_are_kept_in_the_history_as_json(tmp_path):
+    document = forecast()
+    drivers = {"typical": 26.7, "typical_days": 60, "parts": {"recent": 1.3, "wind": -2.2}}
+    document["daily"][0]["pm25_drivers"] = drivers
+    history = append_history(tmp_path / "forecast_history.csv", forecast_table(document))
+    pm25 = history[(history["kind"] == "daily") & (history["target"] == "pm25")].iloc[0]
+    assert json.loads(pm25["drivers"]) == drivers
+    stored = pd.read_csv(tmp_path / "forecast_history.csv")
+    assert json.loads(stored.loc[(stored["kind"] == "daily") & (stored["target"] == "pm25"), "drivers"].iloc[0]) == drivers
+    assert stored.loc[stored["target"] == "pm10", "drivers"].isna().all()
