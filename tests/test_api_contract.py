@@ -62,6 +62,15 @@ def test_forecast_document_matches_the_description(tmp_path):
     assert "pm10" in forecast["station_forecasts"][1]["today"]
 
 
+def test_a_forecast_with_drivers_matches_the_description():
+    day = {"date": "2026-11-13", "label": "today", "horizon_days": 1, "pm25": 30.1,
+           "pm25_drivers": {"typical": 27.5, "typical_days": 60, "parts": {"recent": 1.0, "wind": -0.3, "rain": 1.9}}}
+    document = {"as_of": "2026-11-13", "latest_data_date": "2026-11-12", "daily": [day], "monthly": [], "station_forecasts": []}
+    assert errors("Forecast", document) == []
+    day["pm25_drivers"] = {"typical": 27.5, "parts": {"recent": "high"}}
+    assert errors("Forecast", document) != []
+
+
 def test_a_station_with_pm10_but_no_pm25_day_still_matches():
     # merge_pm10 can add a day the PM2.5 forecast lacks.
     merged = merge_pm10([{"location_id": 906}], [{"location_id": 906, "today": {"pm10": 44.0}}])

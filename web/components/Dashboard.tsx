@@ -7,6 +7,7 @@ import { dataBase, dayBeforeForecasts, loadAccuracy, loadForecast, loadHistory, 
 import { DAY_LABELS, type Forecast, type HourlyForecast, type HourlyTarget, type Point, type StationsFile } from "@/lib/types";
 import { dayLabel } from "@/lib/format";
 import { AqiLegend } from "./AqiBadge";
+import DriversView from "./DriversView";
 import ForecastCards from "./ForecastCards";
 import GistdaReference from "./GistdaReference";
 import HistoryChart from "./HistoryChart";
@@ -88,6 +89,8 @@ export default function Dashboard() {
         </>
       )}
 
+      {forecast && <DriversView days={forecast.daily} />}
+
       {hourly && hourly.as_of === forecast?.as_of && (
         <>
           <h2>{t("hourlyTitle")}</h2>
@@ -144,7 +147,7 @@ export default function Dashboard() {
         <>
           <h2>{t("stationsTitle")}</h2>
           {forecast?.station_forecasts && (
-            <div className="lang" role="group" aria-label={t("stationsTitle")}>
+            <div className="lang wrap" role="group" aria-label={t("stationsTitle")}>
               {(["measured", ...DAY_LABELS.filter((label) => forecast.station_forecasts?.some((item) => item[label]))] as MapMode[]).map((mode) => (
                 <button key={mode} type="button" aria-pressed={mapMode === mode} className={mapMode === mode ? "active" : ""} onClick={() => setMapMode(mode)}>
                   {mode === "measured" ? t("mapMeasured") : mode === "today" ? t("mapToday") : mode === "tomorrow" ? t("mapTomorrow") : dayLabel(mode, t)}

@@ -215,6 +215,21 @@ const STRINGS = {
     en: "A reference from GISTDA's satellite and model estimate, not a station measurement and not used by our model.",
     th: "ค่าอ้างอิงจากการประมาณด้วยดาวเทียมและแบบจำลองของ GISTDA ไม่ใช่ค่าจากสถานีตรวจวัด และไม่ได้ใช้ในโมเดลของเรา",
   },
+  driversTitle: { en: "Why this forecast?", th: "ทำไมพยากรณ์ออกมาเท่านี้" },
+  driversTypical: { en: "Typical day at this time of year:", th: "วันปกติในช่วงนี้ของปี:" },
+  driversModel: { en: "Model forecast,", th: "ค่าพยากรณ์จากโมเดล" },
+  driversNote: {
+    en: "The model's average over {n} typical days (days within a month of this date, from earlier years), then how much each group of inputs moved this forecast away from it. Red pushes the value up; green pulls it down. Inputs that tend to come together, such as dry, calm days with many fires, share the credit. Days forecast by a simple rule have no breakdown.",
+    th: "เริ่มจากค่าเฉลี่ยที่โมเดลให้กับวันปกติ {n} วัน คือวันในช่วงหนึ่งเดือนรอบวันที่นี้ของปีก่อน ๆ แล้วแสดงว่าข้อมูลแต่ละกลุ่มดันค่าพยากรณ์ออกจากค่านั้นมากแค่ไหน สีแดงดันค่าขึ้น สีเขียวดึงค่าลง ข้อมูลที่มักมาด้วยกัน เช่น วันแห้ง ลมนิ่ง และมีจุดเผามาก จะแบ่งผลกันไป วันที่ใช้วิธีพื้นฐานจะไม่มีการแยกส่วนนี้",
+  },
+  driverRecent: { en: "Dust in recent days", th: "ฝุ่นในช่วงวันที่ผ่านมา" },
+  driverModelled: { en: "CAMS air quality model", th: "แบบจำลองคุณภาพอากาศ CAMS" },
+  driverWind: { en: "Wind", th: "ลม" },
+  driverRain: { en: "Rain, humidity and cloud", th: "ฝน ความชื้น และเมฆ" },
+  driverTemperature: { en: "Temperature and pressure", th: "อุณหภูมิและความกดอากาศ" },
+  driverFires: { en: "Fires (NASA FIRMS)", th: "จุดเผา (NASA FIRMS)" },
+  driverCalendar: { en: "Time of year and weekday", th: "ช่วงเวลาของปีและวันในสัปดาห์" },
+  driverOther: { en: "Other inputs", th: "ข้อมูลอื่น ๆ" },
 } as const;
 
 export type StringKey = keyof typeof STRINGS;

@@ -40,6 +40,21 @@ const chances = {
   items: { type: "object", required: ["threshold", "p"], properties: { threshold: number, p: { type: ["number", "null"], minimum: 0, maximum: 1 } } },
 };
 
+const drivers = {
+  type: "object",
+  description:
+    "Why the model forecast is what it is: the model's average over typical days at this time of year, and how much each group of inputs moved the forecast from it " +
+    "(exact Shapley values over the groups). typical plus the parts equals the model forecast, before any bias correction and rounding. " +
+    "Groups: recent (measured dust in recent days), modelled (CAMS air quality model), wind, rain (rain, humidity and cloud), temperature (temperature and pressure), fires (NASA FIRMS), calendar (time of year and weekday). " +
+    "Only on days where a model, not a simple rule, made the forecast.",
+  required: ["typical", "parts"],
+  properties: {
+    typical: number,
+    typical_days: { ...integer, minimum: 1, description: "How many typical days the average is over" },
+    parts: { type: "object", additionalProperties: number },
+  },
+};
+
 const errorResponse = (description: string) => ({
   description,
   content: { "application/json": { schema: ref("Error") } },
@@ -114,8 +129,10 @@ export const SPEC = {
           ...targetFields(TARGETS),
           pm25_p_above_standard: maybeNumber,
           pm25_p_above: chances,
+          pm25_drivers: drivers,
           pm10_p_above_standard: maybeNumber,
           pm10_p_above: chances,
+          pm10_drivers: drivers,
           temp_c_model: { ...maybeNumber, description: "Model forecast before the bias correction" },
           temp_c_bias: { ...maybeNumber, description: "Half the mean error of the last 30 scored days, added to the model forecast" },
           tmd_temp_c: { ...number, description: "Thai Meteorological Department forecast, for reference" },

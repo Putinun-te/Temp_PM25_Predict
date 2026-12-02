@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import logging
 from pathlib import Path
 from typing import Any
 
@@ -12,6 +13,7 @@ import pandas as pd
 
 from pm25.features import (
     ALL_TARGETS,
+    TARGETS,
     UNITS,
     build_features,
     daily_baselines,
@@ -21,6 +23,7 @@ from pm25.features import (
     with_weather_targets,
 )
 from pm25.evaluate import entry_chance_above, entry_chances_above, range_for, recent_bias
+from pm25.explain import drivers
 from pm25.train import CANDIDATES, model_path
 
 FORECAST_FILENAME = "forecast.json"
@@ -28,6 +31,8 @@ SCHEMA_VERSION = 2
 # Horizon 1 is today. After tomorrow a day is labelled by how many days it lies after today.
 DAILY_LABELS = {1: "today", 2: "tomorrow", **{horizon: f"day{horizon - 1}" for horizon in range(3, 8)}}
 MONTHS_AHEAD = (1, 2, 3)
+
+log = logging.getLogger(__name__)
 
 
 def _rounded(value: float) -> float | None:
@@ -72,7 +77,8 @@ def _daily_row(
     target_date = origin + pd.Timedelta(days=horizon)
     date_key = target_date.date().isoformat()
     row: dict[str, Any] = {"date": date_key, "label": DAILY_LABELS[horizon], "horizon_days": horizon}
-    features = build_features(targets, exogenous, horizon).loc[[origin]]
+    every_origin = build_features(targets, exogenous, horizon)
+    features = every_origin.loc[[origin]]
     for target in ALL_TARGETS:
         slot = f"{target}_h{horizon}"
         entry = registry["daily"].get(slot)
@@ -80,7 +86,17 @@ def _daily_row(
             continue
         method = entry["method"]
         if method in CANDIDATES:
-            value = joblib.load(model_path(models_dir, slot)).predict(model_inputs(features, entry))[0]
+            model = joblib.load(model_path(models_dir, slot))
+            inputs = model_inputs(features, entry)
+            value = model.predict(inputs)[0]
+            if target in TARGETS:
+                try:
+                    explained = drivers(model, inputs, every_origin, origin, horizon, target)
+                except Exception as error:  # The explanation is an extra; the forecast must still publish.
+                    log.warning("No drivers for %s: %s", slot, error)
+                    explained = None
+                if explained is not None:
+                    row[f"{target}_drivers"] = explained
         else:
             value = daily_baselines(targets[target], horizon)[method].loc[origin]
         if entry.get("bias_correction") and not pd.isna(value):

@@ -34,6 +34,7 @@ Every job reads the `data` branch, adds to it and writes it back as a single com
 | `pm25.publish` | Writes the document to Firebase in one atomic request |
 | `pm25.hourly` | Hourly city forecast for the morning, afternoon and evening runs |
 | `pm25.station_model` | Pooled per-station forecasts for seven days |
+| `pm25.explain` | How much each group of inputs moved a daily PM forecast from a typical day |
 | `pm25.monitor` | Scores every published forecast against what was measured |
 | `pm25.warehouse` | Loads the layers into Azure SQL and reads back what it holds |
 | `pm25.served` | Keeps each forecast's inputs and compares them with the stored data later |
@@ -365,6 +366,10 @@ For PM and temperature the honest figure is close to 80 % or above it, so the pu
 ### Chance above the standard
 
 City and station daily forecasts carry `pm25_p_above` and `pm10_p_above` (stations: `p_above`), a list of `{threshold, p}`: the chance that the daily mean goes above each edge of the Pollution Control Department colour bands, PM2.5 25, 37.5 and 75 µg/m³ and PM10 80 and 120 µg/m³. `pm25_p_above_standard` (stations: `p_above_standard`) repeats the chance above the Thai 24-hour standard. A chance comes from the signed errors of past walk-forward forecasts in the same band of forecast level: the share of them that, added to today's forecast, would land above the edge. Each edge is published for a slot only when, on the newest year, it was crossed at least ten times and the chance beat always quoting the historical rate (Brier score). Run of 2026-11-20, city PM2.5 today: above 25 Brier 0.070 against 0.209 (94 days above), above 37.5 0.027 against 0.054 (18 days). The city never went above 75 µg/m³ in the newest year, nor PM10 above 80, so those are not published; single stations did go above 75, so stations carry it. With 18 city days above the standard the chance is coarse: in testing, days given 60 to 80 % went above about half the time. Each published chance is kept in the forecast history (`p_above`, JSON) and scored once the day is measured: the accuracy page shows the live Brier score of each edge next to always quoting the share of days that went above it in the same window.
+
+### Why a forecast is high or low
+
+Every PM2.5 and PM10 day made by a model carries `pm25_drivers` or `pm10_drivers`: `typical`, the model's average over 60 typical days (within a month of the same date in earlier years, ending a month before the forecast), and `parts`, how much each group of inputs moved this forecast away from it. The groups are recent measured dust, the CAMS air quality model, wind, rain (with humidity and cloud), temperature (with pressure), fires and the calendar. Each part is the group's exact Shapley value: its average effect when switched from typical to today's values, over every order of switching the seven groups, so `typical` plus the parts is the model forecast for any model, including the models of the change and the blends. Groups that move together (dry, calm days with many fires) share the credit, so a part says how much the forecast leaned on that group, not what would happen if only that group changed. It costs 128 predictions of 60 rows per slot, a few seconds a day. Days made by a simple rule have no parts. The dashboard shows them under "Why this forecast?" (`pm25.explain`).
 
 ### Seven-day forecast
 

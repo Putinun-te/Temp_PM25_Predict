@@ -236,7 +236,7 @@ export default function AccuracyView() {
               </button>
             ))}
           </div>
-          <div className="lang" role="group" aria-label={t("horizon")}>
+          <div className="lang wrap" role="group" aria-label={t("horizon")}>
             {chartLabels.map((label) => (
               <button key={label} type="button" aria-pressed={shownLabel === label} className={shownLabel === label ? "active" : ""} onClick={() => setChartLabel(label)}>
                 {dayLabel(label, t)}

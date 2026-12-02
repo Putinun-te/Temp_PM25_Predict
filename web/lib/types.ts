@@ -9,6 +9,17 @@ export interface ChanceAbove {
 
 export type Method = string;
 
+export const DRIVER_GROUPS = ["recent", "modelled", "wind", "rain", "temperature", "fires", "calendar", "other"] as const;
+export type DriverGroup = (typeof DRIVER_GROUPS)[number];
+
+export interface Drivers {
+  /** The model's average over typical days at this time of year. */
+  typical: number;
+  typical_days?: number;
+  /** Shapley value of each group of inputs; typical plus the parts is the model forecast. */
+  parts: Partial<Record<string, number>>;
+}
+
 export interface DailyForecast {
   date: string;
   label: string; // "today", "tomorrow", then "day2" to "day6": days after today
@@ -27,6 +38,9 @@ export interface DailyForecast {
   /** Chance above each tested colour-band edge, lowest edge first. */
   pm25_p_above?: ChanceAbove[] | null;
   pm10_p_above?: ChanceAbove[] | null;
+  /** How much each group of inputs moved a model forecast from a typical day; absent for simple rules. */
+  pm25_drivers?: Drivers;
+  pm10_drivers?: Drivers;
   temp_c?: number | null;
   temp_c_low?: number | null;
   temp_c_high?: number | null;
