@@ -15,6 +15,7 @@ Every job reads the `data` branch, adds to it and writes it back as a single com
 | Time (Bangkok) | Job | What it does |
 |---|---|---|
 | 07:17 | Daily forecast | Fetches missing hours, checks data quality, retrains weekly, forecasts, scores past forecasts, loads Azure SQL |
+| 09:17 | Daily forecast, fallback | Runs the same job again only if today's forecast was not published, for example after a source API outage |
 | 10:00 | Power BI refresh | Imports the views from Azure SQL |
 | 10:37 | Health check | Opens a GitHub issue if any output is missing or stale, the published JSON no longer matches the OpenAPI description, or a file on the data branch passes 45 MB; comments again, and fails the run, only when the kinds of problems change; a known problem passes with a warning while the issue stays open |
 | 13:03 | Hourly update | Repeats the hourly forecast with station hours up to 09:00, adds TMD values the morning missed |
@@ -201,7 +202,7 @@ The first OpenAQ load takes about 30 minutes because requests are paced for the 
 
 | Setting | Value |
 |---|---|
-| Schedule | 00:17 UTC, which is 07:17 in Bangkok; GitHub may start it some minutes late |
+| Schedule | 00:17 UTC, which is 07:17 in Bangkok; GitHub may start it some minutes late. A fallback at 09:17 runs only if today's forecast is missing |
 | Overlap | A concurrency group stops two runs overlapping |
 | Timeout | 120 minutes, for the first load of a new data source |
 | State | Data, models and reports live on a `data` branch that always holds a single commit |

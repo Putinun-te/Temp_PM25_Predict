@@ -19,8 +19,8 @@ const STRINGS = {
   howScroll: { en: "Scroll sideways to see the whole diagram.", th: "เลื่อนซ้ายขวาเพื่อดูแผนภาพทั้งหมด" },
   howStepsTitle: { en: "Each day, Bangkok time", th: "ในแต่ละวัน (เวลากรุงเทพฯ)" },
   howDaily: {
-    en: "07:17 Daily forecast: fetches the missing station hours and weather, checks data quality, retrains once a week, forecasts, scores past forecasts and loads Azure SQL.",
-    th: "07:17 พยากรณ์รายวัน: ดึงข้อมูลสถานีและอากาศที่ยังขาด ตรวจคุณภาพข้อมูล ฝึกโมเดลใหม่สัปดาห์ละครั้ง พยากรณ์ ให้คะแนนพยากรณ์ที่ผ่านมา และโหลดเข้า Azure SQL",
+    en: "07:17 Daily forecast: fetches the missing station hours and weather, checks data quality, retrains once a week, forecasts, scores past forecasts and loads Azure SQL. If it fails, it runs again at 09:17.",
+    th: "07:17 พยากรณ์รายวัน: ดึงข้อมูลสถานีและอากาศที่ยังขาด ตรวจคุณภาพข้อมูล ฝึกโมเดลใหม่สัปดาห์ละครั้ง พยากรณ์ ให้คะแนนพยากรณ์ที่ผ่านมา และโหลดเข้า Azure SQL ถ้าล้มจะรันใหม่ตอน 09:17",
   },
   howPowerBi: { en: "10:00 Power BI imports the views from Azure SQL.", th: "10:00 Power BI ดึงข้อมูลจาก Azure SQL" },
   howHourly: {

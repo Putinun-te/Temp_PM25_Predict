@@ -11,6 +11,9 @@ on:
     # 00:17 UTC is 07:17 in Bangkok. An off-minute avoids the busiest start
     # times; GitHub may still start scheduled runs some minutes late.
     - cron: "17 0 * * *"
+    # 02:17 UTC (09:17) is a fallback: it runs only when today's forecast was not
+    # published, for example when a source API was down at 07:17.
+    - cron: "17 2 * * *"
 
 permissions:
   contents: write # Needed only to update the data branch
@@ -21,7 +24,35 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  due:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      run: ${{ steps.check.outputs.run }}
+    steps:
+      - name: Skip the fallback run when today's forecast is published
+        id: check
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [ "${{ github.event.schedule }}" != "17 2 * * *" ]; then
+            echo "run=true" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          today=$(TZ=Asia/Bangkok date +%F)
+          published=$(gh api "repos/${{ github.repository }}/contents/models/forecast.json?ref=data" \
+            -H "Accept: application/vnd.github.raw" | jq -r .as_of || true)
+          if [ "$published" = "$today" ]; then
+            echo "The forecast for $today is already published; nothing to do." | tee -a "$GITHUB_STEP_SUMMARY"
+            echo "run=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "The newest forecast is for ${published:-nothing}, so the fallback run publishes $today." | tee -a "$GITHUB_STEP_SUMMARY"
+            echo "run=true" >> "$GITHUB_OUTPUT"
+          fi
+
   forecast:
+    needs: due
+    if: ${{ needs.due.outputs.run == 'true' }}
     runs-on: ubuntu-latest
     timeout-minutes: 120 # A first load of a new data source can take most of an hour
     env:
