@@ -22,7 +22,7 @@ Every job reads the `data` branch, adds to it and writes it back as a single com
 | 14:37 | Health check | Also checks that the afternoon hourly update used hours up to 09:00 |
 | 19:03 | Hourly update | Repeats it again with hours up to 16:00 |
 | 20:37 | Health check | Also checks that the evening hourly update used hours up to 16:00 |
-| Mon 09:07 | Weekly summary | Posts a GitHub issue: the week's measurements, live scores, chances, alerts, failed runs and the coming week |
+| Mon 09:07 | Weekly summary | Posts a GitHub issue: the week's measurements, live scores, chances, what moved the PM2.5 forecasts, alerts, failed runs and the coming week |
 
 | Module | Responsibility |
 |---|---|

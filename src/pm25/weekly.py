@@ -2,18 +2,20 @@
 
 Written every Monday as a GitHub issue, so the haze season can be followed
 without opening the dashboard. Everything comes from files the daily run
-already writes: the silver daily data, the live accuracy summary and the
-newest forecast.
+already writes: the silver daily data, the live accuracy summary, the
+published forecast history and the newest forecast.
 """
 
 from __future__ import annotations
 
+import json
 from datetime import date, timedelta
 from typing import Any
 
 import pandas as pd
 
 from pm25.evaluate import STANDARDS
+from pm25.explain import GROUPS
 
 WEEK_DAYS = 7
 TARGET_NAMES = {"pm25": "PM2.5", "pm10": "PM10", "temp_c": "Temperature", "rh_pct": "Humidity"}
@@ -26,6 +28,18 @@ EXTRA_NAMES = {
     "hourly_pm10_evening": "Hourly PM10, evening run",
     "stations": "Station PM2.5",
     "stations_pm10": "Station PM10",
+}
+
+# As on the dashboard's "Why this forecast?" panel.
+GROUP_NAMES = {
+    "recent": "Dust in recent days",
+    "modelled": "CAMS air quality model",
+    "wind": "Wind",
+    "rain": "Rain, humidity and cloud",
+    "temperature": "Temperature and pressure",
+    "fires": "Fires (NASA FIRMS)",
+    "calendar": "Time of year and weekday",
+    "other": "Other inputs",
 }
 
 
@@ -136,6 +150,57 @@ def _chance_scores(summary: dict[str, Any]) -> list[str]:
     ]
 
 
+def _week_drivers(history: pd.DataFrame | None, start: date, end: date) -> pd.DataFrame:
+    """The parts published with each PM2.5 forecast for tomorrow, one row per target day in the week."""
+    if history is None or history.empty or "drivers" not in history:
+        return pd.DataFrame()
+    rows = history[(history["kind"] == "daily") & (history["target"] == "pm25") & (history["label"] == "tomorrow")]
+    rows = rows[rows["drivers"].notna() & (rows["drivers"].astype(str).str.strip() != "")]
+    rows = rows.assign(day=pd.to_datetime(rows["period"]).dt.date)
+    rows = rows[(rows["day"] >= start) & (rows["day"] <= end)].drop_duplicates("day", keep="last")
+    table = []
+    for day, drivers in zip(rows["day"], rows["drivers"]):
+        try:
+            parsed = json.loads(drivers)
+        except (TypeError, ValueError):
+            continue
+        table.append({"day": day, "typical": parsed.get("typical"), **parsed.get("parts", {})})
+    return pd.DataFrame(table)
+
+
+def _drivers(history: pd.DataFrame | None, start: date, end: date) -> list[str]:
+    lines = ["## Why PM2.5 forecasts were high or low, last 7 days", ""]
+    week = _week_drivers(history, start, end)
+    groups = [name for name in GROUPS if name in week.columns]
+    if week.empty or not groups:
+        return lines + ["No forecast for tomorrow published its drivers this week.", ""]
+    parts = week[groups]
+    model = week["typical"] + parts.sum(axis=1)
+    lines += [
+        f"{len(week)} PM2.5 forecasts for tomorrow, as published for days in this week. A typical day at this time "
+        f"of year averaged {week['typical'].mean():.1f} µg/m³ and the forecasts {model.mean():.1f}. Each part says "
+        "how much a group of inputs moved a forecast away from the typical day, in µg/m³; the groups that moved the "
+        "forecasts most come first.",
+        "",
+        "| Inputs | Mean part | Largest push up | Largest pull down |",
+        "|---|---|---|---|",
+    ]
+
+    def extreme(values: pd.Series, up: bool) -> str:
+        index = values.idxmax() if up else values.idxmin()
+        value = values[index]
+        if pd.isna(value) or (value <= 0 if up else value >= 0):
+            return "–"
+        return f"{value:+.1f} ({week.loc[index, 'day']})"
+
+    for name in parts.abs().mean().sort_values(ascending=False).index:
+        values = parts[name]
+        lines.append(
+            f"| {GROUP_NAMES.get(name, name)} | {values.mean():+.1f} | {extreme(values, True)} | {extreme(values, False)} |"
+        )
+    return lines + [""]
+
+
 def _outlook(forecast: dict[str, Any] | None) -> list[str]:
     lines = ["## The coming week", ""]
     if not forecast:
@@ -180,6 +245,7 @@ def build_weekly(
     forecast: dict[str, Any] | None,
     today: date,
     served_check: dict[str, Any] | None = None,
+    history: pd.DataFrame | None = None,
 ) -> str:
     """Return the weekly summary as Markdown for the seven days before `today`."""
     start, end = today - timedelta(days=WEEK_DAYS), today - timedelta(days=1)
@@ -189,6 +255,7 @@ def build_weekly(
     lines += _city_scores(summary)
     lines += _extra_scores(summary)
     lines += _chance_scores(summary)
+    lines += _drivers(history, start, end)
     alerts = summary.get("alerts") or []
     lines += ["## Alerts", ""] + ([f"- {alert}" for alert in alerts] or ["None."]) + [""]
     lines += _inputs(served_check)

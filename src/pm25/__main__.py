@@ -647,12 +647,14 @@ def _weekly(args: argparse.Namespace, config: Config) -> int:
     silver_path = layer(config.data_dir, SILVER) / DAILY_FILENAME
     daily = pd.read_csv(silver_path) if silver_path.exists() else pd.DataFrame(columns=["date", *ALL_TARGETS])
     gold = layer(config.data_dir, GOLD)
+    history_path = gold / HISTORY_FILENAME
     text = build_weekly(
         daily,
         _read_json(gold / SUMMARY_FILENAME),
         _read_json(gold / FORECAST_FILENAME),
         _as_of().date(),
         _read_json(gold / SERVED_CHECK_FILENAME),
+        pd.read_csv(history_path, dtype=str) if history_path.exists() else None,
     )
     if args.output:
         Path(args.output).write_text(text, encoding="utf-8")
