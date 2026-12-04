@@ -18,6 +18,10 @@ An automated pipeline that forecasts PM2.5, PM10, temperature and humidity for B
 - A forecast slot publishes a model only if it beats every simple rule by 1 % over all test folds and over the newest 90 days; otherwise it publishes the rule.
 - Ranges meant to hold 80 % of outcomes are checked on held-out data, and live coverage is monitored.
 
+![The dashboard's "Why this forecast?" panel for 5 December 2026: a typical day at 27.7 µg/m³, then wind +3.5, recent dust +2.9 and rain, humidity and cloud +2.5, reaching the model's 35.8](media/drivers.png)
+
+*Every model forecast comes with its reasons. On 4 December the PM2.5 forecast for the next day was 35.8 µg/m³, against 27.7 on a typical early-December day: light wind, dust already in the air and damp weather pushed it up. The parts are exact Shapley values over seven groups of inputs, so they add up to the forecast.*
+
 ## What it shows
 
 | Area | What was done |

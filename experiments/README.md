@@ -76,3 +76,17 @@ First look, 17 days (14 November to 1 December 2026), µg/m³:
 
 On the 9 to 10 days where CAMS could be corrected for its bias, ours had 1.97 against 4.13 today and 4.18 against 4.65 tomorrow. Today is a clear lead: the model knows yesterday's measured value, and CAMS runs low on average yet swings wide on single days (33.5 forecast against 16.7 measured on 18 November). Tomorrow is level, and in this window the model ran high for about a week (20 to 26 November), which the live accuracy page also shows. Seventeen days of one season say little. Rerun once about 60 days have both forecasts, around the end of January 2027, before deciding whether CAMS goes in as a feature (planned for February).
 
+
+## Burning season summary (script ready 2026-12-04, run after April 2027)
+
+How well did the live forecasts warn of days over the PM2.5 standard (37.5 µg/m³) during the 2026–27 season, and what were the worst forecasts leaning on? The script reads the published history and the measured city daily values and prints three tables:
+
+- for each lead (0 = same day, 1 = tomorrow, up to 6 days ahead): days over the standard, how many were warned of, misses, false alarms and the MAE. A forecast warns when its published chance of exceeding the standard is at least 50 %; rows from before that chance was recorded (until late November 2026) warn when the forecast itself is over the standard;
+- for each day over the standard, the longest lead from which every forecast for that day warned (`warned_from`, −1 when even the same-day forecast missed);
+- the worst forecasts for tomorrow with their published drivers, and the mean part of each group in those misses against every forecast with drivers (drivers were published from 3 December 2026).
+
+```bash
+python experiments/season_summary.py --start 2026-11-01 --end 2027-04-30 --out out/season_days.csv
+```
+
+`--target pm10` scores PM10 against 120 µg/m³. As of 3 December no day had been over the standard, so the tables are empty for now; the season peaks from January to March.
