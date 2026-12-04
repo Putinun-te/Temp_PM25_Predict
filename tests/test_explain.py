@@ -56,7 +56,8 @@ def test_typical_days_are_the_same_time_of_year_and_not_the_last_month():
     index = pd.date_range("2022-01-01", "2026-12-01", freq="D")
     features = pd.DataFrame({"pm25_lag0": 1.0}, index=index)
     rows = typical_days(features, pd.Timestamp("2026-12-01"), 1, "pm25")
-    assert len(rows) == 60
+    # Every origin from 1 November to about 31 December in 2022 to 2025 (61 or 62 days), and 1 November 2026.
+    assert 4 * 61 < len(rows) <= 4 * 62 + 1
     assert rows.index.min().year == 2022 and rows.index.max() <= pd.Timestamp("2026-11-01")
     target_days = (rows.index + pd.Timedelta(days=1)).day_of_year
     assert all(min(abs(d - 336), 365 - abs(d - 336)) <= 30 for d in target_days)
@@ -66,7 +67,7 @@ def test_a_short_history_falls_back_to_the_last_year():
     index = pd.date_range("2026-03-01", "2026-12-01", freq="D")
     features = pd.DataFrame({"pm25_lag0": 1.0}, index=index)
     rows = typical_days(features, pd.Timestamp("2026-12-01"), 1, "pm25")
-    assert len(rows) == 60 and rows.index.max() <= pd.Timestamp("2026-11-01")
+    assert len(rows) == 246 and rows.index.max() <= pd.Timestamp("2026-11-01")
 
 
 def synthetic_inputs():
@@ -97,7 +98,7 @@ def test_a_model_forecast_carries_parts_that_add_up_to_it(tmp_path):
     today = forecast["daily"][0]
     drivers = today["pm25_drivers"]
     assert list(drivers["parts"]) == ["recent", "modelled", "wind", "rain", "temperature", "fires", "calendar"]
-    assert drivers["typical_days"] == 60
+    assert drivers["typical_days"] > 60
     model_value = model.predict(model_inputs(build_features(targets, exogenous, 1).loc[[as_of - pd.Timedelta(days=1)]], entry))[0]
     assert drivers["typical"] + sum(drivers["parts"].values()) == pytest.approx(model_value, abs=0.5)
     # Baseline slots and weather targets carry no drivers.

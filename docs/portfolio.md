@@ -28,9 +28,9 @@ An automated pipeline that forecasts PM2.5, PM10, temperature and humidity for B
 |---|---|
 | Data engineering | Incremental ingestion from five public sources (OpenAQ, Open-Meteo, NASA FIRMS, TMD, GISTDA); bronze/silver/gold layers on a git branch, the growing station file split by year to stay under GitHub's file limits; data quality checks; loading into Azure SQL |
 | Machine learning | Walk-forward evaluation with no look-ahead, baselines for every forecast, a promotion gate, gradient boosting and random forests, calibrated ranges and exceedance probabilities, bias correction, exact grouped Shapley values that explain each published forecast |
-| Experiment discipline | Every candidate feature tested with and without it on the same folds; rejected ideas recorded with their numbers (wind-weighted fire power, ventilation, adaptive ranges), with scripts in `experiments/` |
-| MLOps and monitoring | Scheduled retraining, live scoring of every forecast, a health check three times a day that opens a GitHub issue on stale or degraded output, a weekly summary issue |
-| Software engineering | Python package with about 250 pytest tests; TypeScript API (Azure Functions) and Next.js dashboard with Vitest; an OpenAPI contract checked from both sides, so a pipeline change that would break API clients fails in CI |
+| Experiment discipline | Every candidate feature tested with and without it on the same folds; rejected ideas recorded with their numbers (wind-weighted fire power, ventilation, adaptive ranges), with scripts in `experiments/`; the published forecasts are scored against the CAMS global forecast as the season goes on |
+| MLOps and monitoring | Scheduled retraining, live scoring of every forecast, a fallback run when the morning forecast fails, a health check three times a day that opens a GitHub issue on stale or degraded output, a weekly summary issue that also says what moved the forecasts |
+| Software engineering | Python package with 280 pytest tests; TypeScript API (Azure Functions) and Next.js dashboard with 43 Vitest tests; an OpenAPI contract checked from both sides, so a pipeline change that would break API clients fails in CI |
 | Cloud and BI | Azure Functions, App Service, Blob Storage, Azure SQL and Power BI, all optional: the forecast keeps running without them |
 
 ## Tech stack
@@ -43,7 +43,8 @@ Python (pandas, scikit-learn, joblib, pytest) · GitHub Actions · TypeScript ·
 - **No hindsight in training.** Using the weather forecast as it was issued before each day, not the observed weather, was the single biggest gain, and the only honest way to get it.
 - **Score the selection, not only the winner.** Choosing a range method on one year and reporting it on the same year made humidity ranges look fixed (84 %); repeating the choice a year earlier showed about 70 %.
 - **Watch the outputs, not just the jobs.** A job can succeed and publish nothing new, so the health check reads the published files back.
+- **Check that an explanation is stable before showing it.** The first version compared each forecast with 60 evenly spread typical days. Recomputing one day with all of them (about 220) moved the typical value by up to 1.0 µg/m³ and a part by up to 0.6, as big as many of the parts themselves, so the published parts now use every typical day.
 
 ## สรุปภาษาไทย
 
-ระบบพยากรณ์ PM2.5, PM10, อุณหภูมิ และความชื้นของกรุงเทพฯ จากข้อมูลสาธารณะ ล่วงหน้า 7 วัน (รายวัน ทั้งเมืองและ 20 สถานี) และรายชั่วโมงจนถึงสิ้นวันพรุ่งนี้ ทุกค่าพยากรณ์มีช่วงความเชื่อมั่นและโอกาสเกินมาตรฐาน และถูกให้คะแนนเทียบกับค่าที่วัดได้จริงทุกวัน GitHub Actions รันทั้งหมดโดยไม่มีเซิร์ฟเวอร์ของตัวเอง ผลแสดงผ่าน dashboard, JSON API (มี OpenAPI) และ Power BI โมเดลลดความคลาดเคลื่อนจากวิธีพื้นฐานที่ดีที่สุดได้ 10–30 % และเผยแพร่เฉพาะช่องที่ชนะวิธีพื้นฐานเท่านั้น
+ระบบพยากรณ์ PM2.5, PM10, อุณหภูมิ และความชื้นของกรุงเทพฯ จากข้อมูลสาธารณะ ล่วงหน้า 7 วัน (รายวัน ทั้งเมืองและ 20 สถานี) และรายชั่วโมงจนถึงสิ้นวันพรุ่งนี้ ทุกค่าพยากรณ์มีช่วงความเชื่อมั่นและโอกาสเกินมาตรฐาน และถูกให้คะแนนเทียบกับค่าที่วัดได้จริงทุกวัน GitHub Actions รันทั้งหมดโดยไม่มีเซิร์ฟเวอร์ของตัวเอง ผลแสดงผ่าน dashboard, JSON API (มี OpenAPI) และ Power BI โมเดลลดความคลาดเคลื่อนจากวิธีพื้นฐานที่ดีที่สุดได้ 10–30 % และเผยแพร่เฉพาะช่องที่ชนะวิธีพื้นฐานเท่านั้น ค่าพยากรณ์ PM ทุกค่าที่มาจากโมเดลมีคำอธิบายว่าปัจจัยใด (ลม ฝน ฝุ่นช่วงก่อนหน้า จุดเผา ฯลฯ) ดันค่าขึ้นหรือลงจากวันปกติเท่าไร คำนวณด้วย Shapley value แบบแม่นตรง

@@ -25,7 +25,11 @@ import pandas as pd
 # Display order; a group with no inputs in a model is left out.
 GROUPS = ("recent", "modelled", "wind", "rain", "temperature", "fires", "calendar", "other")
 TYPICAL_WINDOW_DAYS = 30
-TYPICAL_DAYS = 60
+# Every day in the window counts, up to this many. With 60 evenly spread days
+# instead (until 5 December 2026), the typical value moved by up to 1.0 µg/m³
+# and a part by up to 0.6 against using all of them; with all of them a day's
+# explanation no longer depends on which days happened to be picked.
+TYPICAL_DAYS = 400
 MIN_TYPICAL_DAYS = 20
 
 
@@ -50,7 +54,7 @@ def group_of(column: str) -> str:
 
 
 def typical_days(features: pd.DataFrame, origin: pd.Timestamp, horizon: int, target: str) -> pd.DataFrame:
-    """Up to 60 rows, evenly spread, for days within a month of the target day's date.
+    """The rows for days within a month of the target day's date, evenly thinned past TYPICAL_DAYS.
 
     Only rows at least a month before the origin count. Without enough of
     them, the last year before that is used instead.
