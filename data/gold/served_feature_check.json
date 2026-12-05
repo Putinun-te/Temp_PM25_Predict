@@ -1,0 +1,646 @@
+{
+ "days": 14,
+ "forecasts": 14,
+ "features": [
+  {
+   "feature": "nwp_cloud_pct",
+   "compared": 98,
+   "missing_at_forecast": 0,
+   "missing_now": 0,
+   "changed": 58,
+   "mean_abs_diff": 0.3363,
+   "max_abs_diff": 2.3333
+  },
+  {
+   "feature": "nwp_wind_v",
+   "compared": 98,
+   "missing_at_forecast": 0,
+   "missing_now": 0,
+   "changed": 48,
+   "mean_abs_diff": 0.0177,
+   "max_abs_diff": 0.2475
+  },
+  {
+   "feature": "nwp_wind_kmh",
+   "compared": 98,
+   "missing_at_forecast": 0,
+   "missing_now": 0,
+   "changed": 47,
+   "mean_abs_diff": 0.0186,
+   "max_abs_diff": 0.2417
+  },
+  {
+   "feature": "nwp_wind_u",
+   "compared": 98,
+   "missing_at_forecast": 0,
+   "missing_now": 0,
+   "changed": 47,
+   "mean_abs_diff": 0.0133,
+   "max_abs_diff": 0.1841
+  },
+  {
+   "feature": "nwp_temp_c",
+   "compared": 98,
+   "missing_at_forecast": 0,
+   "missing_now": 0,
+   "changed": 41,
+   "mean_abs_diff": 0.005,
+   "max_abs_diff": 0.0417
+  },
+  {
+   "feature": "nwp_pressure_hpa",
+   "compared": 98,
+   "missing_at_forecast": 0,
+   "missing_now": 0,
+   "changed": 37,
+   "mean_abs_diff": 0.0049,
+   "max_abs_diff": 0.0625
+  },
+  {
+   "feature": "nwp_rh_pct",
+   "compared": 98,
+   "missing_at_forecast": 0,
+   "missing_now": 0,
+   "changed": 34,
+   "mean_abs_diff": 0.0387,
+   "max_abs_diff": 0.375
+  },
+  {
+   "feature": "nwp_temp_c_err3",
+   "compared": 70,
+   "missing_at_forecast": 28,
+   "missing_now": 0,
+   "changed": 0,
+   "mean_abs_diff": 0.0,
+   "max_abs_diff": 0.0
+  },
+  {
+   "feature": "nwp_temp_c_err7",
+   "compared": 70,
+   "missing_at_forecast": 28,
+   "missing_now": 0,
+   "changed": 0,
+   "mean_abs_diff": 0.0,
+   "max_abs_diff": 0.0
+  },
+  {
+   "feature": "nwp_rh_pct_err3",
+   "compared": 70,
+   "missing_at_forecast": 28,
+   "missing_now": 0,
+   "changed": 0,
+   "mean_abs_diff": 0.0,
+   "max_abs_diff": 0.0
+  },
+  {
+   "feature": "nwp_rh_pct_err7",
+   "compared": 70,
+   "missing_at_forecast": 28,
+   "missing_now": 0,
+   "changed": 0,
+   "mean_abs_diff": 0.0,
+   "max_abs_diff": 0.0
+  },
+  {
+   "feature": "nwp_precip_mm",
+   "compared": 98,
+   "missing_at_forecast": 0,
+   "missing_now": 0,
+   "changed": 7,
+   "mean_abs_diff": 0.0104,
+   "max_abs_diff": 0.48
+  },
+  {
+   "feature": "pm25_lag0",
+   "compared": 98,
+   "missing_at_forecast": 0,
+   "missing_now": 0,
+   "changed": 0,
+   "mean_abs_diff": 0.0,
+   "max_abs_diff": 0.0
+  },
+  {
+   "feature": "pm25_lag1",
+   "compared": 98,
+   "missing_at_forecast": 0,
+   "missing_now": 0,
+   "changed": 0,
+   "mean_abs_diff": 0.0,
+   "max_abs_diff": 0.0
+  },
+  {
+   "feature": "pm25_lag2",
+   "compared": 98,
+   "missing_at_forecast": 0,
+   "missing_now": 0,
+   "changed": 0,
+   "mean_abs_diff": 0.0,
+   "max_abs_diff": 0.0
+  },
+  {
+   "feature": "pm25_lag6",
+   "compared": 98,
+   "missing_at_forecast": 0,
+   "missing_now": 0,
+   "changed": 0,
+   "mean_abs_diff": 0.0,
+   "max_abs_diff": 0.0
+  },
+  {
+   "feature": "pm25_lag13",
+   "compared": 98,
+   "missing_at_forecast": 0,
+   "missing_now": 0,
+   "changed": 0,
+   "mean_abs_diff": 0.0,
+   "max_abs_diff": 0.0
+  },
+  {
+   "feature": "pm25_mean3",
+   "compared": 98,
+   "missing_at_forecast": 0,
+   "missing_now": 0,
+   "changed": 0,
+   "mean_abs_diff": 0.0,
+   "max_abs_diff": 0.0
+  },
+  {
+   "feature": "pm25_mean7",
+   "compared": 98,
+   "missing_at_forecast": 0,
+   "missing_now": 0,
+   "changed": 0,
+   "mean_abs_diff": 0.0,
+   "max_abs_diff": 0.0
+  },
+  {
+   "feature": "pm25_mean14",
+   "compared": 98,
+   "missing_at_forecast": 0,
+   "missing_now": 0,
+   "changed": 0,
+   "mean_abs_diff": 0.0,
+   "max_abs_diff": 0.0
+  },
+  {
+   "feature": "pm10_lag0",
+   "compared": 98,
+   "missing_at_forecast": 0,
+   "missing_now": 0,
+   "changed": 0,
+   "mean_abs_diff": 0.0,
+   "max_abs_diff": 0.0
+  },
+  {
+   "feature": "pm10_lag1",
+   "compared": 98,
+   "missing_at_forecast": 0,
+   "missing_now": 0,
+   "changed": 0,
+   "mean_abs_diff": 0.0,
+   "max_abs_diff": 0.0
+  },
+  {
+   "feature": "pm10_lag2",
+   "compared": 98,
+   "missing_at_forecast": 0,
+   "missing_now": 0,
+   "changed": 0,
+   "mean_abs_diff": 0.0,
+   "max_abs_diff": 0.0
+  },
+  {
+   "feature": "pm10_lag6",
+   "compared": 98,
+   "missing_at_forecast": 0,
+   "missing_now": 0,
+   "changed": 0,
+   "mean_abs_diff": 0.0,
+   "max_abs_diff": 0.0
+  },
+  {
+   "feature": "pm10_lag13",
+   "compared": 98,
+   "missing_at_forecast": 0,
+   "missing_now": 0,
+   "changed": 0,
+   "mean_abs_diff": 0.0,
+   "max_abs_diff": 0.0
+  },
+  {
+   "feature": "pm10_mean3",
+   "compared": 98,
+   "missing_at_forecast": 0,
+   "missing_now": 0,
+   "changed": 0,
+   "mean_abs_diff": 0.0,
+   "max_abs_diff": 0.0
+  },
+  {
+   "feature": "pm10_mean7",
+   "compared": 98,
+   "missing_at_forecast": 0,
+   "missing_now": 0,
+   "changed": 0,
+   "mean_abs_diff": 0.0,
+   "max_abs_diff": 0.0
+  },
+  {
+   "feature": "pm10_mean14",
+   "compared": 98,
+   "missing_at_forecast": 0,
+   "missing_now": 0,
+   "changed": 0,
+   "mean_abs_diff": 0.0,
+   "max_abs_diff": 0.0
+  },
+  {
+   "feature": "om_pm25_lag0",
+   "compared": 98,
+   "missing_at_forecast": 0,
+   "missing_now": 0,
+   "changed": 0,
+   "mean_abs_diff": 0.0,
+   "max_abs_diff": 0.0
+  },
+  {
+   "feature": "om_pm25_lag1",
+   "compared": 98,
+   "missing_at_forecast": 0,
+   "missing_now": 0,
+   "changed": 0,
+   "mean_abs_diff": 0.0,
+   "max_abs_diff": 0.0
+  },
+  {
+   "feature": "om_pm25_mean3",
+   "compared": 98,
+   "missing_at_forecast": 0,
+   "missing_now": 0,
+   "changed": 0,
+   "mean_abs_diff": 0.0,
+   "max_abs_diff": 0.0
+  },
+  {
+   "feature": "om_no2_lag0",
+   "compared": 98,
+   "missing_at_forecast": 0,
+   "missing_now": 0,
+   "changed": 0,
+   "mean_abs_diff": 0.0,
+   "max_abs_diff": 0.0
+  },
+  {
+   "feature": "om_no2_lag1",
+   "compared": 98,
+   "missing_at_forecast": 0,
+   "missing_now": 0,
+   "changed": 0,
+   "mean_abs_diff": 0.0,
+   "max_abs_diff": 0.0
+  },
+  {
+   "feature": "om_no2_mean3",
+   "compared": 98,
+   "missing_at_forecast": 0,
+   "missing_now": 0,
+   "changed": 0,
+   "mean_abs_diff": 0.0,
+   "max_abs_diff": 0.0
+  },
+  {
+   "feature": "om_o3_lag0",
+   "compared": 98,
+   "missing_at_forecast": 0,
+   "missing_now": 0,
+   "changed": 0,
+   "mean_abs_diff": 0.0,
+   "max_abs_diff": 0.0
+  },
+  {
+   "feature": "om_o3_lag1",
+   "compared": 98,
+   "missing_at_forecast": 0,
+   "missing_now": 0,
+   "changed": 0,
+   "mean_abs_diff": 0.0,
+   "max_abs_diff": 0.0
+  },
+  {
+   "feature": "om_o3_mean3",
+   "compared": 98,
+   "missing_at_forecast": 0,
+   "missing_now": 0,
+   "changed": 0,
+   "mean_abs_diff": 0.0,
+   "max_abs_diff": 0.0
+  },
+  {
+   "feature": "om_so2_lag0",
+   "compared": 98,
+   "missing_at_forecast": 0,
+   "missing_now": 0,
+   "changed": 0,
+   "mean_abs_diff": 0.0,
+   "max_abs_diff": 0.0
+  },
+  {
+   "feature": "om_so2_lag1",
+   "compared": 98,
+   "missing_at_forecast": 0,
+   "missing_now": 0,
+   "changed": 0,
+   "mean_abs_diff": 0.0,
+   "max_abs_diff": 0.0
+  },
+  {
+   "feature": "om_so2_mean3",
+   "compared": 98,
+   "missing_at_forecast": 0,
+   "missing_now": 0,
+   "changed": 0,
+   "mean_abs_diff": 0.0,
+   "max_abs_diff": 0.0
+  },
+  {
+   "feature": "om_co_lag0",
+   "compared": 98,
+   "missing_at_forecast": 0,
+   "missing_now": 0,
+   "changed": 0,
+   "mean_abs_diff": 0.0,
+   "max_abs_diff": 0.0
+  },
+  {
+   "feature": "om_co_lag1",
+   "compared": 98,
+   "missing_at_forecast": 0,
+   "missing_now": 0,
+   "changed": 0,
+   "mean_abs_diff": 0.0,
+   "max_abs_diff": 0.0
+  },
+  {
+   "feature": "om_co_mean3",
+   "compared": 98,
+   "missing_at_forecast": 0,
+   "missing_now": 0,
+   "changed": 0,
+   "mean_abs_diff": 0.0,
+   "max_abs_diff": 0.0
+  },
+  {
+   "feature": "temp_c_lag0",
+   "compared": 98,
+   "missing_at_forecast": 0,
+   "missing_now": 0,
+   "changed": 0,
+   "mean_abs_diff": 0.0,
+   "max_abs_diff": 0.0
+  },
+  {
+   "feature": "temp_c_lag1",
+   "compared": 98,
+   "missing_at_forecast": 0,
+   "missing_now": 0,
+   "changed": 0,
+   "mean_abs_diff": 0.0,
+   "max_abs_diff": 0.0
+  },
+  {
+   "feature": "temp_c_mean3",
+   "compared": 98,
+   "missing_at_forecast": 0,
+   "missing_now": 0,
+   "changed": 0,
+   "mean_abs_diff": 0.0,
+   "max_abs_diff": 0.0
+  },
+  {
+   "feature": "rh_pct_lag0",
+   "compared": 98,
+   "missing_at_forecast": 0,
+   "missing_now": 0,
+   "changed": 0,
+   "mean_abs_diff": 0.0,
+   "max_abs_diff": 0.0
+  },
+  {
+   "feature": "rh_pct_lag1",
+   "compared": 98,
+   "missing_at_forecast": 0,
+   "missing_now": 0,
+   "changed": 0,
+   "mean_abs_diff": 0.0,
+   "max_abs_diff": 0.0
+  },
+  {
+   "feature": "rh_pct_mean3",
+   "compared": 98,
+   "missing_at_forecast": 0,
+   "missing_now": 0,
+   "changed": 0,
+   "mean_abs_diff": 0.0,
+   "max_abs_diff": 0.0
+  },
+  {
+   "feature": "precip_mm_lag0",
+   "compared": 98,
+   "missing_at_forecast": 0,
+   "missing_now": 0,
+   "changed": 0,
+   "mean_abs_diff": 0.0,
+   "max_abs_diff": 0.0
+  },
+  {
+   "feature": "precip_mm_lag1",
+   "compared": 98,
+   "missing_at_forecast": 0,
+   "missing_now": 0,
+   "changed": 0,
+   "mean_abs_diff": 0.0,
+   "max_abs_diff": 0.0
+  },
+  {
+   "feature": "precip_mm_mean3",
+   "compared": 98,
+   "missing_at_forecast": 0,
+   "missing_now": 0,
+   "changed": 0,
+   "mean_abs_diff": 0.0,
+   "max_abs_diff": 0.0
+  },
+  {
+   "feature": "wind_kmh_lag0",
+   "compared": 98,
+   "missing_at_forecast": 0,
+   "missing_now": 0,
+   "changed": 0,
+   "mean_abs_diff": 0.0,
+   "max_abs_diff": 0.0
+  },
+  {
+   "feature": "wind_kmh_lag1",
+   "compared": 98,
+   "missing_at_forecast": 0,
+   "missing_now": 0,
+   "changed": 0,
+   "mean_abs_diff": 0.0,
+   "max_abs_diff": 0.0
+  },
+  {
+   "feature": "wind_kmh_mean3",
+   "compared": 98,
+   "missing_at_forecast": 0,
+   "missing_now": 0,
+   "changed": 0,
+   "mean_abs_diff": 0.0,
+   "max_abs_diff": 0.0
+  },
+  {
+   "feature": "wind_u_lag0",
+   "compared": 98,
+   "missing_at_forecast": 0,
+   "missing_now": 0,
+   "changed": 0,
+   "mean_abs_diff": 0.0,
+   "max_abs_diff": 0.0
+  },
+  {
+   "feature": "wind_u_lag1",
+   "compared": 98,
+   "missing_at_forecast": 0,
+   "missing_now": 0,
+   "changed": 0,
+   "mean_abs_diff": 0.0,
+   "max_abs_diff": 0.0
+  },
+  {
+   "feature": "wind_u_mean3",
+   "compared": 98,
+   "missing_at_forecast": 0,
+   "missing_now": 0,
+   "changed": 0,
+   "mean_abs_diff": 0.0,
+   "max_abs_diff": 0.0
+  },
+  {
+   "feature": "wind_v_lag0",
+   "compared": 98,
+   "missing_at_forecast": 0,
+   "missing_now": 0,
+   "changed": 0,
+   "mean_abs_diff": 0.0,
+   "max_abs_diff": 0.0
+  },
+  {
+   "feature": "wind_v_lag1",
+   "compared": 98,
+   "missing_at_forecast": 0,
+   "missing_now": 0,
+   "changed": 0,
+   "mean_abs_diff": 0.0,
+   "max_abs_diff": 0.0
+  },
+  {
+   "feature": "wind_v_mean3",
+   "compared": 98,
+   "missing_at_forecast": 0,
+   "missing_now": 0,
+   "changed": 0,
+   "mean_abs_diff": 0.0,
+   "max_abs_diff": 0.0
+  },
+  {
+   "feature": "fire_count_lag0",
+   "compared": 98,
+   "missing_at_forecast": 0,
+   "missing_now": 0,
+   "changed": 0,
+   "mean_abs_diff": 0.0,
+   "max_abs_diff": 0.0
+  },
+  {
+   "feature": "fire_count_lag1",
+   "compared": 98,
+   "missing_at_forecast": 0,
+   "missing_now": 0,
+   "changed": 0,
+   "mean_abs_diff": 0.0,
+   "max_abs_diff": 0.0
+  },
+  {
+   "feature": "fire_count_mean3",
+   "compared": 98,
+   "missing_at_forecast": 0,
+   "missing_now": 0,
+   "changed": 0,
+   "mean_abs_diff": 0.0,
+   "max_abs_diff": 0.0
+  },
+  {
+   "feature": "fire_frp_lag0",
+   "compared": 98,
+   "missing_at_forecast": 0,
+   "missing_now": 0,
+   "changed": 0,
+   "mean_abs_diff": 0.0,
+   "max_abs_diff": 0.0
+  },
+  {
+   "feature": "fire_frp_lag1",
+   "compared": 98,
+   "missing_at_forecast": 0,
+   "missing_now": 0,
+   "changed": 0,
+   "mean_abs_diff": 0.0,
+   "max_abs_diff": 0.0
+  },
+  {
+   "feature": "fire_frp_mean3",
+   "compared": 98,
+   "missing_at_forecast": 0,
+   "missing_now": 0,
+   "changed": 0,
+   "mean_abs_diff": 0.0,
+   "max_abs_diff": 0.0
+  },
+  {
+   "feature": "doy_sin",
+   "compared": 98,
+   "missing_at_forecast": 0,
+   "missing_now": 0,
+   "changed": 0,
+   "mean_abs_diff": 0.0,
+   "max_abs_diff": 0.0
+  },
+  {
+   "feature": "doy_cos",
+   "compared": 98,
+   "missing_at_forecast": 0,
+   "missing_now": 0,
+   "changed": 0,
+   "mean_abs_diff": 0.0,
+   "max_abs_diff": 0.0
+  },
+  {
+   "feature": "dow_sin",
+   "compared": 98,
+   "missing_at_forecast": 0,
+   "missing_now": 0,
+   "changed": 0,
+   "mean_abs_diff": 0.0,
+   "max_abs_diff": 0.0
+  },
+  {
+   "feature": "dow_cos",
+   "compared": 98,
+   "missing_at_forecast": 0,
+   "missing_now": 0,
+   "changed": 0,
+   "mean_abs_diff": 0.0,
+   "max_abs_diff": 0.0
+  }
+ ],
+ "generated_at": "2026-12-05T16:40:27+07:00"
+}

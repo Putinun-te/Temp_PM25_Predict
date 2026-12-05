@@ -1,0 +1,49 @@
+as_of,generated_at,kind,period,label,target,unit,value,low,high,method,p_above_standard,p_above,model_value,drivers
+2026-12-05,2026-12-05T16:40:05+07:00,daily,2026-12-05,today,pm25,ug/m3,23.7,18.4,29.0,random_forest_change,0.02,"[{""threshold"": 25.0, ""p"": 0.28}, {""threshold"": 37.5, ""p"": 0.02}]",,"{""typical"":27.5,""typical_days"":223,""parts"":{""recent"":-5.0,""modelled"":-0.2,""wind"":1.0,""rain"":1.1,""temperature"":-0.7,""fires"":0.0,""calendar"":-0.1}}"
+2026-12-05,2026-12-05T16:40:05+07:00,daily,2026-12-05,today,pm10,ug/m3,40.7,34.5,47.0,random_forest_change,,,,"{""typical"":44.8,""typical_days"":221,""parts"":{""recent"":-7.0,""modelled"":0.1,""wind"":1.4,""rain"":2.0,""temperature"":-0.4,""fires"":-0.0,""calendar"":-0.1}}"
+2026-12-05,2026-12-05T16:40:05+07:00,daily,2026-12-05,today,temp_c,C,30.3,29.5,31.1,gradient_boosting_change,,,30.2,
+2026-12-05,2026-12-05T16:40:05+07:00,daily,2026-12-05,today,rh_pct,%,65.3,61.3,69.4,gradient_boosting_change,,,,
+2026-12-05,2026-12-05T16:40:05+07:00,daily,2026-12-05,today,tmd_temp_c,C,29.8,,,tmd_forecast,,,,
+2026-12-05,2026-12-05T16:40:05+07:00,daily,2026-12-05,today,tmd_temp_c_min,C,24.8,,,tmd_forecast,,,,
+2026-12-05,2026-12-05T16:40:05+07:00,daily,2026-12-05,today,tmd_temp_c_max,C,34.5,,,tmd_forecast,,,,
+2026-12-05,2026-12-05T16:40:05+07:00,daily,2026-12-05,today,tmd_rh_pct,%,57.6,,,tmd_forecast,,,,
+2026-12-05,2026-12-05T16:40:05+07:00,daily,2026-12-06,tomorrow,pm25,ug/m3,29.2,19.0,39.4,gradient_boosting_change,0.12,"[{""threshold"": 25.0, ""p"": 0.56}, {""threshold"": 37.5, ""p"": 0.12}]",,"{""typical"":27.5,""typical_days"":223,""parts"":{""recent"":-2.8,""modelled"":-0.2,""wind"":3.8,""rain"":1.1,""temperature"":-0.1,""fires"":-0.0,""calendar"":-0.3}}"
+2026-12-05,2026-12-05T16:40:05+07:00,daily,2026-12-06,tomorrow,pm10,ug/m3,41.8,32.5,51.1,random_forest_change,,,,"{""typical"":45.2,""typical_days"":221,""parts"":{""recent"":-4.7,""modelled"":0.2,""wind"":0.3,""rain"":1.9,""temperature"":-0.7,""fires"":-0.1,""calendar"":-0.3}}"
+2026-12-05,2026-12-05T16:40:05+07:00,daily,2026-12-06,tomorrow,temp_c,C,31.4,30.4,32.3,gradient_boosting,,,31.1,
+2026-12-05,2026-12-05T16:40:05+07:00,daily,2026-12-06,tomorrow,rh_pct,%,66.0,59.2,72.8,gradient_boosting_change,,,,
+2026-12-05,2026-12-05T16:40:05+07:00,daily,2026-12-06,tomorrow,tmd_temp_c,C,29.9,,,tmd_forecast,,,,
+2026-12-05,2026-12-05T16:40:05+07:00,daily,2026-12-06,tomorrow,tmd_temp_c_min,C,26.6,,,tmd_forecast,,,,
+2026-12-05,2026-12-05T16:40:05+07:00,daily,2026-12-06,tomorrow,tmd_temp_c_max,C,34.5,,,tmd_forecast,,,,
+2026-12-05,2026-12-05T16:40:05+07:00,daily,2026-12-06,tomorrow,tmd_rh_pct,%,60.5,,,tmd_forecast,,,,
+2026-12-05,2026-12-05T16:40:05+07:00,daily,2026-12-07,day2,pm25,ug/m3,24.3,17.6,31.0,gradient_boosting,,"[{""threshold"": 25.0, ""p"": 0.32}]",,"{""typical"":27.6,""typical_days"":223,""parts"":{""recent"":0.1,""modelled"":-0.4,""wind"":-0.2,""rain"":-0.9,""temperature"":-0.1,""fires"":-1.1,""calendar"":-0.7}}"
+2026-12-05,2026-12-05T16:40:05+07:00,daily,2026-12-07,day2,pm10,ug/m3,39.0,29.3,48.7,random_forest_change,,,,"{""typical"":45.4,""typical_days"":221,""parts"":{""recent"":-3.2,""modelled"":0.4,""wind"":-1.8,""rain"":-1.2,""temperature"":-0.5,""fires"":-0.0,""calendar"":-0.0}}"
+2026-12-05,2026-12-05T16:40:05+07:00,daily,2026-12-07,day2,temp_c,C,31.1,29.8,32.5,gradient_boosting_change,,,30.9,
+2026-12-05,2026-12-05T16:40:05+07:00,daily,2026-12-07,day2,rh_pct,%,70.1,62.7,77.5,random_forest,,,,
+2026-12-05,2026-12-05T16:40:05+07:00,daily,2026-12-08,day3,pm25,ug/m3,27.7,16.4,39.1,random_forest,,"[{""threshold"": 25.0, ""p"": 0.52}]",,"{""typical"":27.8,""typical_days"":223,""parts"":{""recent"":0.3,""modelled"":-0.2,""wind"":0.3,""rain"":-0.3,""temperature"":-0.4,""fires"":0.4,""calendar"":-0.2}}"
+2026-12-05,2026-12-05T16:40:05+07:00,daily,2026-12-08,day3,pm10,ug/m3,40.4,30.1,50.6,random_forest_blend,,,,"{""typical"":45.0,""typical_days"":221,""parts"":{""recent"":-2.7,""modelled"":-0.1,""wind"":-0.5,""rain"":-1.1,""temperature"":-0.4,""fires"":0.1,""calendar"":0.1}}"
+2026-12-05,2026-12-05T16:40:05+07:00,daily,2026-12-08,day3,temp_c,C,30.0,29.1,30.9,random_forest,,,30.0,
+2026-12-05,2026-12-05T16:40:05+07:00,daily,2026-12-08,day3,rh_pct,%,72.1,62.7,81.5,random_forest,,,,
+2026-12-05,2026-12-05T16:40:05+07:00,daily,2026-12-09,day4,pm25,ug/m3,23.4,15.0,31.8,random_forest,0.04,"[{""threshold"": 25.0, ""p"": 0.28}, {""threshold"": 37.5, ""p"": 0.04}]",,"{""typical"":27.9,""typical_days"":223,""parts"":{""recent"":0.5,""modelled"":-0.0,""wind"":0.2,""rain"":-5.3,""temperature"":0.2,""fires"":-0.0,""calendar"":-0.1}}"
+2026-12-05,2026-12-05T16:40:05+07:00,daily,2026-12-09,day4,pm10,ug/m3,38.3,28.5,48.1,random_forest_blend,,,,"{""typical"":45.1,""typical_days"":221,""parts"":{""recent"":-2.5,""modelled"":-0.2,""wind"":0.2,""rain"":-4.1,""temperature"":-0.3,""fires"":0.0,""calendar"":0.1}}"
+2026-12-05,2026-12-05T16:40:05+07:00,daily,2026-12-09,day4,temp_c,C,29.5,27.9,31.2,gradient_boosting,,,29.5,
+2026-12-05,2026-12-05T16:40:05+07:00,daily,2026-12-09,day4,rh_pct,%,73.7,64.2,83.3,random_forest,,,,
+2026-12-05,2026-12-05T16:40:05+07:00,daily,2026-12-10,day5,pm25,ug/m3,25.7,17.1,34.3,random_forest_blend,0.08,"[{""threshold"": 25.0, ""p"": 0.4}, {""threshold"": 37.5, ""p"": 0.08}]",,"{""typical"":27.6,""typical_days"":223,""parts"":{""recent"":-1.1,""modelled"":-0.0,""wind"":0.4,""rain"":-1.7,""temperature"":0.0,""fires"":0.1,""calendar"":0.4}}"
+2026-12-05,2026-12-05T16:40:05+07:00,daily,2026-12-10,day5,pm10,ug/m3,39.3,28.6,49.9,random_forest_blend,,,,"{""typical"":45.3,""typical_days"":221,""parts"":{""recent"":-2.4,""modelled"":-0.4,""wind"":0.2,""rain"":-3.0,""temperature"":-0.6,""fires"":-0.1,""calendar"":0.2}}"
+2026-12-05,2026-12-05T16:40:05+07:00,daily,2026-12-10,day5,temp_c,C,29.2,27.8,30.5,random_forest,,,29.2,
+2026-12-05,2026-12-05T16:40:05+07:00,daily,2026-12-10,day5,rh_pct,%,77.0,70.7,83.4,random_forest,,,,
+2026-12-05,2026-12-05T16:40:05+07:00,daily,2026-12-11,day6,pm25,ug/m3,25.5,16.8,34.2,random_forest_blend,0.08,"[{""threshold"": 25.0, ""p"": 0.4}, {""threshold"": 37.5, ""p"": 0.08}]",,"{""typical"":27.8,""typical_days"":223,""parts"":{""recent"":-1.3,""modelled"":-0.1,""wind"":0.9,""rain"":-1.9,""temperature"":-0.1,""fires"":-0.1,""calendar"":0.3}}"
+2026-12-05,2026-12-05T16:40:05+07:00,daily,2026-12-11,day6,pm10,ug/m3,38.5,28.2,48.8,gradient_boosting_blend,,,,"{""typical"":45.4,""typical_days"":221,""parts"":{""recent"":-2.3,""modelled"":-0.6,""wind"":-0.0,""rain"":-3.7,""temperature"":-0.7,""fires"":-0.3,""calendar"":0.8}}"
+2026-12-05,2026-12-05T16:40:05+07:00,daily,2026-12-11,day6,temp_c,C,29.1,27.6,30.7,random_forest,,,29.1,
+2026-12-05,2026-12-05T16:40:05+07:00,daily,2026-12-11,day6,rh_pct,%,73.2,63.3,83.1,random_forest,,,,
+2026-12-05,2026-12-05T16:40:05+07:00,monthly,2027-01,1,pm25,ug/m3,33.5,28.3,38.6,climatology,,,,
+2026-12-05,2026-12-05T16:40:05+07:00,monthly,2027-01,1,pm10,ug/m3,53.4,45.0,61.7,climatology,,,,
+2026-12-05,2026-12-05T16:40:05+07:00,monthly,2027-01,1,temp_c,C,27.7,26.5,28.9,anomaly,,,,
+2026-12-05,2026-12-05T16:40:05+07:00,monthly,2027-01,1,rh_pct,%,55.8,50.7,60.9,anomaly,,,,
+2026-12-05,2026-12-05T16:40:05+07:00,monthly,2027-02,2,pm25,ug/m3,29.7,24.4,35.0,climatology,,,,
+2026-12-05,2026-12-05T16:40:05+07:00,monthly,2027-02,2,pm10,ug/m3,44.9,36.3,53.5,climatology,,,,
+2026-12-05,2026-12-05T16:40:05+07:00,monthly,2027-02,2,temp_c,C,28.5,27.3,29.8,anomaly,,,,
+2026-12-05,2026-12-05T16:40:05+07:00,monthly,2027-02,2,rh_pct,%,68.8,63.0,74.6,climatology,,,,
+2026-12-05,2026-12-05T16:40:05+07:00,monthly,2027-03,3,pm25,ug/m3,24.8,20.0,29.6,climatology,,,,
+2026-12-05,2026-12-05T16:40:05+07:00,monthly,2027-03,3,pm10,ug/m3,38.1,29.3,47.0,climatology,,,,
+2026-12-05,2026-12-05T16:40:05+07:00,monthly,2027-03,3,temp_c,C,29.5,28.2,30.7,climatology,,,,
+2026-12-05,2026-12-05T16:40:05+07:00,monthly,2027-03,3,rh_pct,%,69.9,64.0,75.9,climatology,,,,
