@@ -48,6 +48,12 @@ DAILY_HORIZONS = tuple(range(1, 8))  # Today and the six days after it
 MONTHLY_HORIZONS = (2, 3, 4)  # From the last complete month to one, two and three months ahead
 LATEST_WINDOW_DAYS = 90
 MIN_UNSEEN_DAYS = 14
+# A published model whose MAE on the days it never trained on is more than
+# this much above the best baseline's is dropped, so a slot where no candidate
+# passes the gate does not keep a model that a simple rule beats. Added on
+# 5 December 2026, when PM2.5 in two days kept a random forest whose live MAE
+# over 30 days was 6.56 against 3.86 for persistence.
+INCUMBENT_MARGIN = 0.05
 WAITING_REASON = "kept: only"
 REGISTRY_FILENAME = "registry.json"
 METRICS_FILENAME = "metrics.json"
@@ -184,6 +190,10 @@ def train_slot(
     ranked = sorted(names, key=lambda name: overall[name]["mae"])
     candidate = ranked[0]
     first: dict[str, Any] | None = None
+    dropped = _incumbent_loses(slot, latest, list(baselines), previous, features, models_dir, horizon, names)
+    if dropped:
+        # Judged like a first model: a candidate must beat every rule, otherwise a rule is published.
+        previous = None
     for name in ranked:
         entry, promote = _decide(slot, name, latest, list(baselines), previous, features, models_dir, horizon, names)
         if promote:
@@ -203,6 +213,8 @@ def train_slot(
             break
     if not promote:
         entry = first
+    if dropped:
+        entry["reason"] += f" ({dropped})"
     if promote:
         known = labels.notna().to_numpy()
         final_model = make_candidate(candidate, target)
@@ -277,6 +289,56 @@ def _fallback(
     return {"method": best, "reason": f"baseline used: {why}"}
 
 
+def _unseen_mae(
+    slot: str,
+    latest: pd.DataFrame,
+    previous: dict[str, Any],
+    features: pd.DataFrame,
+    models_dir: Path,
+    horizon: int,
+) -> tuple[pd.DataFrame, float | None]:
+    """The latest rows the published model never trained on, and its MAE there (None when too few)."""
+    cutoff = pd.Timestamp(previous["train_end"])
+    window = latest[latest.index + pd.Timedelta(days=horizon) > cutoff]
+    if len(window) < MIN_UNSEEN_DAYS:
+        return window, None
+    current_model = joblib.load(model_path(models_dir, slot))
+    predicted = current_model.predict(model_inputs(features.loc[window.index], previous))
+    return window, float(np.abs(window["actual"].to_numpy() - predicted).mean())
+
+
+def _incumbent_loses(
+    slot: str,
+    latest: pd.DataFrame,
+    baseline_names: list[str],
+    previous: dict[str, Any] | None,
+    features: pd.DataFrame,
+    models_dir: Path,
+    horizon: int,
+    names: list[str],
+) -> str | None:
+    """Say why the published model is dropped, or None when it can stay.
+
+    Only a model judged on its own inputs and among the same candidates, with
+    enough unseen days, is checked; the others are handled by `_decide`.
+    """
+    if not previous or previous["method"] not in CANDIDATES:
+        return None
+    if previous.get("features") != list(features.columns) or previous.get("candidates") != names:
+        return None
+    window, previous_mae = _unseen_mae(slot, latest, previous, features, models_dir, horizon)
+    if previous_mae is None:
+        return None
+    baseline_maes = {name: float((window["actual"] - window[name]).abs().mean()) for name in baseline_names}
+    best = min(baseline_maes, key=baseline_maes.get)
+    if previous_mae <= baseline_maes[best] * (1.0 + INCUMBENT_MARGIN):
+        return None
+    return (
+        f"dropped the published {previous['method']}: MAE {previous_mae:.2f} against {baseline_maes[best]:.2f} "
+        f"for {best} on {len(window)} days it never trained on"
+    )
+
+
 def _decide(
     slot: str,
     candidate: str,
@@ -305,15 +367,11 @@ def _decide(
         has_previous_model = False
     if has_previous_model:
         # The previous model trained on data up to train_end. Only later rows are a fair test.
-        cutoff = pd.Timestamp(previous["train_end"])
-        window = latest[latest.index + pd.Timedelta(days=horizon) > cutoff]
-        if len(window) < MIN_UNSEEN_DAYS:
+        window, previous_mae = _unseen_mae(slot, latest, previous, features, models_dir, horizon)
+        if previous_mae is None:
             kept = dict(previous)
             kept["reason"] = f"{WAITING_REASON} {len(window)} days are unseen by the current model"
             return kept, False
-        current_model = joblib.load(model_path(models_dir, slot))
-        predicted = current_model.predict(model_inputs(features.loc[window.index], previous))
-        previous_mae = float(np.abs(window["actual"].to_numpy() - predicted).mean())
 
     candidate_mae = float((window["actual"] - window[candidate]).abs().mean())
     baseline_maes = {

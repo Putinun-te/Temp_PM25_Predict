@@ -276,12 +276,37 @@ def test_next_candidate_replaces_the_previous_model_when_the_best_overall_fails(
     assert report["best_candidate"] == "steady"
 
 
+class OffByThreePointOneModel(PerfectModel):
+    """Worse than persistence (3) by less than the margin, better than seasonal7 (4)."""
+
+    def predict(self, features):
+        return features["answer"].to_numpy() + 3.1
+
+
 def test_previous_model_is_kept_when_no_candidate_passes(monkeypatch, tmp_path):
     monkeypatch.setattr(train_module, "CANDIDATES", {"a": OffByTenModel, "b": OffByTenModel})
-    previous = {**saved_previous(tmp_path, OffByFiveModel(), str(INDEX[-60].date())),
+    previous = {**saved_previous(tmp_path, OffByThreePointOneModel(), str(INDEX[-60].date())),
                 "method": "a", "candidates": ["a", "b"]}
     entry, _, _ = run(tmp_path, previous)
     assert entry["method"] == "a" and entry["reason"].startswith("kept: candidate")
+
+
+def test_previous_model_that_a_baseline_beats_is_dropped(monkeypatch, tmp_path):
+    monkeypatch.setattr(train_module, "CANDIDATES", {"a": OffByTenModel, "b": OffByTenModel})
+    previous = {**saved_previous(tmp_path, OffByFiveModel(), str(INDEX[-60].date())),
+                "method": "a", "candidates": ["a", "b"]}
+    entry, report, _ = run(tmp_path, previous)
+    assert entry["method"] == "persistence" and entry["reason"].startswith("baseline used")
+    assert "dropped the published a: MAE 5.00 against 3.00 for persistence on 60 days" in entry["reason"]
+    assert report["published_method"] == "persistence"
+
+
+def test_a_candidate_still_replaces_a_dropped_model(monkeypatch, tmp_path):
+    monkeypatch.setattr(train_module, "CANDIDATES", {"a": PerfectModel})
+    previous = {**saved_previous(tmp_path, OffByFiveModel(), str(INDEX[-60].date())), "method": "a", "candidates": ["a"]}
+    entry, _, _ = run(tmp_path, previous)
+    assert entry["method"] == "a" and entry["reason"].startswith("promoted") and "dropped the published a" in entry["reason"]
+    assert isinstance(joblib.load(model_path(tmp_path, "pm25_h1")), PerfectModel)
 
 
 def test_temperature_range_is_fitted_around_the_corrected_forecast(monkeypatch, tmp_path):
