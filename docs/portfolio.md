@@ -27,10 +27,10 @@ An automated pipeline that forecasts PM2.5, PM10, temperature and humidity for B
 | Area | What was done |
 |---|---|
 | Data engineering | Incremental ingestion from five public sources (OpenAQ, Open-Meteo, NASA FIRMS, TMD, GISTDA); bronze/silver/gold layers on a git branch, the growing station file split by year to stay under GitHub's file limits; data quality checks; loading into Azure SQL |
-| Machine learning | Walk-forward evaluation with no look-ahead, baselines for every forecast, a promotion gate, gradient boosting and random forests, calibrated ranges and exceedance probabilities, bias correction, exact grouped Shapley values that explain each published forecast |
+| Machine learning | Walk-forward evaluation with no look-ahead, baselines for every forecast, a promotion gate, gradient boosting and random forests, calibrated ranges and exceedance probabilities, bias correction where it pays per slot, exact grouped Shapley values that explain each published forecast |
 | Experiment discipline | Every candidate feature tested with and without it on the same folds; rejected ideas recorded with their numbers (wind-weighted fire power, ventilation, adaptive ranges), with scripts in `experiments/`; the published forecasts are scored against the CAMS global forecast as the season goes on |
 | MLOps and monitoring | Scheduled retraining, live scoring of every forecast, a fallback run when the morning forecast fails, a health check three times a day that opens a GitHub issue on stale or degraded output, a weekly summary issue that also says what moved the forecasts |
-| Software engineering | Python package with 280 pytest tests; TypeScript API (Azure Functions) and Next.js dashboard with 43 Vitest tests; an OpenAPI contract checked from both sides, so a pipeline change that would break API clients fails in CI |
+| Software engineering | Python package with 284 pytest tests; TypeScript API (Azure Functions) and Next.js dashboard with 43 Vitest tests; an OpenAPI contract checked from both sides, so a pipeline change that would break API clients fails in CI |
 | Cloud and BI | Azure Functions, App Service, Blob Storage, Azure SQL and Power BI, all optional: the forecast keeps running without them |
 
 ## Tech stack

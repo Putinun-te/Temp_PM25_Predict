@@ -46,6 +46,10 @@ export interface DailyForecast {
   temp_c_high?: number | null;
   temp_c_method?: Method;
   /** Model forecast before the bias correction, and the correction added to it (°C). */
+  pm25_model?: number | null;
+  pm25_bias?: number | null;
+  pm10_model?: number | null;
+  pm10_bias?: number | null;
   temp_c_model?: number | null;
   temp_c_bias?: number | null;
   rh_pct?: number | null;

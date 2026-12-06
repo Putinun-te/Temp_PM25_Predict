@@ -52,8 +52,8 @@ export default function ForecastCards({ days }: { days: DailyForecast[] }) {
         const tmdHumidity =
           day.tmd_rh_pct !== undefined ? `${t("tmd")} ${fmt(day.tmd_rh_pct, 0)} %` : methodName(day.rh_pct_method);
         return [
-          <Card key={`${day.date}-pm25`} title={`${when} · PM2.5`} value={day.pm25} unit="µg/m³" low={day.pm25_low} high={day.pm25_high} note={methodName(day.pm25_method)} pollutant="pm25" />,
-          <Card key={`${day.date}-pm10`} title={`${when} · PM10`} value={day.pm10} unit="µg/m³" low={day.pm10_low} high={day.pm10_high} note={methodName(day.pm10_method)} pollutant="pm10" />,
+          <Card key={`${day.date}-pm25`} title={`${when} · PM2.5`} value={day.pm25} unit="µg/m³" low={day.pm25_low} high={day.pm25_high} note={methodName(day.pm25_method)} extra={biasNote(day.pm25_bias, t, "µg/m³")} pollutant="pm25" />,
+          <Card key={`${day.date}-pm10`} title={`${when} · PM10`} value={day.pm10} unit="µg/m³" low={day.pm10_low} high={day.pm10_high} note={methodName(day.pm10_method)} extra={biasNote(day.pm10_bias, t, "µg/m³")} pollutant="pm10" />,
           <Card key={`${day.date}-temp`} title={`${when} · ${t("temperature")}`} value={day.temp_c} unit="°C" low={day.temp_c_low} high={day.temp_c_high} note={tmdTemperature} extra={biasNote(day.temp_c_bias, t)} />,
           <Card key={`${day.date}-rh`} title={`${when} · ${t("humidity")}`} value={day.rh_pct} digits={0} unit="%" low={day.rh_pct_low} high={day.rh_pct_high} note={tmdHumidity} />,
         ];

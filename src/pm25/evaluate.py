@@ -93,6 +93,13 @@ RECENT_RANGE_TARGETS = ("temp_c", "rh_pct")
 # every horizon in nearly every year; shorter windows or the full error chased
 # noise, and humidity gained at some horizons and lost at others.
 BIAS_TARGETS = ("temp_c",)
+# PM forecasts of the level are pulled towards the usual level for the time of
+# year, so they run high for weeks in a cleaner season (all of 15 November to
+# 4 December 2026). The same correction lowered walk-forward MAE for every PM
+# model of the level or the change, but not for the blends, which already lean
+# on the weekly mean, and not in every year. So a PM slot is corrected only when
+# its published method gains over all folds and over the newest year.
+BIAS_CHECKED_TARGETS = ("pm25", "pm10")
 BIAS_DAYS = 30
 BIAS_SHARE = 0.5
 BIAS_MIN_DAYS = 15

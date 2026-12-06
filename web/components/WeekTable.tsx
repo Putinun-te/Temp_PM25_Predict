@@ -68,6 +68,7 @@ export default function WeekTable({ days }: { days: DailyForecast[] }) {
                     high={day.pm25_high}
                     method={day.pm25_method}
                     pollutant="pm25"
+                    note={biasNote(day.pm25_bias, t, "µg/m³")}
                     chances={chanceList(day.pm25_p_above, day.pm25_p_above_standard, STANDARDS.pm25)}
                   />
                 </td>
@@ -78,6 +79,7 @@ export default function WeekTable({ days }: { days: DailyForecast[] }) {
                     high={day.pm10_high}
                     method={day.pm10_method}
                     pollutant="pm10"
+                    note={biasNote(day.pm10_bias, t, "µg/m³")}
                     chances={chanceList(day.pm10_p_above, day.pm10_p_above_standard, STANDARDS.pm10)}
                   />
                 </td>

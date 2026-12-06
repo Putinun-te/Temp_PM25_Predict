@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { modelValue, signed, visibleParts } from "@/lib/drivers";
-import { dayLabel } from "@/lib/format";
+import { biasNote, dayLabel, fmt } from "@/lib/format";
 import type { StringKey } from "@/lib/i18n";
 import type { DailyForecast, Drivers } from "@/lib/types";
 import { useLang } from "./LangProvider";
@@ -38,6 +38,8 @@ export default function DriversView({ days }: { days: DailyForecast[] }) {
   const shown: Target = driversOf(day, target) ? target : target === "pm25" ? "pm10" : "pm25";
   const drivers = driversOf(day, shown) as Drivers;
   const parts = visibleParts(drivers);
+  // The published value also carries the recent-error correction, which the parts do not explain.
+  const adjusted = biasNote(shown === "pm25" ? day.pm25_bias : day.pm10_bias, t, "µg/m³");
   const widest = Math.max(...parts.map((part) => Math.abs(part.value)), 0.1);
   const name = shown === "pm25" ? "PM2.5" : "PM10";
 
@@ -88,6 +90,11 @@ export default function DriversView({ days }: { days: DailyForecast[] }) {
         <p className="drivers-total">
           {t("driversModel")} {name} <strong>{modelValue(drivers).toFixed(1)}</strong> µg/m³
         </p>
+        {adjusted && (
+          <p className="drivers-total">
+            {adjusted} → <strong>{fmt(day[shown])}</strong> µg/m³
+          </p>
+        )}
       </div>
       <p className="note">{t("driversNote").replace("{n}", String(drivers.typical_days ?? 60))}</p>
     </>

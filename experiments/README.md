@@ -77,6 +77,14 @@ First look, 17 days (14 November to 1 December 2026), µg/m³:
 On the 9 to 10 days where CAMS could be corrected for its bias, ours had 1.97 against 4.13 today and 4.18 against 4.65 tomorrow. Today is a clear lead: the model knows yesterday's measured value, and CAMS runs low on average yet swings wide on single days (33.5 forecast against 16.7 measured on 18 November). Tomorrow is level, and in this window the model ran high for about a week (20 to 26 November), which the live accuracy page also shows. Seventeen days of one season say little. Rerun once about 60 days have both forecasts, around the end of January 2027, before deciding whether CAMS goes in as a feature (planned for February).
 
 
+## PM bias correction (2026-12-07, adopted per slot)
+
+Would the temperature rule (add half the mean error of the last 30 scored days) fix PM forecasts that run high for weeks in a cleaner season? `pm_bias_correction.py` makes the walk-forward forecasts of every PM2.5 and PM10 candidate and baseline at every horizon, applies five variants (none, half or full of 30 days, half of 14 or 60 days), each origin using only errors measured by then, and prints MAE over all folds, the newest year, the burning seasons, each year, and 15 November to 4 December 2026.
+
+    PM25_DATA_DIR=data python experiments/pm_bias_correction.py --cache out/pm_bias_predictions.csv
+
+Half of 30 days lowered MAE over all folds for all 40 models of the level or the change and raised it for the blends; most models lost in 2022 and 2023 and gained from 2024. Pipeline: a PM slot is corrected when its published method gains over all folds and over the newest year (see the README, "PM bias correction, per slot").
+
 ## Burning season summary (script ready 2026-12-04, run after April 2027)
 
 How well did the live forecasts warn of days over the PM2.5 standard (37.5 µg/m³) during the 2026–27 season, and what were the worst forecasts leaning on? The script reads the published history and the measured city daily values and prints three tables:

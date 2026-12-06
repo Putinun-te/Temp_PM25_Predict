@@ -151,10 +151,11 @@ describe("hourly chances", () => {
 });
 
 describe("biasNote", () => {
-  const t = () => "Adjusted {b} °C for recent errors";
+  const t = () => "Adjusted {b} for recent errors";
   it("shows a signed correction at one decimal place, and nothing when it rounds to zero", () => {
     expect(biasNote(0.52, t)).toBe("Adjusted +0.5 °C for recent errors");
     expect(biasNote(-0.16, t)).toBe("Adjusted −0.2 °C for recent errors");
+    expect(biasNote(-2.34, t, "µg/m³")).toBe("Adjusted −2.3 µg/m³ for recent errors");
     expect(biasNote(0.04, t)).toBeNull();
     expect(biasNote(0, t)).toBeNull();
     expect(biasNote(null, t)).toBeNull();

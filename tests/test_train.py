@@ -318,5 +318,27 @@ def test_temperature_range_is_fitted_around_the_corrected_forecast(monkeypatch, 
     assert report["bias_correction"]["raw"]["mae"] == pytest.approx(3.0)
     assert report["bias_correction"]["corrected"]["mae_newest_year"] == pytest.approx(1.5, abs=0.1)  # the first 15 days stay uncorrected
     assert entry["residual_q80"] == pytest.approx(1.5)
-    pm25, _, _ = train_slot("pm25", 1, features, labels, baselines, None, tmp_path, NOW)
-    assert "bias_correction" not in pm25 and pm25["residual_q80"] == pytest.approx(3.0)
+    rh, _, _ = train_slot("rh_pct", 1, features, labels, baselines, None, tmp_path, NOW)
+    assert "bias_correction" not in rh and rh["residual_q80"] == pytest.approx(3.0)
+
+
+def test_pm_slot_is_corrected_when_the_correction_helps(monkeypatch, tmp_path):
+    use(monkeypatch, OffByTenModel)
+    features, labels, baselines = inputs()
+    entry, report, frame = train_slot("pm25", 1, features, labels, baselines, None, tmp_path, NOW)
+    assert entry["method"] == "persistence" and entry["bias_correction"] is True
+    assert report["bias_correction"]["applied"] is True
+    # The station models build on the city forecast as it is published.
+    assert (frame["published"] - frame["actual"]).abs().mean() < 2.0
+
+
+def test_pm_slot_is_not_corrected_when_the_correction_does_not_help(monkeypatch, tmp_path):
+    use(monkeypatch, OffByTenModel)
+    features, labels, _ = inputs()
+    noise = np.random.default_rng(1).uniform(-3, 3, len(labels))
+    baselines = {"persistence": labels + noise, "seasonal7": labels - 4.0}
+    entry, report, frame = train_slot("pm10", 1, features, labels, baselines, None, tmp_path, NOW)
+    assert entry["method"] == "persistence" and "bias_correction" not in entry
+    assert report["bias_correction"]["applied"] is False
+    assert report["bias_correction"]["corrected"]["mae"] > report["bias_correction"]["raw"]["mae"]
+    assert frame["published"].equals(frame["persistence"])

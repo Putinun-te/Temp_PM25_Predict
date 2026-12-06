@@ -666,6 +666,34 @@
               }
             }
           },
+          "pm25_model": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "description": "Model forecast before the bias correction, in slots where the correction lowered walk-forward error"
+          },
+          "pm25_bias": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "description": "Half the mean error of the last 30 scored days, added to the model forecast"
+          },
+          "pm10_model": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "description": "Model forecast before the bias correction, in slots where the correction lowered walk-forward error"
+          },
+          "pm10_bias": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "description": "Half the mean error of the last 30 scored days, added to the model forecast"
+          },
           "temp_c_model": {
             "type": [
               "number",

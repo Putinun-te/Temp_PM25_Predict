@@ -24,6 +24,7 @@ from pm25.evaluate import (
     metrics,
     monthly_walk_forward,
     promotion_gate,
+    BIAS_CHECKED_TARGETS,
     BIAS_TARGETS,
     range_entry,
     walk_forward_bias,
@@ -239,7 +240,7 @@ def train_slot(
     published = frame[entry["method"]]
     bias_report = None
     entry.pop("bias_correction", None)
-    if target in BIAS_TARGETS:
+    if target in BIAS_TARGETS or target in BIAS_CHECKED_TARGETS:
         # The range is fitted around the forecast as it is published, after the correction.
         corrected = published + walk_forward_bias(frame["actual"], published, horizon)
         newest = frame.index > frame.index.max() - pd.Timedelta(days=365)
@@ -250,8 +251,14 @@ def train_slot(
             }
             for name, values in (("raw", published), ("corrected", corrected))
         }
-        published = corrected
-        entry["bias_correction"] = True
+        raw, fixed = bias_report["raw"], bias_report["corrected"]
+        gains = fixed["mae"] < raw["mae"] and fixed["mae_newest_year"] < raw["mae_newest_year"]
+        bias_report["applied"] = target in BIAS_TARGETS or gains
+        if bias_report["applied"]:
+            published = corrected
+            entry["bias_correction"] = True
+    # Models that build on the city forecast (the station baseline) see it as published.
+    frame["published"] = published
     range_fields, range_report = range_entry(frame["actual"], published, horizon, target)
     entry.update(range_fields)
     report: dict[str, Any] = {
@@ -504,7 +511,7 @@ def run_training(
             )
             registry["daily"][slot] = entry
             if published_out is not None:
-                published_out[slot] = frame[entry["method"]]
+                published_out[slot] = frame["published"]
             report["daily"][slot] = slot_report
             if slot == "pm25_h2":
                 # Plot the best model against persistence even when persistence is published.
