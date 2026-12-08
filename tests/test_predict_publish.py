@@ -210,3 +210,25 @@ def test_the_correction_waits_for_enough_days_and_reads_old_rows_by_value():
     assert few["daily"][0]["pm25_bias"] == 0.0 and few["daily"][0]["pm25"] == 20.0
     old = build_forecast(targets, exogenous, reg, "unused", AS_OF, NOW, history=bias_history([-4.0] * 20, False))
     assert old["daily"][0]["pm25_bias"] == -2.0
+
+
+def test_a_quantile_range_leans_with_its_error_models(tmp_path):
+    import joblib
+    from sklearn.dummy import DummyRegressor
+
+    from pm25.train import quantile_path
+
+    reg = registry()
+    reg["daily"]["pm25_h1"].update({"range_method": "quantile", "quantile_shift": 1.0, "quantile_features": ["x"]})
+    for side, constant in (("low", -2.0), ("high", 6.0)):
+        model = DummyRegressor(strategy="constant", constant=constant).fit(pd.DataFrame({"x": [0.0]}), [constant])
+        joblib.dump(model, quantile_path(tmp_path, "pm25_h1", side))
+    targets, exogenous = inputs()
+    today, tomorrow = build_forecast(targets, exogenous, reg, tmp_path, AS_OF, NOW)["daily"][:2]
+    # 20 - 2 - 1 and 20 + 6 + 1: the range leans up, widened by the shift.
+    assert (today["pm25"], today["pm25_low"], today["pm25_high"]) == (20.0, 17.0, 27.0)
+    assert (tomorrow["pm25_low"], tomorrow["pm25_high"]) == (15.0, 25.0)
+    # Without its models the slot falls back to its seasonal range.
+    quantile_path(tmp_path, "pm25_h1", "low").unlink()
+    today = build_forecast(targets, exogenous, reg, tmp_path, AS_OF, NOW)["daily"][0]
+    assert (today["pm25_low"], today["pm25_high"]) == (15.0, 25.0)

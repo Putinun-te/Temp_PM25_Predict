@@ -87,6 +87,17 @@ RECENT_RANGE_DAYS = 90
 RECENT_RANGE_MIN_ROWS = 45
 RECENT_RANGE_REFIT_DAYS = 7
 RECENT_RANGE_TARGETS = ("temp_c", "rh_pct")
+# A "quantile" range comes from gradient boosting models of the 10 % and 90 %
+# quantiles of the published forecast's own error, on the same inputs, so it can
+# widen on a hard day and lean up or down. On their own those models held only
+# 66 to 70 % of outcomes, so the band is widened by the 80 % quantile of how far
+# outside it the outcomes known at the time fell over the last 365 days
+# (conformalized quantile regression). Tried for every daily city slot from
+# 8 December 2026 (experiments/quantile_ranges.py): it scored better than the
+# chosen method in 19 of 28 slots, mostly PM, whose other ranges held 86 to 90 %.
+QUANTILE_LEVELS = (0.1, 0.9)
+CONFORMAL_DAYS = 365
+CONFORMAL_MIN_ROWS = 60
 # Temperature errors run one way for weeks during warm and cool spells. Its
 # forecast is moved by half the mean error of the forecasts scored in the last
 # 30 days (none until 15 are scored). The newest-year walk-forward lowered MAE at
@@ -217,12 +228,44 @@ def recent_widths(paired: pd.DataFrame, horizon: int | None, days: int = RECENT_
     return width.reindex(width.index.union(paired.index)).ffill().reindex(paired.index)
 
 
+def quantile_limits(predicted, low_offset, high_offset, shift):
+    """The range from quantile models of the error, widened by `shift`.
+
+    Works on numbers or aligned Series. Crossed quantiles are put the right way
+    round, the range always holds the forecast itself, and it never goes below zero.
+    """
+    low = np.minimum(low_offset, high_offset)
+    high = np.maximum(low_offset, high_offset)
+    return np.maximum(np.minimum(predicted + low - shift, predicted), 0.0), np.maximum(predicted + high + shift, predicted)
+
+
+def conformal_shifts(actual: pd.Series, predicted: pd.Series, offsets: pd.DataFrame, horizon: int | None) -> pd.Series:
+    """The widening known on each day, indexed by the date the outcomes were measured.
+
+    Each outcome scores how far outside its unwidened band it fell (negative
+    inside); the widening is the 80 % quantile of the scores measured in the
+    last CONFORMAL_DAYS, so 80 % of them would have fallen inside.
+    """
+    low, high = quantile_limits(predicted, offsets["low"], offsets["high"], 0.0)
+    score = np.maximum(low - actual, actual - high).dropna().sort_index()
+    score.index = score.index + pd.Timedelta(days=horizon or 0)
+    shift = score.rolling(f"{CONFORMAL_DAYS}D", min_periods=CONFORMAL_MIN_ROWS).quantile(RANGE_TARGET_COVERAGE)
+    return shift[~shift.index.duplicated(keep="last")].dropna()
+
+
+def walk_forward_shift(actual: pd.Series, predicted: pd.Series, offsets: pd.DataFrame, horizon: int | None) -> pd.Series:
+    """The widening each origin would have been published with: only outcomes measured by then."""
+    shift = conformal_shifts(actual, predicted, offsets, horizon)
+    return shift.reindex(shift.index.union(predicted.index)).ffill().reindex(predicted.index)
+
+
 def compare_ranges(
     actual: pd.Series,
     predicted: pd.Series,
     horizon: int | None,
     kinds: tuple[str, ...] = ("season", "level"),
     nested: bool = True,
+    quantile: pd.DataFrame | None = None,
 ) -> dict[str, object]:
     """Calibrate each range method on older forecasts and score it on the newest year.
 
@@ -236,8 +279,13 @@ def compare_ranges(
     same year picked it. `honest` repeats the whole choice one year earlier,
     without the newest year, and gives that method's newest-year score: what
     the selection would have delivered had it been run a year ago.
+
+    `quantile`, when given, holds the walk-forward 10 % and 90 % quantile
+    forecasts of the error (columns low and high), and adds the "quantile" kind.
     """
     paired = pd.DataFrame({"actual": actual, "predicted": predicted}).dropna()
+    if quantile is not None and "quantile" not in kinds:
+        kinds = (*kinds, "quantile")
     fallback = kinds[0]
     if paired.empty:
         return {"chosen": fallback}
@@ -248,18 +296,28 @@ def compare_ranges(
     result: dict[str, object] = {"holdout_days": int(newer.index.nunique())}
     scores: dict[str, dict[str, float]] = {}
     for kind in kinds:
-        for days in (RECENT_RANGE_DAYS,) if kind == "recent" else RANGE_WINDOWS:
-            if kind == "recent":
-                width = recent_widths(paired, horizon, days).reindex(newer.index)
-                if width.isna().any():
+        for days in (RECENT_RANGE_DAYS,) if kind == "recent" else (None,) if kind == "quantile" else RANGE_WINDOWS:
+            if kind == "quantile":
+                if quantile is None:
                     continue
+                offsets = quantile.reindex(paired.index)
+                shift = walk_forward_shift(paired["actual"], paired["predicted"], offsets, horizon).reindex(newer.index)
+                offsets = offsets.reindex(newer.index)
+                if shift.isna().any() or offsets.isna().any().any():
+                    continue
+                low, high = quantile_limits(newer["predicted"], offsets["low"], offsets["high"], shift)
             else:
-                spec = _fit_spec(kind, _window(older, days), horizon)
-                if spec is None:
-                    continue
-                width = _widths(kind, spec, newer, horizon)
-            low = (newer["predicted"] - width).clip(lower=0)
-            high = newer["predicted"] + width
+                if kind == "recent":
+                    width = recent_widths(paired, horizon, days).reindex(newer.index)
+                    if width.isna().any():
+                        continue
+                else:
+                    spec = _fit_spec(kind, _window(older, days), horizon)
+                    if spec is None:
+                        continue
+                    width = _widths(kind, spec, newer, horizon)
+                low = (newer["predicted"] - width).clip(lower=0)
+                high = newer["predicted"] + width
             inside = (newer["actual"] >= low) & (newer["actual"] <= high)
             scores[_method_name(kind, days)] = {
                 "coverage": float(inside.mean()),
@@ -275,7 +333,7 @@ def compare_ranges(
     else:
         result["chosen"] = min(scores, key=lambda name: abs(scores[name]["coverage"] - RANGE_TARGET_COVERAGE))
     if nested:
-        earlier = compare_ranges(older["actual"], older["predicted"], horizon, kinds, nested=False)
+        earlier = compare_ranges(older["actual"], older["predicted"], horizon, kinds, nested=False, quantile=quantile)
         before = earlier.get("chosen")
         if "holdout_days" in earlier and before in scores:
             result["honest"] = {"chosen_a_year_earlier": before, **scores[before]}
@@ -334,13 +392,25 @@ def compare_exceedance(actual: pd.Series, predicted: pd.Series, threshold: float
 
 
 def fitted_range(
-    actual: pd.Series, predicted: pd.Series, horizon: int | None, kinds: tuple[str, ...] = ("season", "level")
+    actual: pd.Series,
+    predicted: pd.Series,
+    horizon: int | None,
+    kinds: tuple[str, ...] = ("season", "level"),
+    quantile: pd.DataFrame | None = None,
 ) -> tuple[dict[str, object], dict[str, object]]:
-    """Choose a range method and fit it on its window ending at the newest forecast."""
-    comparison = compare_ranges(actual, predicted, horizon, kinds)
+    """Choose a range method and fit it on its window ending at the newest forecast.
+
+    A quantile range keeps the widening known now; its models are fitted by the caller.
+    """
+    comparison = compare_ranges(actual, predicted, horizon, kinds, quantile=quantile)
     kind, days = _parse_method(str(comparison["chosen"]))
-    paired = _window(pd.DataFrame({"actual": actual, "predicted": predicted}).dropna(), days)
     fields: dict[str, object] = {"range_method": comparison["chosen"]}
+    if kind == "quantile":
+        paired = pd.DataFrame({"actual": actual, "predicted": predicted}).dropna()
+        shift = conformal_shifts(paired["actual"], paired["predicted"], quantile.reindex(paired.index), horizon)  # type: ignore[union-attr]
+        fields["quantile_shift"] = float(shift.iloc[-1])
+        return fields, comparison
+    paired = _window(pd.DataFrame({"actual": actual, "predicted": predicted}).dropna(), days)
     fields.update(_fit_spec(kind, paired, horizon) or {})
     return fields, comparison
 
@@ -354,11 +424,15 @@ def width_for(spec: Mapping[str, object], value: float | None) -> float | None:
 
 
 def range_entry(
-    actual: pd.Series, predicted: pd.Series, horizon: int, target: str | None = None
+    actual: pd.Series,
+    predicted: pd.Series,
+    horizon: int,
+    target: str | None = None,
+    quantile: pd.DataFrame | None = None,
 ) -> tuple[dict[str, object], dict[str, object]]:
     """Return the registry fields for the published range and the comparison behind them."""
     kinds = ("season", "level", "recent") if target in RECENT_RANGE_TARGETS else ("season", "level")
-    fitted, comparison = fitted_range(actual, predicted, horizon, kinds)
+    fitted, comparison = fitted_range(actual, predicted, horizon, kinds, quantile)
     fields: dict[str, object] = {
         # The all-year and seasonal values stay as the fallback for any forecast without a value.
         "residual_q80": residual_q80(actual, predicted),

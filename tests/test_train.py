@@ -6,7 +6,7 @@ import pandas as pd
 import pytest
 
 import pm25.train as train_module
-from pm25.train import model_path, train_monthly, train_slot
+from pm25.train import model_path, quantile_path, train_monthly, train_slot
 
 
 class PerfectModel:
@@ -342,3 +342,37 @@ def test_pm_slot_is_not_corrected_when_the_correction_does_not_help(monkeypatch,
     assert report["bias_correction"]["applied"] is False
     assert report["bias_correction"]["corrected"]["mae"] > report["bias_correction"]["raw"]["mae"]
     assert frame["published"].equals(frame["persistence"])
+
+
+def test_quantile_range_models_are_saved_when_they_win(monkeypatch, tmp_path):
+    use(monkeypatch, OffByTenModel)
+    days = 1500
+    index = pd.date_range("2020-01-01", periods=days, freq="D", name="date")
+    rng = np.random.default_rng(7)
+    labels = pd.Series(rng.uniform(20, 60, days), index=index)
+    # How far persistence misses is foretold by an input.
+    spread = pd.Series(rng.uniform(0.5, 10, days), index=index)
+    features = pd.DataFrame({"answer": labels, "spread": spread})
+    baselines = {"persistence": labels + rng.normal(0, 1, days) * spread, "seasonal7": labels + 30.0}
+    entry, report, _ = train_slot("pm25", 1, features, labels, baselines, None, tmp_path, NOW)
+    assert entry["method"] == "persistence"
+    assert entry["range_method"] == report["range"]["chosen"] == "quantile"
+    assert entry["quantile_features"] == ["answer", "spread"] and "quantile_shift" in entry
+    low = joblib.load(quantile_path(tmp_path, "pm25_h1", "low"))
+    high = joblib.load(quantile_path(tmp_path, "pm25_h1", "high"))
+    calm, windy = features.iloc[[0]].assign(spread=1.0), features.iloc[[0]].assign(spread=9.0)
+    assert high.predict(windy)[0] - low.predict(windy)[0] > 3 * (high.predict(calm)[0] - low.predict(calm)[0])
+    json.dumps(entry)
+
+
+def test_quantile_range_models_are_removed_when_another_range_is_chosen(monkeypatch, tmp_path):
+    use(monkeypatch, OffByTenModel)
+    for side in ("low", "high"):
+        quantile_path(tmp_path, "pm25_h1", side).write_bytes(b"old")
+    previous = {"method": "persistence", "range_method": "quantile", "quantile_shift": 1.0, "quantile_features": ["answer"]}
+    # Too little history to compare ranges: the seasonal range is used.
+    entry, _, _ = run(tmp_path, previous)
+    assert entry["range_method"] == "season"
+    assert "quantile_shift" not in entry and "quantile_features" not in entry
+    assert not quantile_path(tmp_path, "pm25_h1", "low").exists()
+    assert not quantile_path(tmp_path, "pm25_h1", "high").exists()

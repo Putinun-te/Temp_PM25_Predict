@@ -25,6 +25,7 @@ from pm25.evaluate import (
     monthly_walk_forward,
     promotion_gate,
     BIAS_CHECKED_TARGETS,
+    QUANTILE_LEVELS,
     BIAS_TARGETS,
     range_entry,
     walk_forward_bias,
@@ -65,6 +66,23 @@ def _gradient_boosting() -> Any:
     return make_pipeline(
         DropEmptyColumns(),
         HistGradientBoostingRegressor(
+            max_iter=200,
+            learning_rate=0.05,
+            max_leaf_nodes=15,
+            min_samples_leaf=20,
+            l2_regularization=1.0,
+            random_state=0,
+        ),
+    )
+
+
+def quantile_model(level: float) -> Any:
+    """Gradient boosting of one quantile of the published forecast's error, for its range."""
+    return make_pipeline(
+        DropEmptyColumns(),
+        HistGradientBoostingRegressor(
+            loss="quantile",
+            quantile=level,
             max_iter=200,
             learning_rate=0.05,
             max_leaf_nodes=15,
@@ -143,6 +161,13 @@ def make_candidate(name: str, target: str) -> Any:
 
 def model_path(models_dir: Path, slot: str) -> Path:
     return models_dir / f"{slot}.joblib"
+
+
+QUANTILE_SIDES = ("low", "high")
+
+
+def quantile_path(models_dir: Path, slot: str, side: str) -> Path:
+    return models_dir / f"{slot}_range_{side}.joblib"
 
 
 def load_registry(models_dir: Path) -> dict[str, Any]:
@@ -235,7 +260,7 @@ def train_slot(
             entry["reason"] += f" ({ranked[0]} had the lower MAE over all folds but failed the gate)"
 
     entry["candidates"] = names
-    for stale in ("residual_q80_by_level", "residual_q80_recent", "exceedance"):
+    for stale in ("residual_q80_by_level", "residual_q80_recent", "exceedance", "quantile_shift", "quantile_features"):
         entry.pop(stale, None)
     published = frame[entry["method"]]
     bias_report = None
@@ -259,8 +284,28 @@ def train_slot(
             entry["bias_correction"] = True
     # Models that build on the city forecast (the station baseline) see it as published.
     frame["published"] = published
-    range_fields, range_report = range_entry(frame["actual"], published, horizon, target)
+    # Quantile models of the published forecast's error, walk-forward, compete with the other ranges.
+    error = (frame["actual"] - published).reindex(features.index)
+    offsets = pd.DataFrame(
+        {
+            side: walk_forward_predict(features, error, partial(quantile_model, level), horizon)
+            for side, level in zip(QUANTILE_SIDES, QUANTILE_LEVELS)
+        }
+    )
+    range_fields, range_report = range_entry(frame["actual"], published, horizon, target, offsets)
     entry.update(range_fields)
+    for side, level in zip(QUANTILE_SIDES, QUANTILE_LEVELS):
+        path = quantile_path(models_dir, slot, side)
+        if entry["range_method"] != "quantile":
+            path.unlink(missing_ok=True)
+            continue
+        known = error.notna().to_numpy()
+        range_model = quantile_model(level)
+        range_model.fit(features[known], error[known])
+        models_dir.mkdir(parents=True, exist_ok=True)
+        joblib.dump(range_model, path)
+    if entry["range_method"] == "quantile":
+        entry["quantile_features"] = list(features.columns)
     report: dict[str, Any] = {
         "published_method": entry["method"],
         "decision": entry["reason"],

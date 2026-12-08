@@ -326,3 +326,56 @@ def test_walk_forward_bias_uses_only_errors_measured_by_each_origin():
     errors = (actual - predicted).set_axis(index + pd.Timedelta(days=horizon))
     for origin in index[20:]:
         assert shift.loc[origin] == pytest.approx(recent_bias(errors, origin))
+
+
+def _hard_days(days=1200, seed=3):
+    """Errors whose spread an input foretells, and the true 10 % and 90 % error quantiles."""
+    rng = np.random.default_rng(seed)
+    index = pd.date_range("2022-01-01", periods=days, freq="D")
+    predicted = pd.Series(rng.uniform(30, 50, days), index=index)
+    spread = pd.Series(rng.uniform(1, 12, days), index=index)
+    actual = predicted + rng.normal(0, 1, days) * spread
+    quantile = pd.DataFrame({"low": -1.2816 * spread, "high": 1.2816 * spread})
+    return actual, predicted, quantile
+
+
+def test_quantile_ranges_win_when_the_inputs_say_how_hard_a_day_is():
+    from pm25.evaluate import compare_ranges, range_entry
+
+    actual, predicted, quantile = _hard_days()
+    assert "quantile" not in compare_ranges(actual, predicted, 1)
+    comparison = compare_ranges(actual, predicted, 1, quantile=quantile)
+    assert comparison["chosen"] == "quantile"
+    assert abs(comparison["quantile"]["coverage"] - 0.8) < 0.05
+    others = [score["interval_score"] for name, score in comparison.items() if isinstance(score, dict) and name not in ("quantile", "honest")]
+    assert comparison["quantile"]["interval_score"] < min(others)
+    assert comparison["honest"]["chosen_a_year_earlier"] == "quantile"
+    fields, report = range_entry(actual, predicted, 1, "pm25", quantile)
+    assert fields["range_method"] == report["chosen"] == "quantile"
+    # The true quantiles already hold 80 %, so they need little widening.
+    assert abs(fields["quantile_shift"]) < 1.5
+    # The seasonal range stays as the fallback.
+    assert fields["residual_q80_by_season"]
+
+
+def test_quantile_limits_hold_the_forecast_and_stay_above_zero():
+    from pm25.evaluate import quantile_limits
+
+    assert quantile_limits(10.0, 4.0, -3.0, 0.5) == (6.5, 14.5)  # Crossed quantiles are swapped
+    assert quantile_limits(10.0, 2.0, 6.0, 0.0) == (10.0, 16.0)  # Both above: the range starts at the forecast
+    assert quantile_limits(10.0, -1.0, 1.0, -3.0) == (10.0, 10.0)  # Narrowed, but never past the forecast
+    assert quantile_limits(2.0, -5.0, 5.0, 1.0)[0] == 0.0
+
+
+def test_quantile_widening_only_uses_outcomes_measured_by_each_origin():
+    from pm25.evaluate import walk_forward_shift
+
+    actual, predicted, quantile = _hard_days(days=400)
+    horizon = 3
+    day = actual.index[300]
+    before = walk_forward_shift(actual, predicted, quantile, horizon).loc[day]
+    changed = actual.copy()
+    # Outcomes of origins after day - horizon are measured after `day`.
+    changed.loc[day - pd.Timedelta(days=horizon - 1):] = 1e6
+    assert walk_forward_shift(changed, predicted, quantile, horizon).loc[day] == before
+    assert np.isnan(walk_forward_shift(actual, predicted, quantile, horizon).iloc[0])

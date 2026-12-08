@@ -54,7 +54,7 @@ jobs:
     needs: due
     if: ${{ needs.due.outputs.run == 'true' }}
     runs-on: ubuntu-latest
-    timeout-minutes: 120 # A first load of a new data source can take most of an hour
+    timeout-minutes: 150 # A first load of a new data source can take most of an hour, a retrain about 85 minutes
     env:
       PM25_DATA_DIR: state/data
       PM25_MODELS_DIR: state/models
@@ -91,7 +91,7 @@ jobs:
       - name: Check data quality and build silver
         run: python -m pm25 check
 
-      # Training takes about half an hour, so models are refitted weekly and on
+      # Training takes well over an hour, so models are refitted weekly and on
       # request. Daily predictions still use the newest data. A slot missing from
       # the registry (new code) also triggers training.
       - name: Train and evaluate

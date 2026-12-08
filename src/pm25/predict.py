@@ -22,9 +22,9 @@ from pm25.features import (
     monthly_targets,
     with_weather_targets,
 )
-from pm25.evaluate import entry_chance_above, entry_chances_above, range_for, recent_bias
+from pm25.evaluate import entry_chance_above, entry_chances_above, quantile_limits, range_for, recent_bias
 from pm25.explain import drivers
-from pm25.train import CANDIDATES, model_path
+from pm25.train import CANDIDATES, QUANTILE_SIDES, model_path, quantile_path
 
 FORECAST_FILENAME = "forecast.json"
 SCHEMA_VERSION = 2
@@ -39,12 +39,35 @@ def _rounded(value: float) -> float | None:
     return None if pd.isna(value) else round(float(value), 1)
 
 
-def _with_range(row: dict[str, Any], target: str, value: float, q80: float | None) -> None:
-    """Add a value and its range. Unavailable numbers are null, never estimated."""
+def _with_range(
+    row: dict[str, Any], target: str, value: float, q80: float | None, offsets: tuple[float, float, float] | None = None
+) -> None:
+    """Add a value and its range. Unavailable numbers are null, never estimated.
+
+    `offsets`, from a quantile range, are the low and high error quantiles and
+    the widening; otherwise the range is the value ± `q80`.
+    """
     value = np.nan if pd.isna(value) else max(float(value), 0.0)
     row[target] = _rounded(value)
+    if offsets is not None and not pd.isna(value):
+        low, high = quantile_limits(value, *offsets)
+        row[f"{target}_low"], row[f"{target}_high"] = _rounded(low), _rounded(high)
+        return
     row[f"{target}_low"] = _rounded(max(value - q80, 0.0)) if q80 is not None else None
     row[f"{target}_high"] = _rounded(value + q80) if q80 is not None else None
+
+
+def quantile_offsets(entry: dict[str, Any], slot: str, models_dir: Path, features: pd.DataFrame) -> tuple[float, float, float] | None:
+    """The error quantiles and widening of a slot whose range comes from quantile models, else None."""
+    if entry.get("range_method") != "quantile" or entry.get("quantile_shift") is None:
+        return None
+    paths = [quantile_path(models_dir, slot, side) for side in QUANTILE_SIDES]
+    if not all(path.exists() for path in paths):
+        log.warning("No quantile range models for %s; using its seasonal range", slot)
+        return None
+    inputs = features.reindex(columns=entry["quantile_features"])
+    low, high = (float(joblib.load(path).predict(inputs)[0]) for path in paths)
+    return low, high, float(entry["quantile_shift"])
 
 
 def recent_errors(history: pd.DataFrame | None, measured: pd.Series, target: str, label: str) -> pd.Series:
@@ -105,7 +128,8 @@ def _daily_row(
             row[f"{target}_model"] = _rounded(value)
             row[f"{target}_bias"] = round(bias, 2)
             value = value + bias
-        _with_range(row, target, value, range_for(entry, target_date, value))
+        offsets = quantile_offsets(entry, slot, models_dir, features)
+        _with_range(row, target, value, range_for(entry, target_date, value), offsets)
         row[f"{target}_method"] = method
         if entry.get("exceedance"):
             standard = entry_chance_above(entry, row[target])

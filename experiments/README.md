@@ -93,6 +93,15 @@ The bias correction only starts once 15 days of errors are in. Would the models 
 
 On 7 December the gap was clear (PM2.5 −5.4 µg/m³ on 15 November), but the models did not use it well. Over all folds both variants raised MAE for nearly every model (median +1.9 % and +1.4 %; better in 1 and 3 of 56), on the newest year (+2.6 %, +2.3 %) and over 15 November to 4 December (+4.4 %, +5.1 %). With the bias correction on top they still lost (median +0.8 %, +0.6 %). Four seasons are likely too few to learn how a gap in one month carries into the next, and gaps in the station record leave the 30-day mean missing on some of the days that matter (1 December 2024 and 2025). Not in the code.
 
+## Quantile ranges (2026-12-08, adopted per slot)
+
+The published ranges are the forecast ± a width from past errors (per season, per band of forecast level, or from the last 90 days), the same on an easy day as on a hard one. `quantile_ranges.py` rebuilds each daily slot's published forecast walk-forward (bias correction included) and fits gradient boosting models of the 10 % and 90 % quantiles, walk-forward too, in two ways: of the value itself (`direct`) and of the published forecast's error, added back to it (`residual`). Each is also tried widened by the 80 % quantile of how far outside the band the outcomes of the last 365 days fell, using only outcomes known at each origin (`+ conformal`). All are scored on the newest year beside every method the pipeline tries, and against the method the pipeline would have chosen a year earlier.
+
+    PM25_DATA_DIR=<copy of the data branch>/data python experiments/quantile_ranges.py \
+        --registry <copy>/models/registry.json --as-of 2026-12-07 --cache out/quantile_ranges.csv
+
+Raw quantile models under-covered (direct 56 to 71 %, residual about 70 %). `residual + conformal` held 77 to 85 % in all 28 slots and lowered the interval score in 18 of them plus PM10 today (median −2.3 %): about −7 % for PM, whose ranges held 86 to 90 %, near zero for the weather, and worse for PM2.5 in 2 to 4 days (+3 to +8 %). `direct + conformal`: median −1.4 %, better in 15. Pipeline: `quantile` is one more method in the per-slot choice (see the README, "Quantile ranges, per slot"), so PM2.5 in 2 to 4 days keeps level bands.
+
 ## Burning season summary (script ready 2026-12-04, run after April 2027)
 
 How well did the live forecasts warn of days over the PM2.5 standard (37.5 µg/m³) during the 2026–27 season, and what were the worst forecasts leaning on? The script reads the published history and the measured city daily values and prints three tables:
