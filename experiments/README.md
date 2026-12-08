@@ -85,6 +85,14 @@ Would the temperature rule (add half the mean error of the last 30 scored days) 
 
 Half of 30 days lowered MAE over all folds for all 40 models of the level or the change and raised it for the blends; most models lost in 2022 and 2023 and gained from 2024. Pipeline: a PM slot is corrected when its published method gains over all folds and over the newest year (see the README, "PM bias correction, per slot").
 
+## Season anomaly (2026-12-08, rejected)
+
+The bias correction only starts once 15 days of errors are in. Would the models do better if they were told up front how this season compares with earlier ones? `season_anomaly.py` adds, for PM2.5 and PM10, the usual level on the target day (the mean of the same ±15 days of the year in seasons at least 180 days back) and the last 30 days minus the usual level of those days, then makes the walk-forward forecasts of every PM candidate at every horizon with and without them (`anomaly`), and with the 30-day gap alone (`anomaly_only`). Each is scored raw and with the published bias correction on top.
+
+    PM25_DATA_DIR=<copy of the data branch>/data python experiments/season_anomaly.py --as-of 2026-12-07 --cache out/season_anomaly.csv
+
+On 7 December the gap was clear (PM2.5 −5.4 µg/m³ on 15 November), but the models did not use it well. Over all folds both variants raised MAE for nearly every model (median +1.9 % and +1.4 %; better in 1 and 3 of 56), on the newest year (+2.6 %, +2.3 %) and over 15 November to 4 December (+4.4 %, +5.1 %). With the bias correction on top they still lost (median +0.8 %, +0.6 %). Four seasons are likely too few to learn how a gap in one month carries into the next, and gaps in the station record leave the 30-day mean missing on some of the days that matter (1 December 2024 and 2025). Not in the code.
+
 ## Burning season summary (script ready 2026-12-04, run after April 2027)
 
 How well did the live forecasts warn of days over the PM2.5 standard (37.5 µg/m³) during the 2026–27 season, and what were the worst forecasts leaning on? The script reads the published history and the measured city daily values and prints three tables:
