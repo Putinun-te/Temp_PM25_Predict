@@ -1,0 +1,3472 @@
+{
+  "generated_at": "2026-12-08T07:48:13+07:00",
+  "latest_scored": "2026-12-07",
+  "windows": [
+    7,
+    30,
+    90
+  ],
+  "rows": [
+    {
+      "target": "pm10",
+      "label": "day2",
+      "source": "forecast",
+      "window_days": 7,
+      "n": 7,
+      "mae": 4.481,
+      "mape_pct": 11.325,
+      "persistence_mae": 3.893,
+      "skill_vs_persistence": -0.151,
+      "coverage": 1.0
+    },
+    {
+      "target": "pm10",
+      "label": "day2",
+      "source": "forecast",
+      "window_days": 30,
+      "n": 18,
+      "mae": 7.386,
+      "mape_pct": 23.508,
+      "persistence_mae": 4.488,
+      "skill_vs_persistence": -0.646,
+      "coverage": 0.778
+    },
+    {
+      "target": "pm10",
+      "label": "day2",
+      "source": "forecast",
+      "window_days": 90,
+      "n": 18,
+      "mae": 7.386,
+      "mape_pct": 23.508,
+      "persistence_mae": 4.488,
+      "skill_vs_persistence": -0.646,
+      "coverage": 0.778
+    },
+    {
+      "target": "pm10",
+      "label": "day3",
+      "source": "forecast",
+      "window_days": 7,
+      "n": 7,
+      "mae": 3.141,
+      "mape_pct": 7.148,
+      "persistence_mae": 4.143,
+      "skill_vs_persistence": 0.242,
+      "coverage": 1.0
+    },
+    {
+      "target": "pm10",
+      "label": "day3",
+      "source": "forecast",
+      "window_days": 30,
+      "n": 17,
+      "mae": 7.105,
+      "mape_pct": 21.855,
+      "persistence_mae": 4.506,
+      "skill_vs_persistence": -0.577,
+      "coverage": 0.824
+    },
+    {
+      "target": "pm10",
+      "label": "day3",
+      "source": "forecast",
+      "window_days": 90,
+      "n": 17,
+      "mae": 7.105,
+      "mape_pct": 21.855,
+      "persistence_mae": 4.506,
+      "skill_vs_persistence": -0.577,
+      "coverage": 0.824
+    },
+    {
+      "target": "pm10",
+      "label": "day4",
+      "source": "forecast",
+      "window_days": 7,
+      "n": 7,
+      "mae": 2.826,
+      "mape_pct": 6.433,
+      "persistence_mae": 4.981,
+      "skill_vs_persistence": 0.433,
+      "coverage": 1.0
+    },
+    {
+      "target": "pm10",
+      "label": "day4",
+      "source": "forecast",
+      "window_days": 30,
+      "n": 16,
+      "mae": 3.928,
+      "mape_pct": 10.941,
+      "persistence_mae": 6.0,
+      "skill_vs_persistence": 0.345,
+      "coverage": 0.938
+    },
+    {
+      "target": "pm10",
+      "label": "day4",
+      "source": "forecast",
+      "window_days": 90,
+      "n": 16,
+      "mae": 3.928,
+      "mape_pct": 10.941,
+      "persistence_mae": 6.0,
+      "skill_vs_persistence": 0.345,
+      "coverage": 0.938
+    },
+    {
+      "target": "pm10",
+      "label": "day5",
+      "source": "forecast",
+      "window_days": 7,
+      "n": 7,
+      "mae": 3.486,
+      "mape_pct": 7.899,
+      "persistence_mae": 6.995,
+      "skill_vs_persistence": 0.502,
+      "coverage": 1.0
+    },
+    {
+      "target": "pm10",
+      "label": "day5",
+      "source": "forecast",
+      "window_days": 30,
+      "n": 15,
+      "mae": 5.496,
+      "mape_pct": 15.425,
+      "persistence_mae": 7.712,
+      "skill_vs_persistence": 0.287,
+      "coverage": 0.933
+    },
+    {
+      "target": "pm10",
+      "label": "day5",
+      "source": "forecast",
+      "window_days": 90,
+      "n": 15,
+      "mae": 5.496,
+      "mape_pct": 15.425,
+      "persistence_mae": 7.712,
+      "skill_vs_persistence": 0.287,
+      "coverage": 0.933
+    },
+    {
+      "target": "pm10",
+      "label": "day6",
+      "source": "forecast",
+      "window_days": 7,
+      "n": 7,
+      "mae": 4.995,
+      "mape_pct": 11.765,
+      "persistence_mae": 4.858,
+      "skill_vs_persistence": -0.028,
+      "coverage": 1.0
+    },
+    {
+      "target": "pm10",
+      "label": "day6",
+      "source": "forecast",
+      "window_days": 30,
+      "n": 14,
+      "mae": 6.345,
+      "mape_pct": 16.85,
+      "persistence_mae": 7.438,
+      "skill_vs_persistence": 0.147,
+      "coverage": 0.929
+    },
+    {
+      "target": "pm10",
+      "label": "day6",
+      "source": "forecast",
+      "window_days": 90,
+      "n": 14,
+      "mae": 6.345,
+      "mape_pct": 16.85,
+      "persistence_mae": 7.438,
+      "skill_vs_persistence": 0.147,
+      "coverage": 0.929
+    },
+    {
+      "target": "pm10",
+      "label": "today",
+      "source": "forecast",
+      "window_days": 7,
+      "n": 7,
+      "mae": 3.524,
+      "mape_pct": 9.102,
+      "persistence_mae": 5.387,
+      "skill_vs_persistence": 0.346,
+      "coverage": 0.857
+    },
+    {
+      "target": "pm10",
+      "label": "today",
+      "source": "forecast",
+      "window_days": 30,
+      "n": 27,
+      "mae": 4.639,
+      "mape_pct": 15.802,
+      "persistence_mae": 5.224,
+      "skill_vs_persistence": 0.112,
+      "coverage": 0.815
+    },
+    {
+      "target": "pm10",
+      "label": "today",
+      "source": "forecast",
+      "window_days": 90,
+      "n": 27,
+      "mae": 4.639,
+      "mape_pct": 15.802,
+      "persistence_mae": 5.224,
+      "skill_vs_persistence": 0.112,
+      "coverage": 0.815
+    },
+    {
+      "target": "pm10",
+      "label": "tomorrow",
+      "source": "forecast",
+      "window_days": 7,
+      "n": 7,
+      "mae": 4.695,
+      "mape_pct": 11.565,
+      "persistence_mae": 4.994,
+      "skill_vs_persistence": 0.06,
+      "coverage": 1.0
+    },
+    {
+      "target": "pm10",
+      "label": "tomorrow",
+      "source": "forecast",
+      "window_days": 30,
+      "n": 26,
+      "mae": 6.193,
+      "mape_pct": 20.111,
+      "persistence_mae": 6.127,
+      "skill_vs_persistence": -0.011,
+      "coverage": 0.885
+    },
+    {
+      "target": "pm10",
+      "label": "tomorrow",
+      "source": "forecast",
+      "window_days": 90,
+      "n": 26,
+      "mae": 6.193,
+      "mape_pct": 20.111,
+      "persistence_mae": 6.127,
+      "skill_vs_persistence": -0.011,
+      "coverage": 0.885
+    },
+    {
+      "target": "pm25",
+      "label": "day2",
+      "source": "forecast",
+      "window_days": 7,
+      "n": 7,
+      "mae": 5.106,
+      "mape_pct": 20.709,
+      "persistence_mae": 3.939,
+      "skill_vs_persistence": -0.296,
+      "coverage": 1.0,
+      "chance_n": 6,
+      "chance_events": 0,
+      "brier": 0.043,
+      "base_rate_brier": 0.0,
+      "chances": [
+        {
+          "threshold": 25.0,
+          "chance_n": 7,
+          "chance_events": 4,
+          "brier": 0.199,
+          "base_rate_brier": 0.245
+        },
+        {
+          "threshold": 37.5,
+          "chance_n": 6,
+          "chance_events": 0,
+          "brier": 0.043,
+          "base_rate_brier": 0.0
+        }
+      ]
+    },
+    {
+      "target": "pm25",
+      "label": "day2",
+      "source": "forecast",
+      "window_days": 30,
+      "n": 18,
+      "mae": 6.197,
+      "mape_pct": 32.055,
+      "persistence_mae": 3.652,
+      "skill_vs_persistence": -0.697,
+      "coverage": 0.778,
+      "chance_n": 15,
+      "chance_events": 0,
+      "brier": 0.024,
+      "base_rate_brier": 0.0,
+      "chances": [
+        {
+          "threshold": 25.0,
+          "chance_n": 16,
+          "chance_events": 4,
+          "brier": 0.22,
+          "base_rate_brier": 0.188
+        },
+        {
+          "threshold": 37.5,
+          "chance_n": 15,
+          "chance_events": 0,
+          "brier": 0.024,
+          "base_rate_brier": 0.0
+        }
+      ]
+    },
+    {
+      "target": "pm25",
+      "label": "day2",
+      "source": "forecast",
+      "window_days": 90,
+      "n": 18,
+      "mae": 6.197,
+      "mape_pct": 32.055,
+      "persistence_mae": 3.652,
+      "skill_vs_persistence": -0.697,
+      "coverage": 0.778,
+      "chance_n": 15,
+      "chance_events": 0,
+      "brier": 0.024,
+      "base_rate_brier": 0.0,
+      "chances": [
+        {
+          "threshold": 25.0,
+          "chance_n": 16,
+          "chance_events": 4,
+          "brier": 0.22,
+          "base_rate_brier": 0.188
+        },
+        {
+          "threshold": 37.5,
+          "chance_n": 15,
+          "chance_events": 0,
+          "brier": 0.024,
+          "base_rate_brier": 0.0
+        }
+      ]
+    },
+    {
+      "target": "pm25",
+      "label": "day3",
+      "source": "forecast",
+      "window_days": 7,
+      "n": 7,
+      "mae": 3.641,
+      "mape_pct": 14.508,
+      "persistence_mae": 4.015,
+      "skill_vs_persistence": 0.093,
+      "coverage": 1.0,
+      "chance_n": 7,
+      "chance_events": 0,
+      "brier": 0.017,
+      "base_rate_brier": 0.0,
+      "chances": [
+        {
+          "threshold": 25.0,
+          "chance_n": 7,
+          "chance_events": 4,
+          "brier": 0.281,
+          "base_rate_brier": 0.245
+        },
+        {
+          "threshold": 37.5,
+          "chance_n": 7,
+          "chance_events": 0,
+          "brier": 0.017,
+          "base_rate_brier": 0.0
+        }
+      ]
+    },
+    {
+      "target": "pm25",
+      "label": "day3",
+      "source": "forecast",
+      "window_days": 30,
+      "n": 17,
+      "mae": 5.89,
+      "mape_pct": 30.148,
+      "persistence_mae": 3.687,
+      "skill_vs_persistence": -0.598,
+      "coverage": 0.824,
+      "chance_n": 15,
+      "chance_events": 0,
+      "brier": 0.02,
+      "base_rate_brier": 0.0,
+      "chances": [
+        {
+          "threshold": 25.0,
+          "chance_n": 15,
+          "chance_events": 4,
+          "brier": 0.298,
+          "base_rate_brier": 0.196
+        },
+        {
+          "threshold": 37.5,
+          "chance_n": 15,
+          "chance_events": 0,
+          "brier": 0.02,
+          "base_rate_brier": 0.0
+        }
+      ]
+    },
+    {
+      "target": "pm25",
+      "label": "day3",
+      "source": "forecast",
+      "window_days": 90,
+      "n": 17,
+      "mae": 5.89,
+      "mape_pct": 30.148,
+      "persistence_mae": 3.687,
+      "skill_vs_persistence": -0.598,
+      "coverage": 0.824,
+      "chance_n": 15,
+      "chance_events": 0,
+      "brier": 0.02,
+      "base_rate_brier": 0.0,
+      "chances": [
+        {
+          "threshold": 25.0,
+          "chance_n": 15,
+          "chance_events": 4,
+          "brier": 0.298,
+          "base_rate_brier": 0.196
+        },
+        {
+          "threshold": 37.5,
+          "chance_n": 15,
+          "chance_events": 0,
+          "brier": 0.02,
+          "base_rate_brier": 0.0
+        }
+      ]
+    },
+    {
+      "target": "pm25",
+      "label": "day4",
+      "source": "forecast",
+      "window_days": 7,
+      "n": 7,
+      "mae": 3.612,
+      "mape_pct": 14.521,
+      "persistence_mae": 3.927,
+      "skill_vs_persistence": 0.08,
+      "coverage": 1.0,
+      "chance_n": 7,
+      "chance_events": 0,
+      "brier": 0.025,
+      "base_rate_brier": 0.0,
+      "chances": [
+        {
+          "threshold": 25.0,
+          "chance_n": 7,
+          "chance_events": 4,
+          "brier": 0.217,
+          "base_rate_brier": 0.245
+        },
+        {
+          "threshold": 37.5,
+          "chance_n": 7,
+          "chance_events": 0,
+          "brier": 0.025,
+          "base_rate_brier": 0.0
+        }
+      ]
+    },
+    {
+      "target": "pm25",
+      "label": "day4",
+      "source": "forecast",
+      "window_days": 30,
+      "n": 16,
+      "mae": 5.14,
+      "mape_pct": 25.336,
+      "persistence_mae": 3.918,
+      "skill_vs_persistence": -0.312,
+      "coverage": 0.938,
+      "chance_n": 14,
+      "chance_events": 0,
+      "brier": 0.019,
+      "base_rate_brier": 0.0,
+      "chances": [
+        {
+          "threshold": 25.0,
+          "chance_n": 14,
+          "chance_events": 4,
+          "brier": 0.217,
+          "base_rate_brier": 0.204
+        },
+        {
+          "threshold": 37.5,
+          "chance_n": 14,
+          "chance_events": 0,
+          "brier": 0.019,
+          "base_rate_brier": 0.0
+        }
+      ]
+    },
+    {
+      "target": "pm25",
+      "label": "day4",
+      "source": "forecast",
+      "window_days": 90,
+      "n": 16,
+      "mae": 5.14,
+      "mape_pct": 25.336,
+      "persistence_mae": 3.918,
+      "skill_vs_persistence": -0.312,
+      "coverage": 0.938,
+      "chance_n": 14,
+      "chance_events": 0,
+      "brier": 0.019,
+      "base_rate_brier": 0.0,
+      "chances": [
+        {
+          "threshold": 25.0,
+          "chance_n": 14,
+          "chance_events": 4,
+          "brier": 0.217,
+          "base_rate_brier": 0.204
+        },
+        {
+          "threshold": 37.5,
+          "chance_n": 14,
+          "chance_events": 0,
+          "brier": 0.019,
+          "base_rate_brier": 0.0
+        }
+      ]
+    },
+    {
+      "target": "pm25",
+      "label": "day5",
+      "source": "forecast",
+      "window_days": 7,
+      "n": 7,
+      "mae": 2.986,
+      "mape_pct": 10.928,
+      "persistence_mae": 5.263,
+      "skill_vs_persistence": 0.433,
+      "coverage": 1.0,
+      "chance_n": 7,
+      "chance_events": 0,
+      "brier": 0.005,
+      "base_rate_brier": 0.0,
+      "chances": [
+        {
+          "threshold": 25.0,
+          "chance_n": 7,
+          "chance_events": 4,
+          "brier": 0.325,
+          "base_rate_brier": 0.245
+        },
+        {
+          "threshold": 37.5,
+          "chance_n": 7,
+          "chance_events": 0,
+          "brier": 0.005,
+          "base_rate_brier": 0.0
+        }
+      ]
+    },
+    {
+      "target": "pm25",
+      "label": "day5",
+      "source": "forecast",
+      "window_days": 30,
+      "n": 15,
+      "mae": 4.294,
+      "mape_pct": 20.106,
+      "persistence_mae": 5.033,
+      "skill_vs_persistence": 0.147,
+      "coverage": 0.933,
+      "chance_n": 13,
+      "chance_events": 0,
+      "brier": 0.009,
+      "base_rate_brier": 0.0,
+      "chances": [
+        {
+          "threshold": 25.0,
+          "chance_n": 13,
+          "chance_events": 4,
+          "brier": 0.259,
+          "base_rate_brier": 0.213
+        },
+        {
+          "threshold": 37.5,
+          "chance_n": 13,
+          "chance_events": 0,
+          "brier": 0.009,
+          "base_rate_brier": 0.0
+        }
+      ]
+    },
+    {
+      "target": "pm25",
+      "label": "day5",
+      "source": "forecast",
+      "window_days": 90,
+      "n": 15,
+      "mae": 4.294,
+      "mape_pct": 20.106,
+      "persistence_mae": 5.033,
+      "skill_vs_persistence": 0.147,
+      "coverage": 0.933,
+      "chance_n": 13,
+      "chance_events": 0,
+      "brier": 0.009,
+      "base_rate_brier": 0.0,
+      "chances": [
+        {
+          "threshold": 25.0,
+          "chance_n": 13,
+          "chance_events": 4,
+          "brier": 0.259,
+          "base_rate_brier": 0.213
+        },
+        {
+          "threshold": 37.5,
+          "chance_n": 13,
+          "chance_events": 0,
+          "brier": 0.009,
+          "base_rate_brier": 0.0
+        }
+      ]
+    },
+    {
+      "target": "pm25",
+      "label": "day6",
+      "source": "forecast",
+      "window_days": 7,
+      "n": 7,
+      "mae": 2.608,
+      "mape_pct": 9.119,
+      "persistence_mae": 4.068,
+      "skill_vs_persistence": 0.359,
+      "coverage": 1.0,
+      "chance_n": 7,
+      "chance_events": 0,
+      "brier": 0.006,
+      "base_rate_brier": 0.0,
+      "chances": [
+        {
+          "threshold": 25.0,
+          "chance_n": 7,
+          "chance_events": 4,
+          "brier": 0.295,
+          "base_rate_brier": 0.245
+        },
+        {
+          "threshold": 37.5,
+          "chance_n": 7,
+          "chance_events": 0,
+          "brier": 0.006,
+          "base_rate_brier": 0.0
+        }
+      ]
+    },
+    {
+      "target": "pm25",
+      "label": "day6",
+      "source": "forecast",
+      "window_days": 30,
+      "n": 14,
+      "mae": 4.592,
+      "mape_pct": 20.334,
+      "persistence_mae": 5.117,
+      "skill_vs_persistence": 0.102,
+      "coverage": 1.0,
+      "chance_n": 12,
+      "chance_events": 0,
+      "brier": 0.012,
+      "base_rate_brier": 0.0,
+      "chances": [
+        {
+          "threshold": 25.0,
+          "chance_n": 12,
+          "chance_events": 4,
+          "brier": 0.289,
+          "base_rate_brier": 0.222
+        },
+        {
+          "threshold": 37.5,
+          "chance_n": 12,
+          "chance_events": 0,
+          "brier": 0.012,
+          "base_rate_brier": 0.0
+        }
+      ]
+    },
+    {
+      "target": "pm25",
+      "label": "day6",
+      "source": "forecast",
+      "window_days": 90,
+      "n": 14,
+      "mae": 4.592,
+      "mape_pct": 20.334,
+      "persistence_mae": 5.117,
+      "skill_vs_persistence": 0.102,
+      "coverage": 1.0,
+      "chance_n": 12,
+      "chance_events": 0,
+      "brier": 0.012,
+      "base_rate_brier": 0.0,
+      "chances": [
+        {
+          "threshold": 25.0,
+          "chance_n": 12,
+          "chance_events": 4,
+          "brier": 0.289,
+          "base_rate_brier": 0.222
+        },
+        {
+          "threshold": 37.5,
+          "chance_n": 12,
+          "chance_events": 0,
+          "brier": 0.012,
+          "base_rate_brier": 0.0
+        }
+      ]
+    },
+    {
+      "target": "pm25",
+      "label": "today",
+      "source": "forecast",
+      "window_days": 7,
+      "n": 7,
+      "mae": 3.297,
+      "mape_pct": 13.546,
+      "persistence_mae": 4.516,
+      "skill_vs_persistence": 0.27,
+      "coverage": 0.857,
+      "chance_n": 7,
+      "chance_events": 0,
+      "brier": 0.004,
+      "base_rate_brier": 0.0,
+      "chances": [
+        {
+          "threshold": 25.0,
+          "chance_n": 7,
+          "chance_events": 4,
+          "brier": 0.276,
+          "base_rate_brier": 0.245
+        },
+        {
+          "threshold": 37.5,
+          "chance_n": 7,
+          "chance_events": 0,
+          "brier": 0.004,
+          "base_rate_brier": 0.0
+        }
+      ]
+    },
+    {
+      "target": "pm25",
+      "label": "today",
+      "source": "forecast",
+      "window_days": 30,
+      "n": 27,
+      "mae": 2.825,
+      "mape_pct": 14.926,
+      "persistence_mae": 3.833,
+      "skill_vs_persistence": 0.263,
+      "coverage": 0.815,
+      "chance_n": 18,
+      "chance_events": 0,
+      "brier": 0.002,
+      "base_rate_brier": 0.0,
+      "chances": [
+        {
+          "threshold": 25.0,
+          "chance_n": 18,
+          "chance_events": 4,
+          "brier": 0.153,
+          "base_rate_brier": 0.173
+        },
+        {
+          "threshold": 37.5,
+          "chance_n": 18,
+          "chance_events": 0,
+          "brier": 0.002,
+          "base_rate_brier": 0.0
+        }
+      ]
+    },
+    {
+      "target": "pm25",
+      "label": "today",
+      "source": "forecast",
+      "window_days": 90,
+      "n": 27,
+      "mae": 2.825,
+      "mape_pct": 14.926,
+      "persistence_mae": 3.833,
+      "skill_vs_persistence": 0.263,
+      "coverage": 0.815,
+      "chance_n": 18,
+      "chance_events": 0,
+      "brier": 0.002,
+      "base_rate_brier": 0.0,
+      "chances": [
+        {
+          "threshold": 25.0,
+          "chance_n": 18,
+          "chance_events": 4,
+          "brier": 0.153,
+          "base_rate_brier": 0.173
+        },
+        {
+          "threshold": 37.5,
+          "chance_n": 18,
+          "chance_events": 0,
+          "brier": 0.002,
+          "base_rate_brier": 0.0
+        }
+      ]
+    },
+    {
+      "target": "pm25",
+      "label": "tomorrow",
+      "source": "forecast",
+      "window_days": 7,
+      "n": 7,
+      "mae": 4.198,
+      "mape_pct": 17.667,
+      "persistence_mae": 4.632,
+      "skill_vs_persistence": 0.094,
+      "coverage": 0.857,
+      "chance_n": 7,
+      "chance_events": 0,
+      "brier": 0.025,
+      "base_rate_brier": 0.0,
+      "chances": [
+        {
+          "threshold": 25.0,
+          "chance_n": 7,
+          "chance_events": 4,
+          "brier": 0.3,
+          "base_rate_brier": 0.245
+        },
+        {
+          "threshold": 37.5,
+          "chance_n": 7,
+          "chance_events": 0,
+          "brier": 0.025,
+          "base_rate_brier": 0.0
+        }
+      ]
+    },
+    {
+      "target": "pm25",
+      "label": "tomorrow",
+      "source": "forecast",
+      "window_days": 30,
+      "n": 26,
+      "mae": 5.038,
+      "mape_pct": 26.289,
+      "persistence_mae": 5.002,
+      "skill_vs_persistence": -0.007,
+      "coverage": 0.731,
+      "chance_n": 17,
+      "chance_events": 0,
+      "brier": 0.013,
+      "base_rate_brier": 0.0,
+      "chances": [
+        {
+          "threshold": 25.0,
+          "chance_n": 17,
+          "chance_events": 4,
+          "brier": 0.214,
+          "base_rate_brier": 0.18
+        },
+        {
+          "threshold": 37.5,
+          "chance_n": 17,
+          "chance_events": 0,
+          "brier": 0.013,
+          "base_rate_brier": 0.0
+        }
+      ]
+    },
+    {
+      "target": "pm25",
+      "label": "tomorrow",
+      "source": "forecast",
+      "window_days": 90,
+      "n": 26,
+      "mae": 5.038,
+      "mape_pct": 26.289,
+      "persistence_mae": 5.002,
+      "skill_vs_persistence": -0.007,
+      "coverage": 0.731,
+      "chance_n": 17,
+      "chance_events": 0,
+      "brier": 0.013,
+      "base_rate_brier": 0.0,
+      "chances": [
+        {
+          "threshold": 25.0,
+          "chance_n": 17,
+          "chance_events": 4,
+          "brier": 0.214,
+          "base_rate_brier": 0.18
+        },
+        {
+          "threshold": 37.5,
+          "chance_n": 17,
+          "chance_events": 0,
+          "brier": 0.013,
+          "base_rate_brier": 0.0
+        }
+      ]
+    },
+    {
+      "target": "rh_pct",
+      "label": "day2",
+      "source": "forecast",
+      "window_days": 7,
+      "n": 7,
+      "mae": 3.518,
+      "mape_pct": 5.393,
+      "persistence_mae": 5.428,
+      "skill_vs_persistence": 0.352,
+      "coverage": 1.0
+    },
+    {
+      "target": "rh_pct",
+      "label": "day2",
+      "source": "forecast",
+      "window_days": 30,
+      "n": 18,
+      "mae": 3.27,
+      "mape_pct": 5.353,
+      "persistence_mae": 4.574,
+      "skill_vs_persistence": 0.285,
+      "coverage": 0.944
+    },
+    {
+      "target": "rh_pct",
+      "label": "day2",
+      "source": "forecast",
+      "window_days": 90,
+      "n": 18,
+      "mae": 3.27,
+      "mape_pct": 5.353,
+      "persistence_mae": 4.574,
+      "skill_vs_persistence": 0.285,
+      "coverage": 0.944
+    },
+    {
+      "target": "rh_pct",
+      "label": "day3",
+      "source": "forecast",
+      "window_days": 7,
+      "n": 7,
+      "mae": 4.63,
+      "mape_pct": 7.213,
+      "persistence_mae": 4.387,
+      "skill_vs_persistence": -0.055,
+      "coverage": 0.857
+    },
+    {
+      "target": "rh_pct",
+      "label": "day3",
+      "source": "forecast",
+      "window_days": 30,
+      "n": 17,
+      "mae": 3.967,
+      "mape_pct": 6.453,
+      "persistence_mae": 4.044,
+      "skill_vs_persistence": 0.019,
+      "coverage": 0.941
+    },
+    {
+      "target": "rh_pct",
+      "label": "day3",
+      "source": "forecast",
+      "window_days": 90,
+      "n": 17,
+      "mae": 3.967,
+      "mape_pct": 6.453,
+      "persistence_mae": 4.044,
+      "skill_vs_persistence": 0.019,
+      "coverage": 0.941
+    },
+    {
+      "target": "rh_pct",
+      "label": "day4",
+      "source": "forecast",
+      "window_days": 7,
+      "n": 7,
+      "mae": 3.673,
+      "mape_pct": 5.587,
+      "persistence_mae": 4.381,
+      "skill_vs_persistence": 0.162,
+      "coverage": 1.0
+    },
+    {
+      "target": "rh_pct",
+      "label": "day4",
+      "source": "forecast",
+      "window_days": 30,
+      "n": 16,
+      "mae": 3.602,
+      "mape_pct": 5.805,
+      "persistence_mae": 4.289,
+      "skill_vs_persistence": 0.16,
+      "coverage": 1.0
+    },
+    {
+      "target": "rh_pct",
+      "label": "day4",
+      "source": "forecast",
+      "window_days": 90,
+      "n": 16,
+      "mae": 3.602,
+      "mape_pct": 5.805,
+      "persistence_mae": 4.289,
+      "skill_vs_persistence": 0.16,
+      "coverage": 1.0
+    },
+    {
+      "target": "rh_pct",
+      "label": "day5",
+      "source": "forecast",
+      "window_days": 7,
+      "n": 7,
+      "mae": 3.63,
+      "mape_pct": 5.484,
+      "persistence_mae": 5.256,
+      "skill_vs_persistence": 0.309,
+      "coverage": 1.0
+    },
+    {
+      "target": "rh_pct",
+      "label": "day5",
+      "source": "forecast",
+      "window_days": 30,
+      "n": 15,
+      "mae": 3.752,
+      "mape_pct": 6.04,
+      "persistence_mae": 4.55,
+      "skill_vs_persistence": 0.175,
+      "coverage": 1.0
+    },
+    {
+      "target": "rh_pct",
+      "label": "day5",
+      "source": "forecast",
+      "window_days": 90,
+      "n": 15,
+      "mae": 3.752,
+      "mape_pct": 6.04,
+      "persistence_mae": 4.55,
+      "skill_vs_persistence": 0.175,
+      "coverage": 1.0
+    },
+    {
+      "target": "rh_pct",
+      "label": "day6",
+      "source": "forecast",
+      "window_days": 7,
+      "n": 7,
+      "mae": 4.961,
+      "mape_pct": 7.541,
+      "persistence_mae": 6.41,
+      "skill_vs_persistence": 0.226,
+      "coverage": 1.0
+    },
+    {
+      "target": "rh_pct",
+      "label": "day6",
+      "source": "forecast",
+      "window_days": 30,
+      "n": 14,
+      "mae": 4.32,
+      "mape_pct": 6.785,
+      "persistence_mae": 6.089,
+      "skill_vs_persistence": 0.291,
+      "coverage": 1.0
+    },
+    {
+      "target": "rh_pct",
+      "label": "day6",
+      "source": "forecast",
+      "window_days": 90,
+      "n": 14,
+      "mae": 4.32,
+      "mape_pct": 6.785,
+      "persistence_mae": 6.089,
+      "skill_vs_persistence": 0.291,
+      "coverage": 1.0
+    },
+    {
+      "target": "rh_pct",
+      "label": "today",
+      "source": "forecast",
+      "window_days": 7,
+      "n": 7,
+      "mae": 2.632,
+      "mape_pct": 3.97,
+      "persistence_mae": 2.607,
+      "skill_vs_persistence": -0.01,
+      "coverage": 0.714
+    },
+    {
+      "target": "rh_pct",
+      "label": "today",
+      "source": "forecast",
+      "window_days": 30,
+      "n": 27,
+      "mae": 3.274,
+      "mape_pct": 5.236,
+      "persistence_mae": 3.58,
+      "skill_vs_persistence": 0.086,
+      "coverage": 0.741
+    },
+    {
+      "target": "rh_pct",
+      "label": "today",
+      "source": "forecast",
+      "window_days": 90,
+      "n": 27,
+      "mae": 3.274,
+      "mape_pct": 5.236,
+      "persistence_mae": 3.58,
+      "skill_vs_persistence": 0.086,
+      "coverage": 0.741
+    },
+    {
+      "target": "rh_pct",
+      "label": "today",
+      "source": "tmd",
+      "window_days": 7,
+      "n": 7,
+      "mae": 6.403,
+      "mape_pct": 9.612,
+      "persistence_mae": 2.607,
+      "skill_vs_persistence": -1.456,
+      "coverage": null
+    },
+    {
+      "target": "rh_pct",
+      "label": "today",
+      "source": "tmd",
+      "window_days": 30,
+      "n": 27,
+      "mae": 4.851,
+      "mape_pct": 7.776,
+      "persistence_mae": 3.58,
+      "skill_vs_persistence": -0.355,
+      "coverage": null
+    },
+    {
+      "target": "rh_pct",
+      "label": "today",
+      "source": "tmd",
+      "window_days": 90,
+      "n": 27,
+      "mae": 4.851,
+      "mape_pct": 7.776,
+      "persistence_mae": 3.58,
+      "skill_vs_persistence": -0.355,
+      "coverage": null
+    },
+    {
+      "target": "rh_pct",
+      "label": "tomorrow",
+      "source": "forecast",
+      "window_days": 7,
+      "n": 7,
+      "mae": 3.503,
+      "mape_pct": 5.285,
+      "persistence_mae": 4.601,
+      "skill_vs_persistence": 0.239,
+      "coverage": 0.857
+    },
+    {
+      "target": "rh_pct",
+      "label": "tomorrow",
+      "source": "forecast",
+      "window_days": 30,
+      "n": 26,
+      "mae": 4.483,
+      "mape_pct": 7.154,
+      "persistence_mae": 4.622,
+      "skill_vs_persistence": 0.03,
+      "coverage": 0.769
+    },
+    {
+      "target": "rh_pct",
+      "label": "tomorrow",
+      "source": "forecast",
+      "window_days": 90,
+      "n": 26,
+      "mae": 4.483,
+      "mape_pct": 7.154,
+      "persistence_mae": 4.622,
+      "skill_vs_persistence": 0.03,
+      "coverage": 0.769
+    },
+    {
+      "target": "rh_pct",
+      "label": "tomorrow",
+      "source": "tmd",
+      "window_days": 7,
+      "n": 7,
+      "mae": 7.518,
+      "mape_pct": 11.358,
+      "persistence_mae": 4.601,
+      "skill_vs_persistence": -0.634,
+      "coverage": null
+    },
+    {
+      "target": "rh_pct",
+      "label": "tomorrow",
+      "source": "tmd",
+      "window_days": 30,
+      "n": 26,
+      "mae": 5.031,
+      "mape_pct": 7.916,
+      "persistence_mae": 4.622,
+      "skill_vs_persistence": -0.089,
+      "coverage": null
+    },
+    {
+      "target": "rh_pct",
+      "label": "tomorrow",
+      "source": "tmd",
+      "window_days": 90,
+      "n": 26,
+      "mae": 5.031,
+      "mape_pct": 7.916,
+      "persistence_mae": 4.622,
+      "skill_vs_persistence": -0.089,
+      "coverage": null
+    },
+    {
+      "target": "temp_c",
+      "label": "day2",
+      "source": "forecast",
+      "window_days": 7,
+      "n": 7,
+      "mae": 0.641,
+      "mape_pct": 2.136,
+      "persistence_mae": 0.981,
+      "skill_vs_persistence": 0.347,
+      "coverage": 1.0
+    },
+    {
+      "target": "temp_c",
+      "label": "day2",
+      "source": "forecast",
+      "window_days": 30,
+      "n": 18,
+      "mae": 0.849,
+      "mape_pct": 2.807,
+      "persistence_mae": 1.157,
+      "skill_vs_persistence": 0.266,
+      "coverage": 0.722
+    },
+    {
+      "target": "temp_c",
+      "label": "day2",
+      "source": "forecast",
+      "window_days": 90,
+      "n": 18,
+      "mae": 0.849,
+      "mape_pct": 2.807,
+      "persistence_mae": 1.157,
+      "skill_vs_persistence": 0.266,
+      "coverage": 0.722
+    },
+    {
+      "target": "temp_c",
+      "label": "day3",
+      "source": "forecast",
+      "window_days": 7,
+      "n": 7,
+      "mae": 0.755,
+      "mape_pct": 2.513,
+      "persistence_mae": 1.177,
+      "skill_vs_persistence": 0.358,
+      "coverage": 0.857
+    },
+    {
+      "target": "temp_c",
+      "label": "day3",
+      "source": "forecast",
+      "window_days": 30,
+      "n": 17,
+      "mae": 1.011,
+      "mape_pct": 3.369,
+      "persistence_mae": 1.091,
+      "skill_vs_persistence": 0.073,
+      "coverage": 0.706
+    },
+    {
+      "target": "temp_c",
+      "label": "day3",
+      "source": "forecast",
+      "window_days": 90,
+      "n": 17,
+      "mae": 1.011,
+      "mape_pct": 3.369,
+      "persistence_mae": 1.091,
+      "skill_vs_persistence": 0.073,
+      "coverage": 0.706
+    },
+    {
+      "target": "temp_c",
+      "label": "day4",
+      "source": "forecast",
+      "window_days": 7,
+      "n": 7,
+      "mae": 0.604,
+      "mape_pct": 2.023,
+      "persistence_mae": 1.118,
+      "skill_vs_persistence": 0.46,
+      "coverage": 0.857
+    },
+    {
+      "target": "temp_c",
+      "label": "day4",
+      "source": "forecast",
+      "window_days": 30,
+      "n": 16,
+      "mae": 1.01,
+      "mape_pct": 3.359,
+      "persistence_mae": 1.052,
+      "skill_vs_persistence": 0.04,
+      "coverage": 0.688
+    },
+    {
+      "target": "temp_c",
+      "label": "day4",
+      "source": "forecast",
+      "window_days": 90,
+      "n": 16,
+      "mae": 1.01,
+      "mape_pct": 3.359,
+      "persistence_mae": 1.052,
+      "skill_vs_persistence": 0.04,
+      "coverage": 0.688
+    },
+    {
+      "target": "temp_c",
+      "label": "day5",
+      "source": "forecast",
+      "window_days": 7,
+      "n": 7,
+      "mae": 0.707,
+      "mape_pct": 2.356,
+      "persistence_mae": 1.155,
+      "skill_vs_persistence": 0.388,
+      "coverage": 0.857
+    },
+    {
+      "target": "temp_c",
+      "label": "day5",
+      "source": "forecast",
+      "window_days": 30,
+      "n": 15,
+      "mae": 1.098,
+      "mape_pct": 3.638,
+      "persistence_mae": 1.216,
+      "skill_vs_persistence": 0.097,
+      "coverage": 0.6
+    },
+    {
+      "target": "temp_c",
+      "label": "day5",
+      "source": "forecast",
+      "window_days": 90,
+      "n": 15,
+      "mae": 1.098,
+      "mape_pct": 3.638,
+      "persistence_mae": 1.216,
+      "skill_vs_persistence": 0.097,
+      "coverage": 0.6
+    },
+    {
+      "target": "temp_c",
+      "label": "day6",
+      "source": "forecast",
+      "window_days": 7,
+      "n": 7,
+      "mae": 0.679,
+      "mape_pct": 2.258,
+      "persistence_mae": 1.208,
+      "skill_vs_persistence": 0.438,
+      "coverage": 1.0
+    },
+    {
+      "target": "temp_c",
+      "label": "day6",
+      "source": "forecast",
+      "window_days": 30,
+      "n": 14,
+      "mae": 0.96,
+      "mape_pct": 3.189,
+      "persistence_mae": 1.278,
+      "skill_vs_persistence": 0.249,
+      "coverage": 0.857
+    },
+    {
+      "target": "temp_c",
+      "label": "day6",
+      "source": "forecast",
+      "window_days": 90,
+      "n": 14,
+      "mae": 0.96,
+      "mape_pct": 3.189,
+      "persistence_mae": 1.278,
+      "skill_vs_persistence": 0.249,
+      "coverage": 0.857
+    },
+    {
+      "target": "temp_c",
+      "label": "today",
+      "source": "forecast",
+      "window_days": 7,
+      "n": 7,
+      "mae": 0.383,
+      "mape_pct": 1.276,
+      "persistence_mae": 0.617,
+      "skill_vs_persistence": 0.38,
+      "coverage": 0.857
+    },
+    {
+      "target": "temp_c",
+      "label": "today",
+      "source": "forecast",
+      "window_days": 30,
+      "n": 27,
+      "mae": 0.618,
+      "mape_pct": 2.09,
+      "persistence_mae": 0.729,
+      "skill_vs_persistence": 0.152,
+      "coverage": 0.741
+    },
+    {
+      "target": "temp_c",
+      "label": "today",
+      "source": "forecast",
+      "window_days": 90,
+      "n": 27,
+      "mae": 0.618,
+      "mape_pct": 2.09,
+      "persistence_mae": 0.729,
+      "skill_vs_persistence": 0.152,
+      "coverage": 0.741
+    },
+    {
+      "target": "temp_c",
+      "label": "today",
+      "source": "tmd",
+      "window_days": 7,
+      "n": 7,
+      "mae": 0.345,
+      "mape_pct": 1.15,
+      "persistence_mae": 0.617,
+      "skill_vs_persistence": 0.442,
+      "coverage": null
+    },
+    {
+      "target": "temp_c",
+      "label": "today",
+      "source": "tmd",
+      "window_days": 30,
+      "n": 27,
+      "mae": 0.948,
+      "mape_pct": 3.145,
+      "persistence_mae": 0.729,
+      "skill_vs_persistence": -0.3,
+      "coverage": null
+    },
+    {
+      "target": "temp_c",
+      "label": "today",
+      "source": "tmd",
+      "window_days": 90,
+      "n": 27,
+      "mae": 0.948,
+      "mape_pct": 3.145,
+      "persistence_mae": 0.729,
+      "skill_vs_persistence": -0.3,
+      "coverage": null
+    },
+    {
+      "target": "temp_c",
+      "label": "tomorrow",
+      "source": "forecast",
+      "window_days": 7,
+      "n": 7,
+      "mae": 0.847,
+      "mape_pct": 2.836,
+      "persistence_mae": 0.757,
+      "skill_vs_persistence": -0.119,
+      "coverage": 0.571
+    },
+    {
+      "target": "temp_c",
+      "label": "tomorrow",
+      "source": "forecast",
+      "window_days": 30,
+      "n": 26,
+      "mae": 1.051,
+      "mape_pct": 3.501,
+      "persistence_mae": 1.008,
+      "skill_vs_persistence": -0.042,
+      "coverage": 0.5
+    },
+    {
+      "target": "temp_c",
+      "label": "tomorrow",
+      "source": "forecast",
+      "window_days": 90,
+      "n": 26,
+      "mae": 1.051,
+      "mape_pct": 3.501,
+      "persistence_mae": 1.008,
+      "skill_vs_persistence": -0.042,
+      "coverage": 0.5
+    },
+    {
+      "target": "temp_c",
+      "label": "tomorrow",
+      "source": "tmd",
+      "window_days": 7,
+      "n": 7,
+      "mae": 0.165,
+      "mape_pct": 0.551,
+      "persistence_mae": 0.757,
+      "skill_vs_persistence": 0.782,
+      "coverage": null
+    },
+    {
+      "target": "temp_c",
+      "label": "tomorrow",
+      "source": "tmd",
+      "window_days": 30,
+      "n": 26,
+      "mae": 0.611,
+      "mape_pct": 2.028,
+      "persistence_mae": 1.008,
+      "skill_vs_persistence": 0.394,
+      "coverage": null
+    },
+    {
+      "target": "temp_c",
+      "label": "tomorrow",
+      "source": "tmd",
+      "window_days": 90,
+      "n": 26,
+      "mae": 0.611,
+      "mape_pct": 2.028,
+      "persistence_mae": 1.008,
+      "skill_vs_persistence": 0.394,
+      "coverage": null
+    }
+  ],
+  "alerts": [
+    "pm25 day2: published forecast MAE 6.20 is worse than persistence 3.65 over the last 30 days (18 days scored, chance p=0.030)",
+    "temp_c tomorrow: the 80 % range held only 50% of outcomes over the last 30 days (26 days scored, chance p=0.001)"
+  ],
+  "hourly": [
+    {
+      "label": "today",
+      "window_days": 7,
+      "n": 122,
+      "days": 7,
+      "mae": 2.439,
+      "mape_pct": 10.899,
+      "paired_mae": 2.439,
+      "persistence_mae": 5.861,
+      "coverage": 0.795,
+      "chance_n": 122,
+      "chance_events": 0,
+      "brier": 0.003,
+      "base_rate_brier": 0.0,
+      "chances": [
+        {
+          "threshold": 25.0,
+          "chance_n": 122,
+          "chance_events": 75,
+          "brier": 0.179,
+          "base_rate_brier": 0.237
+        },
+        {
+          "threshold": 37.5,
+          "chance_n": 122,
+          "chance_events": 0,
+          "brier": 0.003,
+          "base_rate_brier": 0.0
+        }
+      ]
+    },
+    {
+      "label": "today",
+      "window_days": 30,
+      "n": 421,
+      "days": 22,
+      "mae": 2.166,
+      "mape_pct": 11.365,
+      "paired_mae": 2.168,
+      "persistence_mae": 4.665,
+      "coverage": 0.796,
+      "chance_n": 242,
+      "chance_events": 0,
+      "brier": 0.002,
+      "base_rate_brier": 0.0,
+      "chances": [
+        {
+          "threshold": 25.0,
+          "chance_n": 242,
+          "chance_events": 103,
+          "brier": 0.121,
+          "base_rate_brier": 0.244
+        },
+        {
+          "threshold": 37.5,
+          "chance_n": 242,
+          "chance_events": 0,
+          "brier": 0.002,
+          "base_rate_brier": 0.0
+        }
+      ]
+    },
+    {
+      "label": "today",
+      "window_days": 90,
+      "n": 421,
+      "days": 22,
+      "mae": 2.166,
+      "mape_pct": 11.365,
+      "paired_mae": 2.168,
+      "persistence_mae": 4.665,
+      "coverage": 0.796,
+      "chance_n": 242,
+      "chance_events": 0,
+      "brier": 0.002,
+      "base_rate_brier": 0.0,
+      "chances": [
+        {
+          "threshold": 25.0,
+          "chance_n": 242,
+          "chance_events": 103,
+          "brier": 0.121,
+          "base_rate_brier": 0.244
+        },
+        {
+          "threshold": 37.5,
+          "chance_n": 242,
+          "chance_events": 0,
+          "brier": 0.002,
+          "base_rate_brier": 0.0
+        }
+      ]
+    },
+    {
+      "label": "tomorrow",
+      "window_days": 7,
+      "n": 150,
+      "days": 7,
+      "mae": 4.919,
+      "mape_pct": 20.554,
+      "paired_mae": 4.919,
+      "persistence_mae": 5.686,
+      "coverage": 0.673,
+      "chance_n": 150,
+      "chance_events": 0,
+      "brier": 0.018,
+      "base_rate_brier": 0.0,
+      "chances": [
+        {
+          "threshold": 25.0,
+          "chance_n": 150,
+          "chance_events": 95,
+          "brier": 0.265,
+          "base_rate_brier": 0.232
+        },
+        {
+          "threshold": 37.5,
+          "chance_n": 150,
+          "chance_events": 0,
+          "brier": 0.018,
+          "base_rate_brier": 0.0
+        }
+      ]
+    },
+    {
+      "label": "tomorrow",
+      "window_days": 30,
+      "n": 485,
+      "days": 21,
+      "mae": 4.15,
+      "mape_pct": 20.502,
+      "paired_mae": 4.151,
+      "persistence_mae": 5.076,
+      "coverage": 0.786,
+      "chance_n": 270,
+      "chance_events": 0,
+      "brier": 0.012,
+      "base_rate_brier": 0.0,
+      "chances": [
+        {
+          "threshold": 25.0,
+          "chance_n": 270,
+          "chance_events": 129,
+          "brier": 0.243,
+          "base_rate_brier": 0.25
+        },
+        {
+          "threshold": 37.5,
+          "chance_n": 270,
+          "chance_events": 0,
+          "brier": 0.012,
+          "base_rate_brier": 0.0
+        }
+      ]
+    },
+    {
+      "label": "tomorrow",
+      "window_days": 90,
+      "n": 485,
+      "days": 21,
+      "mae": 4.15,
+      "mape_pct": 20.502,
+      "paired_mae": 4.151,
+      "persistence_mae": 5.076,
+      "coverage": 0.786,
+      "chance_n": 270,
+      "chance_events": 0,
+      "brier": 0.012,
+      "base_rate_brier": 0.0,
+      "chances": [
+        {
+          "threshold": 25.0,
+          "chance_n": 270,
+          "chance_events": 129,
+          "brier": 0.243,
+          "base_rate_brier": 0.25
+        },
+        {
+          "threshold": 37.5,
+          "chance_n": 270,
+          "chance_events": 0,
+          "brier": 0.012,
+          "base_rate_brier": 0.0
+        }
+      ]
+    }
+  ],
+  "hourly_afternoon": [
+    {
+      "label": "today",
+      "window_days": 7,
+      "n": 84,
+      "days": 6,
+      "mae": 1.764,
+      "mape_pct": 7.569,
+      "paired_mae": 1.764,
+      "persistence_mae": 6.238,
+      "coverage": 0.762,
+      "chance_n": 84,
+      "chance_events": 0,
+      "brier": 0.003,
+      "base_rate_brier": 0.0,
+      "chances": [
+        {
+          "threshold": 25.0,
+          "chance_n": 84,
+          "chance_events": 51,
+          "brier": 0.118,
+          "base_rate_brier": 0.239
+        },
+        {
+          "threshold": 37.5,
+          "chance_n": 84,
+          "chance_events": 0,
+          "brier": 0.003,
+          "base_rate_brier": 0.0
+        }
+      ]
+    },
+    {
+      "label": "today",
+      "window_days": 30,
+      "n": 293,
+      "days": 21,
+      "mae": 1.704,
+      "mape_pct": 8.791,
+      "paired_mae": 1.708,
+      "persistence_mae": 4.678,
+      "coverage": 0.84,
+      "chance_n": 154,
+      "chance_events": 0,
+      "brier": 0.002,
+      "base_rate_brier": 0.0,
+      "chances": [
+        {
+          "threshold": 25.0,
+          "chance_n": 154,
+          "chance_events": 67,
+          "brier": 0.104,
+          "base_rate_brier": 0.246
+        },
+        {
+          "threshold": 37.5,
+          "chance_n": 154,
+          "chance_events": 0,
+          "brier": 0.002,
+          "base_rate_brier": 0.0
+        }
+      ]
+    },
+    {
+      "label": "today",
+      "window_days": 90,
+      "n": 293,
+      "days": 21,
+      "mae": 1.704,
+      "mape_pct": 8.791,
+      "paired_mae": 1.708,
+      "persistence_mae": 4.678,
+      "coverage": 0.84,
+      "chance_n": 154,
+      "chance_events": 0,
+      "brier": 0.002,
+      "base_rate_brier": 0.0,
+      "chances": [
+        {
+          "threshold": 25.0,
+          "chance_n": 154,
+          "chance_events": 67,
+          "brier": 0.104,
+          "base_rate_brier": 0.246
+        },
+        {
+          "threshold": 37.5,
+          "chance_n": 154,
+          "chance_events": 0,
+          "brier": 0.002,
+          "base_rate_brier": 0.0
+        }
+      ]
+    },
+    {
+      "label": "tomorrow",
+      "window_days": 7,
+      "n": 150,
+      "days": 7,
+      "mae": 4.765,
+      "mape_pct": 19.909,
+      "paired_mae": 4.765,
+      "persistence_mae": 5.538,
+      "coverage": 0.653,
+      "chance_n": 150,
+      "chance_events": 0,
+      "brier": 0.016,
+      "base_rate_brier": 0.0,
+      "chances": [
+        {
+          "threshold": 25.0,
+          "chance_n": 150,
+          "chance_events": 95,
+          "brier": 0.251,
+          "base_rate_brier": 0.232
+        },
+        {
+          "threshold": 37.5,
+          "chance_n": 150,
+          "chance_events": 0,
+          "brier": 0.016,
+          "base_rate_brier": 0.0
+        }
+      ]
+    },
+    {
+      "label": "tomorrow",
+      "window_days": 30,
+      "n": 485,
+      "days": 21,
+      "mae": 3.948,
+      "mape_pct": 19.376,
+      "paired_mae": 3.941,
+      "persistence_mae": 4.727,
+      "coverage": 0.738,
+      "chance_n": 246,
+      "chance_events": 0,
+      "brier": 0.011,
+      "base_rate_brier": 0.0,
+      "chances": [
+        {
+          "threshold": 25.0,
+          "chance_n": 246,
+          "chance_events": 129,
+          "brier": 0.264,
+          "base_rate_brier": 0.249
+        },
+        {
+          "threshold": 37.5,
+          "chance_n": 246,
+          "chance_events": 0,
+          "brier": 0.011,
+          "base_rate_brier": 0.0
+        }
+      ]
+    },
+    {
+      "label": "tomorrow",
+      "window_days": 90,
+      "n": 485,
+      "days": 21,
+      "mae": 3.948,
+      "mape_pct": 19.376,
+      "paired_mae": 3.941,
+      "persistence_mae": 4.727,
+      "coverage": 0.738,
+      "chance_n": 246,
+      "chance_events": 0,
+      "brier": 0.011,
+      "base_rate_brier": 0.0,
+      "chances": [
+        {
+          "threshold": 25.0,
+          "chance_n": 246,
+          "chance_events": 129,
+          "brier": 0.264,
+          "base_rate_brier": 0.249
+        },
+        {
+          "threshold": 37.5,
+          "chance_n": 246,
+          "chance_events": 0,
+          "brier": 0.011,
+          "base_rate_brier": 0.0
+        }
+      ]
+    }
+  ],
+  "hourly_evening": [
+    {
+      "label": "today",
+      "window_days": 7,
+      "n": 42,
+      "days": 6,
+      "mae": 0.579,
+      "mape_pct": 2.349,
+      "paired_mae": 0.579,
+      "persistence_mae": 6.321,
+      "coverage": 0.976,
+      "chance_n": 42,
+      "chance_events": 0,
+      "brier": 0.001,
+      "base_rate_brier": 0.0,
+      "chances": [
+        {
+          "threshold": 25.0,
+          "chance_n": 42,
+          "chance_events": 28,
+          "brier": 0.014,
+          "base_rate_brier": 0.222
+        },
+        {
+          "threshold": 37.5,
+          "chance_n": 42,
+          "chance_events": 0,
+          "brier": 0.001,
+          "base_rate_brier": 0.0
+        }
+      ]
+    },
+    {
+      "label": "today",
+      "window_days": 30,
+      "n": 132,
+      "days": 19,
+      "mae": 0.831,
+      "mape_pct": 4.137,
+      "paired_mae": 0.828,
+      "persistence_mae": 4.074,
+      "coverage": 0.939,
+      "chance_n": 84,
+      "chance_events": 0,
+      "brier": 0.001,
+      "base_rate_brier": 0.0,
+      "chances": [
+        {
+          "threshold": 25.0,
+          "chance_n": 84,
+          "chance_events": 35,
+          "brier": 0.018,
+          "base_rate_brier": 0.243
+        },
+        {
+          "threshold": 37.5,
+          "chance_n": 84,
+          "chance_events": 0,
+          "brier": 0.001,
+          "base_rate_brier": 0.0
+        }
+      ]
+    },
+    {
+      "label": "today",
+      "window_days": 90,
+      "n": 132,
+      "days": 19,
+      "mae": 0.831,
+      "mape_pct": 4.137,
+      "paired_mae": 0.828,
+      "persistence_mae": 4.074,
+      "coverage": 0.939,
+      "chance_n": 84,
+      "chance_events": 0,
+      "brier": 0.001,
+      "base_rate_brier": 0.0,
+      "chances": [
+        {
+          "threshold": 25.0,
+          "chance_n": 84,
+          "chance_events": 35,
+          "brier": 0.018,
+          "base_rate_brier": 0.243
+        },
+        {
+          "threshold": 37.5,
+          "chance_n": 84,
+          "chance_events": 0,
+          "brier": 0.001,
+          "base_rate_brier": 0.0
+        }
+      ]
+    },
+    {
+      "label": "tomorrow",
+      "window_days": 7,
+      "n": 150,
+      "days": 7,
+      "mae": 3.847,
+      "mape_pct": 16.72,
+      "paired_mae": 3.847,
+      "persistence_mae": 5.572,
+      "coverage": 0.773,
+      "chance_n": 150,
+      "chance_events": 0,
+      "brier": 0.011,
+      "base_rate_brier": 0.0,
+      "chances": [
+        {
+          "threshold": 25.0,
+          "chance_n": 150,
+          "chance_events": 95,
+          "brier": 0.209,
+          "base_rate_brier": 0.232
+        },
+        {
+          "threshold": 37.5,
+          "chance_n": 150,
+          "chance_events": 0,
+          "brier": 0.011,
+          "base_rate_brier": 0.0
+        }
+      ]
+    },
+    {
+      "label": "tomorrow",
+      "window_days": 30,
+      "n": 438,
+      "days": 19,
+      "mae": 3.057,
+      "mape_pct": 15.202,
+      "paired_mae": 3.048,
+      "persistence_mae": 4.433,
+      "coverage": 0.833,
+      "chance_n": 270,
+      "chance_events": 0,
+      "brier": 0.007,
+      "base_rate_brier": 0.0,
+      "chances": [
+        {
+          "threshold": 25.0,
+          "chance_n": 270,
+          "chance_events": 129,
+          "brier": 0.185,
+          "base_rate_brier": 0.25
+        },
+        {
+          "threshold": 37.5,
+          "chance_n": 270,
+          "chance_events": 0,
+          "brier": 0.007,
+          "base_rate_brier": 0.0
+        }
+      ]
+    },
+    {
+      "label": "tomorrow",
+      "window_days": 90,
+      "n": 438,
+      "days": 19,
+      "mae": 3.057,
+      "mape_pct": 15.202,
+      "paired_mae": 3.048,
+      "persistence_mae": 4.433,
+      "coverage": 0.833,
+      "chance_n": 270,
+      "chance_events": 0,
+      "brier": 0.007,
+      "base_rate_brier": 0.0,
+      "chances": [
+        {
+          "threshold": 25.0,
+          "chance_n": 270,
+          "chance_events": 129,
+          "brier": 0.185,
+          "base_rate_brier": 0.25
+        },
+        {
+          "threshold": 37.5,
+          "chance_n": 270,
+          "chance_events": 0,
+          "brier": 0.007,
+          "base_rate_brier": 0.0
+        }
+      ]
+    }
+  ],
+  "hourly_pm10": [
+    {
+      "label": "today",
+      "window_days": 7,
+      "n": 122,
+      "days": 7,
+      "mae": 3.889,
+      "mape_pct": 9.883,
+      "paired_mae": 3.889,
+      "persistence_mae": 7.139,
+      "coverage": 0.721
+    },
+    {
+      "label": "today",
+      "window_days": 30,
+      "n": 396,
+      "days": 21,
+      "mae": 3.18,
+      "mape_pct": 9.546,
+      "paired_mae": 3.124,
+      "persistence_mae": 5.646,
+      "coverage": 0.813
+    },
+    {
+      "label": "today",
+      "window_days": 90,
+      "n": 396,
+      "days": 21,
+      "mae": 3.18,
+      "mape_pct": 9.546,
+      "paired_mae": 3.124,
+      "persistence_mae": 5.646,
+      "coverage": 0.813
+    },
+    {
+      "label": "tomorrow",
+      "window_days": 7,
+      "n": 150,
+      "days": 7,
+      "mae": 5.391,
+      "mape_pct": 13.671,
+      "paired_mae": 5.391,
+      "persistence_mae": 6.563,
+      "coverage": 0.813
+    },
+    {
+      "label": "tomorrow",
+      "window_days": 30,
+      "n": 452,
+      "days": 20,
+      "mae": 5.677,
+      "mape_pct": 16.916,
+      "paired_mae": 5.578,
+      "persistence_mae": 6.269,
+      "coverage": 0.832
+    },
+    {
+      "label": "tomorrow",
+      "window_days": 90,
+      "n": 452,
+      "days": 20,
+      "mae": 5.677,
+      "mape_pct": 16.916,
+      "paired_mae": 5.578,
+      "persistence_mae": 6.269,
+      "coverage": 0.832
+    }
+  ],
+  "hourly_pm10_afternoon": [
+    {
+      "label": "today",
+      "window_days": 7,
+      "n": 84,
+      "days": 6,
+      "mae": 2.882,
+      "mape_pct": 7.114,
+      "paired_mae": 2.882,
+      "persistence_mae": 7.702,
+      "coverage": 0.762
+    },
+    {
+      "label": "today",
+      "window_days": 30,
+      "n": 275,
+      "days": 20,
+      "mae": 2.713,
+      "mape_pct": 8.025,
+      "paired_mae": 2.627,
+      "persistence_mae": 5.581,
+      "coverage": 0.775
+    },
+    {
+      "label": "today",
+      "window_days": 90,
+      "n": 275,
+      "days": 20,
+      "mae": 2.713,
+      "mape_pct": 8.025,
+      "paired_mae": 2.627,
+      "persistence_mae": 5.581,
+      "coverage": 0.775
+    },
+    {
+      "label": "tomorrow",
+      "window_days": 7,
+      "n": 150,
+      "days": 7,
+      "mae": 6.42,
+      "mape_pct": 16.215,
+      "paired_mae": 6.42,
+      "persistence_mae": 6.57,
+      "coverage": 0.687
+    },
+    {
+      "label": "tomorrow",
+      "window_days": 30,
+      "n": 452,
+      "days": 20,
+      "mae": 5.443,
+      "mape_pct": 16.136,
+      "paired_mae": 5.336,
+      "persistence_mae": 6.002,
+      "coverage": 0.79
+    },
+    {
+      "label": "tomorrow",
+      "window_days": 90,
+      "n": 452,
+      "days": 20,
+      "mae": 5.443,
+      "mape_pct": 16.136,
+      "paired_mae": 5.336,
+      "persistence_mae": 6.002,
+      "coverage": 0.79
+    }
+  ],
+  "hourly_pm10_evening": [
+    {
+      "label": "today",
+      "window_days": 7,
+      "n": 42,
+      "days": 6,
+      "mae": 1.469,
+      "mape_pct": 3.477,
+      "paired_mae": 1.469,
+      "persistence_mae": 7.833,
+      "coverage": 0.881
+    },
+    {
+      "label": "today",
+      "window_days": 30,
+      "n": 128,
+      "days": 19,
+      "mae": 1.469,
+      "mape_pct": 4.169,
+      "paired_mae": 1.425,
+      "persistence_mae": 5.146,
+      "coverage": 0.922
+    },
+    {
+      "label": "today",
+      "window_days": 90,
+      "n": 128,
+      "days": 19,
+      "mae": 1.469,
+      "mape_pct": 4.169,
+      "paired_mae": 1.425,
+      "persistence_mae": 5.146,
+      "coverage": 0.922
+    },
+    {
+      "label": "tomorrow",
+      "window_days": 7,
+      "n": 150,
+      "days": 7,
+      "mae": 5.94,
+      "mape_pct": 15.383,
+      "paired_mae": 5.94,
+      "persistence_mae": 6.923,
+      "coverage": 0.78
+    },
+    {
+      "label": "tomorrow",
+      "window_days": 30,
+      "n": 429,
+      "days": 19,
+      "mae": 4.596,
+      "mape_pct": 13.604,
+      "paired_mae": 4.582,
+      "persistence_mae": 5.766,
+      "coverage": 0.823
+    },
+    {
+      "label": "tomorrow",
+      "window_days": 90,
+      "n": 429,
+      "days": 19,
+      "mae": 4.596,
+      "mape_pct": 13.604,
+      "paired_mae": 4.582,
+      "persistence_mae": 5.766,
+      "coverage": 0.823
+    }
+  ],
+  "stations": [
+    {
+      "label": "day2",
+      "window_days": 7,
+      "n": 138,
+      "days": 7,
+      "mae": 3.8,
+      "mape_pct": 14.354,
+      "paired_mae": 3.8,
+      "persistence_mae": 5.004,
+      "coverage": 0.964,
+      "chance_n": 138,
+      "chance_events": 6,
+      "brier": 0.047,
+      "base_rate_brier": 0.042,
+      "chances": [
+        {
+          "threshold": 25.0,
+          "chance_n": 138,
+          "chance_events": 101,
+          "brier": 0.2,
+          "base_rate_brier": 0.196
+        },
+        {
+          "threshold": 37.5,
+          "chance_n": 138,
+          "chance_events": 6,
+          "brier": 0.047,
+          "base_rate_brier": 0.042
+        }
+      ]
+    },
+    {
+      "label": "day2",
+      "window_days": 30,
+      "n": 345,
+      "days": 18,
+      "mae": 5.4,
+      "mape_pct": 27.584,
+      "paired_mae": 5.381,
+      "persistence_mae": 4.841,
+      "coverage": 0.788,
+      "chance_n": 315,
+      "chance_events": 6,
+      "brier": 0.035,
+      "base_rate_brier": 0.019,
+      "chances": [
+        {
+          "threshold": 25.0,
+          "chance_n": 315,
+          "chance_events": 145,
+          "brier": 0.213,
+          "base_rate_brier": 0.248
+        },
+        {
+          "threshold": 37.5,
+          "chance_n": 315,
+          "chance_events": 6,
+          "brier": 0.035,
+          "base_rate_brier": 0.019
+        }
+      ]
+    },
+    {
+      "label": "day2",
+      "window_days": 90,
+      "n": 345,
+      "days": 18,
+      "mae": 5.4,
+      "mape_pct": 27.584,
+      "paired_mae": 5.381,
+      "persistence_mae": 4.841,
+      "coverage": 0.788,
+      "chance_n": 315,
+      "chance_events": 6,
+      "brier": 0.035,
+      "base_rate_brier": 0.019,
+      "chances": [
+        {
+          "threshold": 25.0,
+          "chance_n": 315,
+          "chance_events": 145,
+          "brier": 0.213,
+          "base_rate_brier": 0.248
+        },
+        {
+          "threshold": 37.5,
+          "chance_n": 315,
+          "chance_events": 6,
+          "brier": 0.035,
+          "base_rate_brier": 0.019
+        }
+      ]
+    },
+    {
+      "label": "day3",
+      "window_days": 7,
+      "n": 138,
+      "days": 7,
+      "mae": 4.757,
+      "mape_pct": 16.286,
+      "paired_mae": 4.763,
+      "persistence_mae": 4.954,
+      "coverage": 0.884,
+      "chance_n": 138,
+      "chance_events": 6,
+      "brier": 0.05,
+      "base_rate_brier": 0.042,
+      "chances": [
+        {
+          "threshold": 25.0,
+          "chance_n": 138,
+          "chance_events": 101,
+          "brier": 0.242,
+          "base_rate_brier": 0.196
+        },
+        {
+          "threshold": 37.5,
+          "chance_n": 138,
+          "chance_events": 6,
+          "brier": 0.05,
+          "base_rate_brier": 0.042
+        }
+      ]
+    },
+    {
+      "label": "day3",
+      "window_days": 30,
+      "n": 325,
+      "days": 17,
+      "mae": 6.008,
+      "mape_pct": 28.411,
+      "paired_mae": 6.001,
+      "persistence_mae": 4.472,
+      "coverage": 0.782,
+      "chance_n": 295,
+      "chance_events": 6,
+      "brier": 0.038,
+      "base_rate_brier": 0.02,
+      "chances": [
+        {
+          "threshold": 25.0,
+          "chance_n": 295,
+          "chance_events": 145,
+          "brier": 0.233,
+          "base_rate_brier": 0.25
+        },
+        {
+          "threshold": 37.5,
+          "chance_n": 295,
+          "chance_events": 6,
+          "brier": 0.038,
+          "base_rate_brier": 0.02
+        }
+      ]
+    },
+    {
+      "label": "day3",
+      "window_days": 90,
+      "n": 325,
+      "days": 17,
+      "mae": 6.008,
+      "mape_pct": 28.411,
+      "paired_mae": 6.001,
+      "persistence_mae": 4.472,
+      "coverage": 0.782,
+      "chance_n": 295,
+      "chance_events": 6,
+      "brier": 0.038,
+      "base_rate_brier": 0.02,
+      "chances": [
+        {
+          "threshold": 25.0,
+          "chance_n": 295,
+          "chance_events": 145,
+          "brier": 0.233,
+          "base_rate_brier": 0.25
+        },
+        {
+          "threshold": 37.5,
+          "chance_n": 295,
+          "chance_events": 6,
+          "brier": 0.038,
+          "base_rate_brier": 0.02
+        }
+      ]
+    },
+    {
+      "label": "day4",
+      "window_days": 7,
+      "n": 138,
+      "days": 7,
+      "mae": 4.477,
+      "mape_pct": 15.207,
+      "paired_mae": 4.503,
+      "persistence_mae": 5.563,
+      "coverage": 0.855,
+      "chance_n": 138,
+      "chance_events": 6,
+      "brier": 0.051,
+      "base_rate_brier": 0.042,
+      "chances": [
+        {
+          "threshold": 25.0,
+          "chance_n": 138,
+          "chance_events": 101,
+          "brier": 0.247,
+          "base_rate_brier": 0.196
+        },
+        {
+          "threshold": 37.5,
+          "chance_n": 138,
+          "chance_events": 6,
+          "brier": 0.051,
+          "base_rate_brier": 0.042
+        }
+      ]
+    },
+    {
+      "label": "day4",
+      "window_days": 30,
+      "n": 305,
+      "days": 16,
+      "mae": 5.252,
+      "mape_pct": 23.616,
+      "paired_mae": 5.288,
+      "persistence_mae": 4.897,
+      "coverage": 0.816,
+      "chance_n": 276,
+      "chance_events": 6,
+      "brier": 0.035,
+      "base_rate_brier": 0.021,
+      "chances": [
+        {
+          "threshold": 25.0,
+          "chance_n": 276,
+          "chance_events": 144,
+          "brier": 0.226,
+          "base_rate_brier": 0.25
+        },
+        {
+          "threshold": 37.5,
+          "chance_n": 276,
+          "chance_events": 6,
+          "brier": 0.035,
+          "base_rate_brier": 0.021
+        }
+      ]
+    },
+    {
+      "label": "day4",
+      "window_days": 90,
+      "n": 305,
+      "days": 16,
+      "mae": 5.252,
+      "mape_pct": 23.616,
+      "paired_mae": 5.288,
+      "persistence_mae": 4.897,
+      "coverage": 0.816,
+      "chance_n": 276,
+      "chance_events": 6,
+      "brier": 0.035,
+      "base_rate_brier": 0.021,
+      "chances": [
+        {
+          "threshold": 25.0,
+          "chance_n": 276,
+          "chance_events": 144,
+          "brier": 0.226,
+          "base_rate_brier": 0.25
+        },
+        {
+          "threshold": 37.5,
+          "chance_n": 276,
+          "chance_events": 6,
+          "brier": 0.035,
+          "base_rate_brier": 0.021
+        }
+      ]
+    },
+    {
+      "label": "day5",
+      "window_days": 7,
+      "n": 138,
+      "days": 7,
+      "mae": 4.166,
+      "mape_pct": 14.252,
+      "paired_mae": 4.177,
+      "persistence_mae": 6.556,
+      "coverage": 0.942,
+      "chance_n": 138,
+      "chance_events": 6,
+      "brier": 0.044,
+      "base_rate_brier": 0.042,
+      "chances": [
+        {
+          "threshold": 25.0,
+          "chance_n": 138,
+          "chance_events": 101,
+          "brier": 0.256,
+          "base_rate_brier": 0.196
+        },
+        {
+          "threshold": 37.5,
+          "chance_n": 138,
+          "chance_events": 6,
+          "brier": 0.044,
+          "base_rate_brier": 0.042
+        }
+      ]
+    },
+    {
+      "label": "day5",
+      "window_days": 30,
+      "n": 285,
+      "days": 15,
+      "mae": 4.249,
+      "mape_pct": 18.505,
+      "paired_mae": 4.28,
+      "persistence_mae": 5.788,
+      "coverage": 0.905,
+      "chance_n": 257,
+      "chance_events": 6,
+      "brier": 0.029,
+      "base_rate_brier": 0.023,
+      "chances": [
+        {
+          "threshold": 25.0,
+          "chance_n": 257,
+          "chance_events": 134,
+          "brier": 0.22,
+          "base_rate_brier": 0.25
+        },
+        {
+          "threshold": 37.5,
+          "chance_n": 257,
+          "chance_events": 6,
+          "brier": 0.029,
+          "base_rate_brier": 0.023
+        }
+      ]
+    },
+    {
+      "label": "day5",
+      "window_days": 90,
+      "n": 285,
+      "days": 15,
+      "mae": 4.249,
+      "mape_pct": 18.505,
+      "paired_mae": 4.28,
+      "persistence_mae": 5.788,
+      "coverage": 0.905,
+      "chance_n": 257,
+      "chance_events": 6,
+      "brier": 0.029,
+      "base_rate_brier": 0.023,
+      "chances": [
+        {
+          "threshold": 25.0,
+          "chance_n": 257,
+          "chance_events": 134,
+          "brier": 0.22,
+          "base_rate_brier": 0.25
+        },
+        {
+          "threshold": 37.5,
+          "chance_n": 257,
+          "chance_events": 6,
+          "brier": 0.029,
+          "base_rate_brier": 0.023
+        }
+      ]
+    },
+    {
+      "label": "day6",
+      "window_days": 7,
+      "n": 138,
+      "days": 7,
+      "mae": 3.565,
+      "mape_pct": 12.054,
+      "paired_mae": 3.58,
+      "persistence_mae": 6.396,
+      "coverage": 0.971,
+      "chance_n": 138,
+      "chance_events": 6,
+      "brier": 0.033,
+      "base_rate_brier": 0.042,
+      "chances": [
+        {
+          "threshold": 25.0,
+          "chance_n": 138,
+          "chance_events": 101,
+          "brier": 0.256,
+          "base_rate_brier": 0.196
+        },
+        {
+          "threshold": 37.5,
+          "chance_n": 138,
+          "chance_events": 6,
+          "brier": 0.033,
+          "base_rate_brier": 0.042
+        },
+        {
+          "threshold": 75.0,
+          "chance_n": 138,
+          "chance_events": 0,
+          "brier": 0.0,
+          "base_rate_brier": 0.0
+        }
+      ]
+    },
+    {
+      "label": "day6",
+      "window_days": 30,
+      "n": 266,
+      "days": 14,
+      "mae": 4.158,
+      "mape_pct": 17.879,
+      "paired_mae": 4.181,
+      "persistence_mae": 6.109,
+      "coverage": 0.944,
+      "chance_n": 237,
+      "chance_events": 6,
+      "brier": 0.025,
+      "base_rate_brier": 0.025,
+      "chances": [
+        {
+          "threshold": 25.0,
+          "chance_n": 237,
+          "chance_events": 126,
+          "brier": 0.229,
+          "base_rate_brier": 0.249
+        },
+        {
+          "threshold": 37.5,
+          "chance_n": 237,
+          "chance_events": 6,
+          "brier": 0.025,
+          "base_rate_brier": 0.025
+        },
+        {
+          "threshold": 75.0,
+          "chance_n": 237,
+          "chance_events": 0,
+          "brier": 0.0,
+          "base_rate_brier": 0.0
+        }
+      ]
+    },
+    {
+      "label": "day6",
+      "window_days": 90,
+      "n": 266,
+      "days": 14,
+      "mae": 4.158,
+      "mape_pct": 17.879,
+      "paired_mae": 4.181,
+      "persistence_mae": 6.109,
+      "coverage": 0.944,
+      "chance_n": 237,
+      "chance_events": 6,
+      "brier": 0.025,
+      "base_rate_brier": 0.025,
+      "chances": [
+        {
+          "threshold": 25.0,
+          "chance_n": 237,
+          "chance_events": 126,
+          "brier": 0.229,
+          "base_rate_brier": 0.249
+        },
+        {
+          "threshold": 37.5,
+          "chance_n": 237,
+          "chance_events": 6,
+          "brier": 0.025,
+          "base_rate_brier": 0.025
+        },
+        {
+          "threshold": 75.0,
+          "chance_n": 237,
+          "chance_events": 0,
+          "brier": 0.0,
+          "base_rate_brier": 0.0
+        }
+      ]
+    },
+    {
+      "label": "today",
+      "window_days": 7,
+      "n": 138,
+      "days": 7,
+      "mae": 3.486,
+      "mape_pct": 12.7,
+      "paired_mae": 3.486,
+      "persistence_mae": 4.745,
+      "coverage": 0.754,
+      "chance_n": 138,
+      "chance_events": 6,
+      "brier": 0.041,
+      "base_rate_brier": 0.042,
+      "chances": [
+        {
+          "threshold": 25.0,
+          "chance_n": 138,
+          "chance_events": 101,
+          "brier": 0.185,
+          "base_rate_brier": 0.196
+        },
+        {
+          "threshold": 37.5,
+          "chance_n": 138,
+          "chance_events": 6,
+          "brier": 0.041,
+          "base_rate_brier": 0.042
+        },
+        {
+          "threshold": 75.0,
+          "chance_n": 80,
+          "chance_events": 0,
+          "brier": 0.0,
+          "base_rate_brier": 0.0
+        }
+      ]
+    },
+    {
+      "label": "today",
+      "window_days": 30,
+      "n": 395,
+      "days": 21,
+      "mae": 3.038,
+      "mape_pct": 14.345,
+      "paired_mae": 3.045,
+      "persistence_mae": 4.06,
+      "coverage": 0.8,
+      "chance_n": 355,
+      "chance_events": 6,
+      "brier": 0.018,
+      "base_rate_brier": 0.017,
+      "chances": [
+        {
+          "threshold": 25.0,
+          "chance_n": 355,
+          "chance_events": 145,
+          "brier": 0.126,
+          "base_rate_brier": 0.242
+        },
+        {
+          "threshold": 37.5,
+          "chance_n": 355,
+          "chance_events": 6,
+          "brier": 0.018,
+          "base_rate_brier": 0.017
+        },
+        {
+          "threshold": 75.0,
+          "chance_n": 297,
+          "chance_events": 0,
+          "brier": 0.0,
+          "base_rate_brier": 0.0
+        }
+      ]
+    },
+    {
+      "label": "today",
+      "window_days": 90,
+      "n": 395,
+      "days": 21,
+      "mae": 3.038,
+      "mape_pct": 14.345,
+      "paired_mae": 3.045,
+      "persistence_mae": 4.06,
+      "coverage": 0.8,
+      "chance_n": 355,
+      "chance_events": 6,
+      "brier": 0.018,
+      "base_rate_brier": 0.017,
+      "chances": [
+        {
+          "threshold": 25.0,
+          "chance_n": 355,
+          "chance_events": 145,
+          "brier": 0.126,
+          "base_rate_brier": 0.242
+        },
+        {
+          "threshold": 37.5,
+          "chance_n": 355,
+          "chance_events": 6,
+          "brier": 0.018,
+          "base_rate_brier": 0.017
+        },
+        {
+          "threshold": 75.0,
+          "chance_n": 297,
+          "chance_events": 0,
+          "brier": 0.0,
+          "base_rate_brier": 0.0
+        }
+      ]
+    },
+    {
+      "label": "tomorrow",
+      "window_days": 7,
+      "n": 138,
+      "days": 7,
+      "mae": 4.754,
+      "mape_pct": 17.603,
+      "paired_mae": 4.754,
+      "persistence_mae": 5.73,
+      "coverage": 0.841,
+      "chance_n": 138,
+      "chance_events": 6,
+      "brier": 0.064,
+      "base_rate_brier": 0.042,
+      "chances": [
+        {
+          "threshold": 25.0,
+          "chance_n": 138,
+          "chance_events": 101,
+          "brier": 0.219,
+          "base_rate_brier": 0.196
+        },
+        {
+          "threshold": 37.5,
+          "chance_n": 138,
+          "chance_events": 6,
+          "brier": 0.064,
+          "base_rate_brier": 0.042
+        }
+      ]
+    },
+    {
+      "label": "tomorrow",
+      "window_days": 30,
+      "n": 375,
+      "days": 20,
+      "mae": 5.246,
+      "mape_pct": 26.449,
+      "paired_mae": 5.251,
+      "persistence_mae": 5.229,
+      "coverage": 0.739,
+      "chance_n": 335,
+      "chance_events": 6,
+      "brier": 0.031,
+      "base_rate_brier": 0.018,
+      "chances": [
+        {
+          "threshold": 25.0,
+          "chance_n": 335,
+          "chance_events": 145,
+          "brier": 0.199,
+          "base_rate_brier": 0.245
+        },
+        {
+          "threshold": 37.5,
+          "chance_n": 335,
+          "chance_events": 6,
+          "brier": 0.031,
+          "base_rate_brier": 0.018
+        }
+      ]
+    },
+    {
+      "label": "tomorrow",
+      "window_days": 90,
+      "n": 375,
+      "days": 20,
+      "mae": 5.246,
+      "mape_pct": 26.449,
+      "paired_mae": 5.251,
+      "persistence_mae": 5.229,
+      "coverage": 0.739,
+      "chance_n": 335,
+      "chance_events": 6,
+      "brier": 0.031,
+      "base_rate_brier": 0.018,
+      "chances": [
+        {
+          "threshold": 25.0,
+          "chance_n": 335,
+          "chance_events": 145,
+          "brier": 0.199,
+          "base_rate_brier": 0.245
+        },
+        {
+          "threshold": 37.5,
+          "chance_n": 335,
+          "chance_events": 6,
+          "brier": 0.031,
+          "base_rate_brier": 0.018
+        }
+      ]
+    }
+  ],
+  "stations_pm10": [
+    {
+      "label": "day2",
+      "window_days": 7,
+      "n": 56,
+      "days": 7,
+      "mae": 5.457,
+      "mape_pct": 11.124,
+      "paired_mae": 5.457,
+      "persistence_mae": 5.441,
+      "coverage": 1.0,
+      "chances": [
+        {
+          "threshold": 80.0,
+          "chance_n": 56,
+          "chance_events": 0,
+          "brier": 0.003,
+          "base_rate_brier": 0.0
+        }
+      ]
+    },
+    {
+      "label": "day2",
+      "window_days": 30,
+      "n": 137,
+      "days": 18,
+      "mae": 7.978,
+      "mape_pct": 20.251,
+      "paired_mae": 8.009,
+      "persistence_mae": 6.507,
+      "coverage": 0.847,
+      "chances": [
+        {
+          "threshold": 80.0,
+          "chance_n": 126,
+          "chance_events": 1,
+          "brier": 0.01,
+          "base_rate_brier": 0.008
+        }
+      ]
+    },
+    {
+      "label": "day2",
+      "window_days": 90,
+      "n": 137,
+      "days": 18,
+      "mae": 7.978,
+      "mape_pct": 20.251,
+      "paired_mae": 8.009,
+      "persistence_mae": 6.507,
+      "coverage": 0.847,
+      "chances": [
+        {
+          "threshold": 80.0,
+          "chance_n": 126,
+          "chance_events": 1,
+          "brier": 0.01,
+          "base_rate_brier": 0.008
+        }
+      ]
+    },
+    {
+      "label": "day3",
+      "window_days": 7,
+      "n": 56,
+      "days": 7,
+      "mae": 5.686,
+      "mape_pct": 10.808,
+      "paired_mae": 5.686,
+      "persistence_mae": 5.961,
+      "coverage": 0.964,
+      "chances": [
+        {
+          "threshold": 80.0,
+          "chance_n": 56,
+          "chance_events": 0,
+          "brier": 0.001,
+          "base_rate_brier": 0.0
+        }
+      ]
+    },
+    {
+      "label": "day3",
+      "window_days": 30,
+      "n": 129,
+      "days": 17,
+      "mae": 7.716,
+      "mape_pct": 18.476,
+      "paired_mae": 7.632,
+      "persistence_mae": 6.401,
+      "coverage": 0.853,
+      "chances": [
+        {
+          "threshold": 80.0,
+          "chance_n": 118,
+          "chance_events": 1,
+          "brier": 0.009,
+          "base_rate_brier": 0.008
+        }
+      ]
+    },
+    {
+      "label": "day3",
+      "window_days": 90,
+      "n": 129,
+      "days": 17,
+      "mae": 7.716,
+      "mape_pct": 18.476,
+      "paired_mae": 7.632,
+      "persistence_mae": 6.401,
+      "coverage": 0.853,
+      "chances": [
+        {
+          "threshold": 80.0,
+          "chance_n": 118,
+          "chance_events": 1,
+          "brier": 0.009,
+          "base_rate_brier": 0.008
+        }
+      ]
+    },
+    {
+      "label": "day4",
+      "window_days": 7,
+      "n": 56,
+      "days": 7,
+      "mae": 6.103,
+      "mape_pct": 11.615,
+      "paired_mae": 6.103,
+      "persistence_mae": 6.791,
+      "coverage": 0.946,
+      "chances": [
+        {
+          "threshold": 80.0,
+          "chance_n": 56,
+          "chance_events": 0,
+          "brier": 0.003,
+          "base_rate_brier": 0.0
+        }
+      ]
+    },
+    {
+      "label": "day4",
+      "window_days": 30,
+      "n": 121,
+      "days": 16,
+      "mae": 7.456,
+      "mape_pct": 17.303,
+      "paired_mae": 7.484,
+      "persistence_mae": 7.749,
+      "coverage": 0.876,
+      "chances": [
+        {
+          "threshold": 80.0,
+          "chance_n": 110,
+          "chance_events": 1,
+          "brier": 0.011,
+          "base_rate_brier": 0.009
+        }
+      ]
+    },
+    {
+      "label": "day4",
+      "window_days": 90,
+      "n": 121,
+      "days": 16,
+      "mae": 7.456,
+      "mape_pct": 17.303,
+      "paired_mae": 7.484,
+      "persistence_mae": 7.749,
+      "coverage": 0.876,
+      "chances": [
+        {
+          "threshold": 80.0,
+          "chance_n": 110,
+          "chance_events": 1,
+          "brier": 0.011,
+          "base_rate_brier": 0.009
+        }
+      ]
+    },
+    {
+      "label": "day5",
+      "window_days": 7,
+      "n": 56,
+      "days": 7,
+      "mae": 4.199,
+      "mape_pct": 8.113,
+      "paired_mae": 4.254,
+      "persistence_mae": 8.79,
+      "coverage": 0.946,
+      "chances": [
+        {
+          "threshold": 80.0,
+          "chance_n": 56,
+          "chance_events": 0,
+          "brier": 0.001,
+          "base_rate_brier": 0.0
+        }
+      ]
+    },
+    {
+      "label": "day5",
+      "window_days": 30,
+      "n": 113,
+      "days": 15,
+      "mae": 5.754,
+      "mape_pct": 13.005,
+      "paired_mae": 5.805,
+      "persistence_mae": 9.231,
+      "coverage": 0.912,
+      "chances": [
+        {
+          "threshold": 80.0,
+          "chance_n": 103,
+          "chance_events": 1,
+          "brier": 0.01,
+          "base_rate_brier": 0.01
+        }
+      ]
+    },
+    {
+      "label": "day5",
+      "window_days": 90,
+      "n": 113,
+      "days": 15,
+      "mae": 5.754,
+      "mape_pct": 13.005,
+      "paired_mae": 5.805,
+      "persistence_mae": 9.231,
+      "coverage": 0.912,
+      "chances": [
+        {
+          "threshold": 80.0,
+          "chance_n": 103,
+          "chance_events": 1,
+          "brier": 0.01,
+          "base_rate_brier": 0.01
+        }
+      ]
+    },
+    {
+      "label": "day6",
+      "window_days": 7,
+      "n": 56,
+      "days": 7,
+      "mae": 5.241,
+      "mape_pct": 10.486,
+      "paired_mae": 5.378,
+      "persistence_mae": 7.304,
+      "coverage": 0.946,
+      "chances": [
+        {
+          "threshold": 80.0,
+          "chance_n": 56,
+          "chance_events": 0,
+          "brier": 0.002,
+          "base_rate_brier": 0.0
+        }
+      ]
+    },
+    {
+      "label": "day6",
+      "window_days": 30,
+      "n": 105,
+      "days": 14,
+      "mae": 6.161,
+      "mape_pct": 13.768,
+      "paired_mae": 6.251,
+      "persistence_mae": 8.888,
+      "coverage": 0.914,
+      "chances": [
+        {
+          "threshold": 80.0,
+          "chance_n": 96,
+          "chance_events": 0,
+          "brier": 0.001,
+          "base_rate_brier": 0.0
+        }
+      ]
+    },
+    {
+      "label": "day6",
+      "window_days": 90,
+      "n": 105,
+      "days": 14,
+      "mae": 6.161,
+      "mape_pct": 13.768,
+      "paired_mae": 6.251,
+      "persistence_mae": 8.888,
+      "coverage": 0.914,
+      "chances": [
+        {
+          "threshold": 80.0,
+          "chance_n": 96,
+          "chance_events": 0,
+          "brier": 0.001,
+          "base_rate_brier": 0.0
+        }
+      ]
+    },
+    {
+      "label": "today",
+      "window_days": 7,
+      "n": 56,
+      "days": 7,
+      "mae": 4.729,
+      "mape_pct": 9.822,
+      "paired_mae": 4.729,
+      "persistence_mae": 6.566,
+      "coverage": 0.839,
+      "chances": [
+        {
+          "threshold": 80.0,
+          "chance_n": 56,
+          "chance_events": 0,
+          "brier": 0.0,
+          "base_rate_brier": 0.0
+        }
+      ]
+    },
+    {
+      "label": "today",
+      "window_days": 30,
+      "n": 156,
+      "days": 21,
+      "mae": 4.34,
+      "mape_pct": 10.586,
+      "paired_mae": 4.334,
+      "persistence_mae": 6.284,
+      "coverage": 0.897,
+      "chances": [
+        {
+          "threshold": 80.0,
+          "chance_n": 142,
+          "chance_events": 1,
+          "brier": 0.007,
+          "base_rate_brier": 0.007
+        }
+      ]
+    },
+    {
+      "label": "today",
+      "window_days": 90,
+      "n": 156,
+      "days": 21,
+      "mae": 4.34,
+      "mape_pct": 10.586,
+      "paired_mae": 4.334,
+      "persistence_mae": 6.284,
+      "coverage": 0.897,
+      "chances": [
+        {
+          "threshold": 80.0,
+          "chance_n": 142,
+          "chance_events": 1,
+          "brier": 0.007,
+          "base_rate_brier": 0.007
+        }
+      ]
+    },
+    {
+      "label": "tomorrow",
+      "window_days": 7,
+      "n": 56,
+      "days": 7,
+      "mae": 4.606,
+      "mape_pct": 9.304,
+      "paired_mae": 4.606,
+      "persistence_mae": 6.208,
+      "coverage": 1.0,
+      "chances": [
+        {
+          "threshold": 80.0,
+          "chance_n": 56,
+          "chance_events": 0,
+          "brier": 0.002,
+          "base_rate_brier": 0.0
+        }
+      ]
+    },
+    {
+      "label": "tomorrow",
+      "window_days": 30,
+      "n": 148,
+      "days": 20,
+      "mae": 6.348,
+      "mape_pct": 16.271,
+      "paired_mae": 6.404,
+      "persistence_mae": 7.312,
+      "coverage": 0.878,
+      "chances": [
+        {
+          "threshold": 80.0,
+          "chance_n": 134,
+          "chance_events": 1,
+          "brier": 0.008,
+          "base_rate_brier": 0.007
+        }
+      ]
+    },
+    {
+      "label": "tomorrow",
+      "window_days": 90,
+      "n": 148,
+      "days": 20,
+      "mae": 6.348,
+      "mape_pct": 16.271,
+      "paired_mae": 6.404,
+      "persistence_mae": 7.312,
+      "coverage": 0.878,
+      "chances": [
+        {
+          "threshold": 80.0,
+          "chance_n": 134,
+          "chance_events": 1,
+          "brier": 0.008,
+          "base_rate_brier": 0.007
+        }
+      ]
+    }
+  ]
+}

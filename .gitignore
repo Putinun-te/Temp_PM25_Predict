@@ -12,6 +12,8 @@ __pycache__/
 
 # Generated data and models live on the data branch, never on main
 data/
+# except the small copy the dashboard's browser tests read
+!web/e2e/fixtures/data/
 models/
 state/
 reports/
