@@ -115,3 +115,27 @@ test("station page shows the station named in the address", async ({ page }) => 
   await expectNoBrokenValues(page);
   expect(errors).toEqual([]);
 });
+
+test("station map colours the area between stations and can turn it off", async ({ page }) => {
+  const errors = await openPage(page, "./");
+  const map = page.getByRole("region", { name: "Stations, yesterday's PM2.5" });
+  await expect(map.locator(".station-marker")).toHaveCount(stations.stations.length);
+  const layer = map.locator("img.heat-layer");
+  await expect(layer).toHaveCount(1);
+  await expect(layer).toHaveAttribute("src", /^data:image\/png;base64,/);
+
+  // A forecast day redraws the layer from that day's station forecasts.
+  const first = await layer.getAttribute("src");
+  await page.getByRole("button", { name: "Forecast tomorrow" }).click();
+  await expect(map.locator("img.heat-layer")).toHaveCount(1);
+  await expect(map.locator("img.heat-layer")).not.toHaveAttribute("src", first!);
+
+  const toggle = page.getByRole("checkbox", { name: "Colour the area between stations" });
+  await toggle.uncheck();
+  await expect(map.locator("img.heat-layer")).toHaveCount(0);
+  await expect(page.getByText(/hiding one station at a time/)).toHaveCount(0);
+  await toggle.check();
+  await expect(map.locator("img.heat-layer")).toHaveCount(1);
+  await expect(page.getByText(/hiding one station at a time/)).toBeVisible();
+  expect(errors).toEqual([]);
+});

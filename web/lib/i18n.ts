@@ -70,6 +70,11 @@ const STRINGS = {
     en: "Daily average at each reference station. Grey means fewer than 18 hourly readings.",
     th: "ค่าเฉลี่ยรายวันของแต่ละสถานี สีเทาคือมีข้อมูลรายชั่วโมงไม่ถึง 18 ชั่วโมง",
   },
+  heatMap: { en: "Colour the area between stations", th: "ระบายสีพื้นที่ระหว่างสถานี" },
+  heatNote: {
+    en: "The coloured area is an estimate from the nearest stations, weighted by distance, and fades out more than 6 km from any station. Tested by hiding one station at a time over the past year, it put the hidden station in the right colour band on 72% of days, against 70.5% for one city-wide value, and missed by 3.4 µg/m³ on average. Treat it as a rough guide: a busy road or a fire nearby can make one spot much worse.",
+    th: "พื้นที่ที่ระบายสีเป็นค่าประมาณจากสถานีใกล้เคียง ถ่วงน้ำหนักตามระยะทาง และจางลงเมื่อห่างจากสถานีเกิน 6 กม. เมื่อทดสอบโดยซ่อนทีละสถานีตลอดปีที่ผ่านมา ค่าประมาณตกอยู่ในแถบสีเดียวกับค่าจริงของสถานีที่ซ่อนไว้ 72% ของวัน เทียบกับ 70.5% ถ้าใช้ค่าเดียวทั้งเมือง และคลาดเคลื่อนเฉลี่ย 3.4 µg/m³ จึงควรดูเป็นแนวทางคร่าว ๆ เพราะถนนที่รถหนาแน่นหรือการเผาใกล้ ๆ อาจทำให้บางจุดแย่กว่ามาก",
+  },
   noData: { en: "no data", th: "ไม่มีข้อมูล" },
   nextMonths: { en: "Next three months", th: "สามเดือนข้างหน้า" },
   month: { en: "Month", th: "เดือน" },

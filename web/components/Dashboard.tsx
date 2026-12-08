@@ -34,6 +34,7 @@ export default function Dashboard() {
   const [scored, setScored] = useState<ScoredForecast[]>([]);
   const [hourly, setHourly] = useState<HourlyForecast | null>(null);
   const [mapMode, setMapMode] = useState<MapMode>("measured");
+  const [heatMap, setHeatMap] = useState(true);
   const [hourlyTarget, setHourlyTarget] = useState<HourlyTarget>("pm25");
   const [error, setError] = useState<string | null>(null);
 
@@ -155,8 +156,15 @@ export default function Dashboard() {
               ))}
             </div>
           )}
-          <StationMap data={stations} forecasts={forecast?.station_forecasts} mode={mapMode} />
-          <p className="note">{t("mapNote")}</p>
+          <label className="toggle">
+            <input type="checkbox" checked={heatMap} onChange={(event) => setHeatMap(event.target.checked)} />
+            {t("heatMap")}
+          </label>
+          <StationMap data={stations} forecasts={forecast?.station_forecasts} mode={mapMode} heat={heatMap} />
+          <p className="note">
+            {t("mapNote")}
+            {heatMap && ` ${t("heatNote")}`}
+          </p>
         </>
       )}
 

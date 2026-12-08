@@ -102,6 +102,21 @@ The published ranges are the forecast ± a width from past errors (per season, p
 
 Raw quantile models under-covered (direct 56 to 71 %, residual about 70 %). `residual + conformal` held 77 to 85 % in all 28 slots and lowered the interval score in 18 of them plus PM10 today (median −2.3 %): about −7 % for PM, whose ranges held 86 to 90 %, near zero for the weather, and worse for PM2.5 in 2 to 4 days (+3 to +8 %). `direct + conformal`: median −1.4 %, better in 15. Pipeline: `quantile` is one more method in the per-slot choice (see the README, "Quantile ranges, per slot"), so PM2.5 in 2 to 4 days keeps level bands.
 
+## Heat map between stations (2026-12-09, adopted on the dashboard)
+
+The station map colours the space between the 20 stations. `heat_map.py` asks how good an estimate is at a place with no monitor: each day, each station is left out in turn and its daily PM2.5 mean is estimated from the others. Distance methods are tuned on the days before the newest year and scored on the newest year (6,591 station-days to 6 December 2026).
+
+    PM25_DATA_DIR=<copy of the data branch>/data python experiments/heat_map.py --as-of 2026-12-07 --forecasts
+
+| Estimate at a left-out station | MAE (µg/m³) | RMSE | Same colour band |
+|---|---|---|---|
+| Inverse distance, power 2 | 3.42 | 4.70 | 71.9 % |
+| Kriging, 5 km range, nugget 0.3 (tuned) | 3.46 | 4.72 | 71.7 % |
+| One city mean everywhere | 3.63 | 4.97 | 70.5 % |
+| Nearest station | 4.35 | 5.83 | 64.7 % |
+
+Filling in by distance beats a flat city value by about 6 % in both seasons (December to April 4.30 against 4.54) but not by much: most of the day-to-day spread is shared across the city, and some stations sit apart from their neighbours (Seacon Square 8.3, Sukhothai Thammathirat 6.6). Kriging does no better than inverse distance, so the dashboard uses inverse distance, power 2, fading out from 6 to 10 km from the nearest station (most stations have another within 5 km). With station forecasts (three weeks so far), a station's own forecast beat the estimate from its neighbours' forecasts on every horizon, so the map keeps each station's own value on its marker.
+
 ## Burning season summary (script ready 2026-12-04, run after April 2027)
 
 How well did the live forecasts warn of days over the PM2.5 standard (37.5 µg/m³) during the 2026–27 season, and what were the worst forecasts leaning on? The script reads the published history and the measured city daily values and prints three tables:

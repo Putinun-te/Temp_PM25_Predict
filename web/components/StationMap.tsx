@@ -5,10 +5,33 @@ import "leaflet/dist/leaflet.css";
 import { bandFor } from "@/lib/aqi";
 import { latestStationValue } from "@/lib/data";
 import { dayLabel, fmt } from "@/lib/format";
+import { type HeatGrid, type HeatPoint, heatGrid } from "@/lib/heat";
 import { DAY_LABELS, type DayLabel, type StationForecast, type StationsFile } from "@/lib/types";
 import { useLang } from "./LangProvider";
 
 const NO_DATA = "#9a9890";
+const HEAT_CELLS = 120;
+const HEAT_ALPHA = 0.5;
+
+/** Paints the grid in the band colours, fading out away from the stations. */
+function heatImage(grid: HeatGrid): string | null {
+  const canvas = document.createElement("canvas");
+  canvas.width = grid.columns;
+  canvas.height = grid.rows;
+  const context = canvas.getContext("2d");
+  if (!context) return null;
+  const image = context.createImageData(grid.columns, grid.rows);
+  grid.values.forEach((value, index) => {
+    const color = bandFor("pm25", value)?.color;
+    if (!color) return;
+    image.data[index * 4] = parseInt(color.slice(1, 3), 16);
+    image.data[index * 4 + 1] = parseInt(color.slice(3, 5), 16);
+    image.data[index * 4 + 2] = parseInt(color.slice(5, 7), 16);
+    image.data[index * 4 + 3] = Math.round(255 * HEAT_ALPHA * grid.weights[index]!);
+  });
+  context.putImageData(image, 0, 0);
+  return canvas.toDataURL();
+}
 
 function escapeHtml(text: string): string {
   return text.replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
@@ -20,9 +43,11 @@ interface Props {
   data: StationsFile;
   forecasts?: StationForecast[];
   mode?: MapMode;
+  /** Colour the space between stations with an estimate from the stations around it. */
+  heat?: boolean;
 }
 
-export default function StationMap({ data, forecasts = [], mode = "measured" }: Props) {
+export default function StationMap({ data, forecasts = [], mode = "measured", heat = false }: Props) {
   const element = useRef<HTMLDivElement>(null);
   const { lang, t } = useLang();
 
@@ -40,6 +65,7 @@ export default function StationMap({ data, forecasts = [], mode = "measured" }: 
       }).addTo(map);
       const date = data.dates.at(-1) ?? "";
       const points: [number, number][] = [];
+      const heatPoints: HeatPoint[] = [];
       for (const station of data.stations) {
         const measured = latestStationValue(station.pm25);
         const pm10 = latestStationValue(station.pm10);
@@ -49,6 +75,7 @@ export default function StationMap({ data, forecasts = [], mode = "measured" }: 
         const band = bandFor("pm25", pm25);
         const position: [number, number] = [station.latitude, station.longitude];
         points.push(position);
+        if (pm25 !== null) heatPoints.push({ latitude: station.latitude, longitude: station.longitude, value: pm25 });
         const label = band ? (lang === "th" ? band.th : band.en) : t("noData");
         const lines = [
           `<strong>${escapeHtml(station.name)}</strong>`,
@@ -81,6 +108,12 @@ export default function StationMap({ data, forecasts = [], mode = "measured" }: 
         });
         L.marker(position, { icon, title: station.name }).bindPopup(lines.join("<br>")).addTo(map);
       }
+      const grid = heat ? heatGrid(heatPoints, HEAT_CELLS, HEAT_CELLS) : null;
+      const url = grid && heatImage(grid);
+      if (grid && url) {
+        const { south, west, north, east } = grid.bounds;
+        L.imageOverlay(url, [[south, west], [north, east]], { className: "heat-layer", interactive: false }).addTo(map);
+      }
       if (points.length) map.fitBounds(L.latLngBounds(points), { padding: [24, 24] });
       cleanup = () => map.remove();
     });
@@ -88,7 +121,7 @@ export default function StationMap({ data, forecasts = [], mode = "measured" }: 
       removed = true;
       cleanup();
     };
-  }, [data, forecasts, mode, lang, t]);
+  }, [data, forecasts, mode, heat, lang, t]);
 
   return <div ref={element} className="map" role="region" aria-label={t("stationsMap")} />;
 }

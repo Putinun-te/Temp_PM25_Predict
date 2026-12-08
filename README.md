@@ -48,7 +48,7 @@ Every job reads the `data` branch, adds to it and writes it back as a single com
 - Main: https://app-pm25-forecast-1716.azurewebsites.net (Azure App Service, free F1 plan)
 - Backup: https://stpm25webd0b881.z23.web.core.windows.net (Azure Blob Storage static website)
 
-Pages: the forecast with Thai air quality colours (PCD scale) and a station map, `/station/?id=<location>` for one station (its last 14 days, its seven-day forecast and how its forecasts have done, linked from the map), and `/accuracy/` with live accuracy. Both have Thai and English text (`?lang=th` or `?lang=en`, or the switch at the top).
+Pages: the forecast with Thai air quality colours (PCD scale) and a station map whose area between stations is coloured by inverse distance weighting (switchable; tested in `experiments/heat_map.py`), `/station/?id=<location>` for one station (its last 14 days, its seven-day forecast and how its forecasts have done, linked from the map), and `/accuracy/` with live accuracy. Both have Thai and English text (`?lang=th` or `?lang=en`, or the switch at the top).
 
 Both sites serve the same Next.js static export from `web/` (TypeScript, React, Chart.js). The page is plain files with no server, and it fetches the `data` branch in the browser, so each morning's forecast appears without a rebuild. Types in `web/lib/types.ts` mirror the forecast document, so a schema change on the Python side fails the TypeScript build. `deploy-dashboard-pages.yml` publishes the same build to GitHub Pages once Azure is removed.
 

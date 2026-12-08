@@ -80,6 +80,7 @@ th { color: var(--muted); font-weight: 500; }
 .legend-item { background: var(--card); border: 1px solid var(--line); border-top: 4px solid; border-radius: 8px; padding: 8px 10px; font-size: 12px; display: flex; flex-direction: column; color: var(--muted); }
 .legend-item strong { color: var(--text); font-size: 13px; font-weight: 600; }
 .map { height: 420px; border-radius: 12px; border: 1px solid var(--line); overflow: hidden; background: var(--card); }
+.toggle { display: flex; width: fit-content; align-items: center; gap: 6px; font-size: 14px; color: var(--muted); margin: 0 0 10px; cursor: pointer; }
 .station-marker span { display: flex; align-items: center; justify-content: center; width: 30px; height: 30px; border-radius: 50%; border: 2px solid #fff; color: #1d1d1b; font: 700 12px/1 system-ui, sans-serif; box-shadow: 0 1px 3px rgba(0, 0, 0, 0.4); }
 .hour-levels { margin-top: 10px; display: flex; flex-direction: column; gap: 6px; }
 .hour-row { display: flex; align-items: center; gap: 8px; }
