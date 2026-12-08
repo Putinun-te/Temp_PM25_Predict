@@ -60,7 +60,10 @@ npm ci
 npm run dev      # http://localhost:3000
 npm test
 npm run build    # static files in web/out
+npm run test:e2e # browser tests of the build (first time: npx playwright install chromium)
 ```
+
+The browser tests (Playwright, `web/e2e/`) open the built forecast, station and accuracy pages in Chromium against a fixed copy of the data branch, and check that every day of the seven-day table shows its values, that the bias notes appear only where a forecast was corrected, that the "Why this forecast?" parts add up to the model value, that the Thai switch works, and that no page logs an error. Both deploy workflows run them before publishing.
 
 ## API
 
