@@ -117,6 +117,26 @@ The station map colours the space between the 20 stations. `heat_map.py` asks ho
 
 Filling in by distance beats a flat city value by about 6 % in both seasons (December to April 4.30 against 4.54) but not by much: most of the day-to-day spread is shared across the city, and some stations sit apart from their neighbours (Seacon Square 8.3, Sukhothai Thammathirat 6.6). Kriging does no better than inverse distance, so the dashboard uses inverse distance, power 2, fading out from 6 to 10 km from the nearest station (most stations have another within 5 km). With station forecasts (three weeks so far), a station's own forecast beat the estimate from its neighbours' forecasts on every horizon, so the map keeps each station's own value on its marker.
 
+## Chiang Mai (2026-12-09, in progress: no fire inputs yet)
+
+Would the same pipeline forecast Chiang Mai? `chiang_mai.py` runs it unchanged on Open-Meteo at the old city centre and the city's Air4Thai monitors. Only two have PM2.5 since 2021 (Yupparaj Wittayalai School, City Hall; correlation 0.97); their PM10 stopped in 2022 and 2023, and the other monitors nearby are low-cost AirGradient sensors. Both stations drop out together, so the city has a value on 1,305 of 2,049 days (2023 is missing 276 days, including most of February and March). The burning season is far worse than in Bangkok: April averages 67 µg/m³, the worst day was 227.
+
+    python experiments/chiang_mai.py --data-dir out/cm/data --models-dir out/cm/models --fetch
+    python experiments/chiang_mai.py --data-dir out/cm/data --models-dir out/cm/models --as-of 2026-12-09 \
+        --targets pm25 --compare <Bangkok models>/metrics.json
+
+Walk-forward MAE without FIRMS fire counts (the key was not set):
+
+| Slot | Chiang Mai best model | Persistence | Change | Bangkok change |
+|---|---|---|---|---|
+| PM2.5 today | 3.69 | 3.79 | −3 % | −15 % |
+| PM2.5 tomorrow | 5.36 | 5.75 | −7 % | −18 % |
+| PM2.5 in 2 days | 6.51 | 7.21 | −10 % (mean7 published) | −26 % |
+| PM2.5 in 4 days | 7.46 | 8.49 | −12 % (mean7 published) | −25 % |
+| PM2.5 in 6 days | 7.86 | 8.96 | −12 % | −24 % |
+
+In March to May, when it matters, the published forecast is no better than persistence today and worse in 2 to 4 days. The selection rule published the 7-day mean in 2 to 4 days although the change models had the lower MAE. Temperature and humidity are as good as in Bangkok (temperature tomorrow 0.61 °C, humidity 3.4 %). Next: the same run with FIRMS over northern Thailand, Myanmar and Laos (`FIRE_AREA`).
+
 ## Burning season summary (script ready 2026-12-04, run after April 2027)
 
 How well did the live forecasts warn of days over the PM2.5 standard (37.5 µg/m³) during the 2026–27 season, and what were the worst forecasts leaning on? The script reads the published history and the measured city daily values and prints three tables:
