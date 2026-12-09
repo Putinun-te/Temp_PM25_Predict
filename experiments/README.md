@@ -117,25 +117,29 @@ The station map colours the space between the 20 stations. `heat_map.py` asks ho
 
 Filling in by distance beats a flat city value by about 6 % in both seasons (December to April 4.30 against 4.54) but not by much: most of the day-to-day spread is shared across the city, and some stations sit apart from their neighbours (Seacon Square 8.3, Sukhothai Thammathirat 6.6). Kriging does no better than inverse distance, so the dashboard uses inverse distance, power 2, fading out from 6 to 10 km from the nearest station (most stations have another within 5 km). With station forecasts (three weeks so far), a station's own forecast beat the estimate from its neighbours' forecasts on every horizon, so the map keeps each station's own value on its marker.
 
-## Chiang Mai (2026-12-09, in progress: no fire inputs yet)
+## Chiang Mai (2026-12-09, fire counts tried, not adopted yet)
 
 Would the same pipeline forecast Chiang Mai? `chiang_mai.py` runs it unchanged on Open-Meteo at the old city centre and the city's Air4Thai monitors. Only two have PM2.5 since 2021 (Yupparaj Wittayalai School, City Hall; correlation 0.97); their PM10 stopped in 2022 and 2023, and the other monitors nearby are low-cost AirGradient sensors. Both stations drop out together, so the city has a value on 1,305 of 2,049 days (2023 is missing 276 days, including most of February and March). The burning season is far worse than in Bangkok: April averages 67 µg/m³, the worst day was 227.
 
-    python experiments/chiang_mai.py --data-dir out/cm/data --models-dir out/cm/models --fetch
+    python experiments/chiang_mai.py --data-dir out/cm/data --models-dir out/cm/models --fetch   # FIRMS too when FIRMS_MAP_KEY is set
     python experiments/chiang_mai.py --data-dir out/cm/data --models-dir out/cm/models --as-of 2026-12-09 \
         --targets pm25 --compare <Bangkok models>/metrics.json
 
-Walk-forward MAE without FIRMS fire counts (the key was not set):
+FIRMS fire counts come from `FIRE_AREA` (northern Thailand, Myanmar and Laos), from April 2021; March and April bring about 100,000 fire points a month. Both runs below use the same data, with and without the FIRMS file. Walk-forward MAE of the best model:
 
-| Slot | Chiang Mai best model | Persistence | Change | Bangkok change |
-|---|---|---|---|---|
-| PM2.5 today | 3.69 | 3.79 | −3 % | −15 % |
-| PM2.5 tomorrow | 5.36 | 5.75 | −7 % | −18 % |
-| PM2.5 in 2 days | 6.51 | 7.21 | −10 % (mean7 published) | −26 % |
-| PM2.5 in 4 days | 7.46 | 8.49 | −12 % (mean7 published) | −25 % |
-| PM2.5 in 6 days | 7.86 | 8.96 | −12 % | −24 % |
+| Slot | Persistence | Without fires | With fires | With fires vs persistence | Bangkok |
+|---|---|---|---|---|---|
+| PM2.5 today | 3.79 | 3.69 | 3.61 | −5 % | −15 % |
+| PM2.5 tomorrow | 5.75 | 5.36 | 5.25 | −9 % | −18 % |
+| PM2.5 in 2 days | 7.21 | 6.51 | 6.36 | −12 % | −26 % |
+| PM2.5 in 4 days | 8.49 | 7.46 | 7.51 | −12 % | −25 % |
+| PM2.5 in 6 days | 8.96 | 7.86 | 8.03 | −10 % | −24 % |
 
-In March to May, when it matters, the published forecast is no better than persistence today and worse in 2 to 4 days. The selection rule published the 7-day mean in 2 to 4 days although the change models had the lower MAE. Temperature and humidity are as good as in Bangkok (temperature tomorrow 0.61 °C, humidity 3.4 %). Next: the same run with FIRMS over northern Thailand, Myanmar and Laos (`FIRE_AREA`).
+March to May only (without fires / with fires / persistence): today 7.38 / 7.15 / 7.37, tomorrow 10.95 / 10.66 / 11.44, in 2 days 13.64 / 13.23 / 15.04, in 4 days 16.30 / 16.55 / 18.41, in 6 days 17.59 / 18.22 / 19.65.
+
+- Fire counts help by 2–3 % up to 2 days ahead and not at all after. They are not what Chiang Mai is missing. The likelier limits are the data: two stations that drop out together, and 2023 lost most of its burning season.
+- With fires, the best models beat persistence in March to May by 3–12 % in every slot. What the pipeline publishes does not: its selection rule, tuned on Bangkok, keeps the 7-day mean in 2 days (MAE 7.83, worse than persistence) in both runs, and without fires in 3 and 4 days as well. A Chiang Mai profile would need its own rule.
+- Temperature and humidity are as good as in Bangkok (temperature tomorrow 0.61 °C, humidity 3.4 %).
 
 ## Burning season summary (script ready 2026-12-04, run after April 2027)
 
