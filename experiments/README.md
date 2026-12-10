@@ -143,6 +143,18 @@ March to May only (without fires / with fires / persistence): today 7.38 / 7.15 
 
 Decision (2026-12-10): paused. A city profile, per-city data and models, a workflow matrix and a city switch in the API and dashboard cost more than a PM2.5 forecast this close to persistence is worth. Worth reopening with more Chiang Mai stations or a selection rule tuned per city.
 
+## First-month live report (script ready 2026-12-11, run after the 12–13 December retrain)
+
+How did the published daily city forecasts do live, against what the backtest promised? `live_report.py` reads the live scores, the published history, the training metrics and the registry, and writes one Markdown report: live MAE and skill over persistence next to the backtest in the same season, live and backtest coverage of the 80 % ranges, what the bias correction changed on rows that publish the uncorrected value, and the model in service per slot with the newest retrain's decision.
+
+```bash
+git worktree add ../pm25-data data   # or any checkout of the data branch
+PM25_DATA_DIR=../pm25-data/data PM25_MODELS_DIR=../pm25-data/models \
+    python experiments/live_report.py --out out/live_report.md
+```
+
+A dry run on the data up to 9 December: live forecasts beat persistence in 18 of 28 slots; PM2.5 and PM10 two and three days ahead are worse (the bias correction only started on 7 December), and the temperature range for tomorrow held 54 %. On the 11 days that publish both values, the temperature correction for tomorrow raised the MAE from 0.63 to 0.85 °C; too few days to act on, but worth checking in the real report.
+
 ## Burning season summary (script ready 2026-12-04, run after April 2027)
 
 How well did the live forecasts warn of days over the PM2.5 standard (37.5 µg/m³) during the 2026–27 season, and what were the worst forecasts leaning on? The script reads the published history and the measured city daily values and prints three tables:
