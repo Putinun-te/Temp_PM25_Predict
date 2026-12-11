@@ -83,6 +83,7 @@ Outline for an article about the project's first live month. Numbers marked **[r
 ## Decided
 
 - Language (2026-12-11): English, with a Thai version written from the finished English text, not translated line by line. Files: `docs/case-study.md` and `docs/case-study.th.md`.
+- Editing (2026-12-11): both drafts go through the humanizer skill before they are published, with every number checked again against the report afterwards.
 
 ## Open choices
 
