@@ -85,6 +85,27 @@ Would the temperature rule (add half the mean error of the last 30 scored days) 
 
 Half of 30 days lowered MAE over all folds for all 40 models of the level or the change and raised it for the blends; most models lost in 2022 and 2023 and gained from 2024. Pipeline: a PM slot is corrected when its published method gains over all folds and over the newest year (see the README, "PM bias correction, per slot").
 
+## PM bias correction when the season turns (2026-12-14, current rule kept)
+
+November 2026 was the cleanest on record, so the corrected PM slots learned to lower their forecasts. From 7 December the air turned dirty within days (PM2.5 36 µg/m³ on 10 and 11 December), the forecasts ran low, and the correction pushed them lower. From 7 to 13 December, PM2.5 two days after today: published MAE 13.0, the same forecasts without the correction 9.9, persistence 9.6; PM10 two days after today 16.9, 13.5 and 11.1. Two to six scored days per slot. The health check flagged these slots against persistence.
+
+The errors of models replaced at a retrain were not the cause: the current models' own walk-forward correction over the same days was −1.8 to −3.0 µg/m³, as large as the published one. `pm_bias_lag.py` scores the published method of each PM slot (registry of 14 December) with the current rule and five others: none, half of 14 or 7 days, the current rule only when the 30-day and 7-day means agree in sign (`guard`), and half the smaller of the two when they agree (`min_agree`).
+
+    PM25_DATA_DIR=<copy>/data python experiments/pm_bias_correction.py --cache out/pm_bias_predictions.csv
+    python experiments/pm_bias_lag.py --cache out/pm_bias_predictions.csv --registry <copy>/models/registry.json
+
+Median change in MAE against the current rule over the 14 PM slots, data to 13 December 2026:
+
+| variant | all folds | newest year | 15 Nov–15 Jan | from 7 Dec 2026 |
+|---|---|---|---|---|
+| none | +0.1 % | +3.1 % | −1.6 % | −6.4 % |
+| half of 14 days | +2.1 % | +2.8 % | +2.5 % | −1.7 % |
+| half of 7 days | +4.3 % | +5.5 % | +5.1 % | −1.4 % |
+| guard | +0.3 % | +1.0 % | −0.2 % | −0.4 % |
+| min_agree | −0.0 % | +1.2 % | −0.6 % | −1.1 % |
+
+No variant beat the current rule over all folds and the newest year together, which is what the pipeline asks before it corrects a slot. Shorter windows were worse everywhere but the last week. Turning the correction off helps the start of the season mostly through the blends, which are not corrected anyway; in the 7 corrected slots the correction helped or tied there in earlier years (PM2.5 today 4.23 against 4.38, PM10 tomorrow 8.78 against 9.23). A correction that follows past errors cannot see a season turn coming, and a sharp turn right after the cleanest month on record is the worst case for it. It fades as the dirty days fill the 30-day window: the published correction for PM2.5 two days after today went from −3.3 on 7 December to −1.7 on 14 December. Not changed.
+
 ## Season anomaly (2026-12-08, rejected)
 
 The bias correction only starts once 15 days of errors are in. Would the models do better if they were told up front how this season compares with earlier ones? `season_anomaly.py` adds, for PM2.5 and PM10, the usual level on the target day (the mean of the same ±15 days of the year in seasons at least 180 days back) and the last 30 days minus the usual level of those days, then makes the walk-forward forecasts of every PM candidate at every horizon with and without them (`anomaly`), and with the 30-day gap alone (`anomaly_only`). Each is scored raw and with the published bias correction on top.
