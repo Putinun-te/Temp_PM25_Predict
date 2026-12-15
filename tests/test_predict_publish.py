@@ -212,6 +212,22 @@ def test_the_correction_waits_for_enough_days_and_reads_old_rows_by_value():
     assert old["daily"][0]["pm25_bias"] == -2.0
 
 
+def test_a_retrained_slot_is_corrected_for_its_own_errors_only():
+    reg = registry()
+    targets, exogenous = inputs()
+    # The replaced model read 4 too high for 20 days; the new one was 2 too low in the walk-forward.
+    history = bias_history([-4.0] * 20)
+    cut = AS_OF - pd.Timedelta(days=11)
+    saved = {(cut - pd.Timedelta(days=day)).date().isoformat(): 2.0 for day in range(10)}
+    reg["daily"]["pm25_h1"].update({"bias_correction": True, "bias_errors": saved})
+    result = build_forecast(targets, exogenous, reg, "unused", AS_OF, NOW, history=history)
+    # 10 saved days at +2 and the 10 forecasts made after the retrain at -4.
+    assert result["daily"][0]["pm25_bias"] == -0.5
+    later = bias_history([6.0] * 20)
+    result = build_forecast(targets, exogenous, reg, "unused", AS_OF, NOW, history=later)
+    assert result["daily"][0]["pm25_bias"] == 2.0
+
+
 def test_a_quantile_range_leans_with_its_error_models(tmp_path):
     import joblib
     from sklearn.dummy import DummyRegressor

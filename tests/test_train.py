@@ -318,8 +318,12 @@ def test_temperature_range_is_fitted_around_the_corrected_forecast(monkeypatch, 
     assert report["bias_correction"]["raw"]["mae"] == pytest.approx(3.0)
     assert report["bias_correction"]["corrected"]["mae_newest_year"] == pytest.approx(1.5, abs=0.1)  # the first 15 days stay uncorrected
     assert entry["residual_q80"] == pytest.approx(1.5)
+    # The newest 30 days of its own raw errors are kept for the live correction.
+    measured = labels.dropna().index.max() + pd.Timedelta(days=1)
+    assert len(entry["bias_errors"]) == 30 and max(entry["bias_errors"]) == measured.date().isoformat()
+    assert set(entry["bias_errors"].values()) == {-3.0}
     rh, _, _ = train_slot("rh_pct", 1, features, labels, baselines, None, tmp_path, NOW)
-    assert "bias_correction" not in rh and rh["residual_q80"] == pytest.approx(3.0)
+    assert "bias_correction" not in rh and "bias_errors" not in rh and rh["residual_q80"] == pytest.approx(3.0)
 
 
 def test_pm_slot_is_corrected_when_the_correction_helps(monkeypatch, tmp_path):
@@ -338,7 +342,7 @@ def test_pm_slot_is_not_corrected_when_the_correction_does_not_help(monkeypatch,
     noise = np.random.default_rng(1).uniform(-3, 3, len(labels))
     baselines = {"persistence": labels + noise, "seasonal7": labels - 4.0}
     entry, report, frame = train_slot("pm10", 1, features, labels, baselines, None, tmp_path, NOW)
-    assert entry["method"] == "persistence" and "bias_correction" not in entry
+    assert entry["method"] == "persistence" and "bias_correction" not in entry and "bias_errors" not in entry
     assert report["bias_correction"]["applied"] is False
     assert report["bias_correction"]["corrected"]["mae"] > report["bias_correction"]["raw"]["mae"]
     assert frame["published"].equals(frame["persistence"])

@@ -23,6 +23,7 @@ from sklearn.pipeline import make_pipeline
 from pm25.evaluate import (
     metrics,
     monthly_walk_forward,
+    newest_bias_errors,
     promotion_gate,
     BIAS_CHECKED_TARGETS,
     QUANTILE_LEVELS,
@@ -265,6 +266,7 @@ def train_slot(
     published = frame[entry["method"]]
     bias_report = None
     entry.pop("bias_correction", None)
+    entry.pop("bias_errors", None)
     if target in BIAS_TARGETS or target in BIAS_CHECKED_TARGETS:
         # The range is fitted around the forecast as it is published, after the correction.
         corrected = published + walk_forward_bias(frame["actual"], published, horizon)
@@ -280,6 +282,7 @@ def train_slot(
         gains = fixed["mae"] < raw["mae"] and fixed["mae_newest_year"] < raw["mae_newest_year"]
         bias_report["applied"] = target in BIAS_TARGETS or gains
         if bias_report["applied"]:
+            entry["bias_errors"] = newest_bias_errors(frame["actual"], published, horizon)
             published = corrected
             entry["bias_correction"] = True
     # Models that build on the city forecast (the station baseline) see it as published.

@@ -200,6 +200,18 @@ def recent_bias(errors: pd.Series, origin: pd.Timestamp) -> float:
     return BIAS_SHARE * float(window.mean()) if len(window) >= BIAS_MIN_DAYS else 0.0
 
 
+def newest_bias_errors(actual: pd.Series, predicted: pd.Series, horizon: int) -> dict[str, float]:
+    """The walk-forward errors of the last BIAS_DAYS measured days, by the date measured.
+
+    A retrain saves them with the slot, so the correction of a new model starts
+    from that model's own errors rather than those of the model it replaced.
+    """
+    error = (actual - predicted).dropna().sort_index()
+    error.index = error.index + pd.Timedelta(days=horizon)
+    error = error[error.index > error.index.max() - pd.Timedelta(days=BIAS_DAYS)]
+    return {day.date().isoformat(): round(float(value), 3) for day, value in error.items()}
+
+
 def walk_forward_bias(actual: pd.Series, predicted: pd.Series, horizon: int) -> pd.Series:
     """The correction each origin would have been published with.
 

@@ -70,21 +70,36 @@ def quantile_offsets(entry: dict[str, Any], slot: str, models_dir: Path, feature
     return low, high, float(entry["quantile_shift"])
 
 
-def recent_errors(history: pd.DataFrame | None, measured: pd.Series, target: str, label: str) -> pd.Series:
+def recent_errors(
+    history: pd.DataFrame | None,
+    measured: pd.Series,
+    target: str,
+    label: str,
+    saved: dict[str, float] | None = None,
+) -> pd.Series:
     """Errors of the model's own past daily forecasts for one day label, indexed by the date measured.
 
-    `model_value` is the forecast before any correction; rows saved before that
-    column existed were published uncorrected, so their `value` is the same.
+    `saved` are the walk-forward errors the last retrain kept with the slot
+    (`bias_errors`). When given, the history only adds forecasts made after the
+    last of those days, so a model that replaced another one is not corrected
+    for the old model's errors. `model_value` is the forecast before any
+    correction; rows saved before that column existed were published
+    uncorrected, so their `value` is the same.
     """
-    if history is None or history.empty:
-        return pd.Series(dtype=float)
-    rows = history[(history["kind"] == "daily") & (history["target"] == target) & (history["label"] == label)]
-    raw = pd.to_numeric(rows["value"], errors="coerce")
-    if "model_value" in rows:
-        raw = pd.to_numeric(rows["model_value"], errors="coerce").fillna(raw)
-    periods = pd.to_datetime(rows["period"])
-    errors = pd.Series(measured.reindex(periods).to_numpy() - raw.to_numpy(), index=periods)
-    return errors[~errors.index.duplicated(keep="last")].dropna().sort_index()
+    stored = pd.Series(saved or {}, dtype=float)
+    stored.index = pd.to_datetime(stored.index)
+    live = pd.Series(dtype=float)
+    if history is not None and not history.empty:
+        rows = history[(history["kind"] == "daily") & (history["target"] == target) & (history["label"] == label)]
+        if not stored.empty:
+            rows = rows[pd.to_datetime(rows["as_of"]) > stored.index.max()]
+        raw = pd.to_numeric(rows["value"], errors="coerce")
+        if "model_value" in rows:
+            raw = pd.to_numeric(rows["model_value"], errors="coerce").fillna(raw)
+        periods = pd.to_datetime(rows["period"])
+        live = pd.Series(measured.reindex(periods).to_numpy() - raw.to_numpy(), index=periods, dtype=float)
+        live = live[~live.index.duplicated(keep="last")].dropna()
+    return pd.concat([stored, live]).sort_index()
 
 
 def _daily_row(
@@ -123,7 +138,7 @@ def _daily_row(
         else:
             value = daily_baselines(targets[target], horizon)[method].loc[origin]
         if entry.get("bias_correction") and not pd.isna(value):
-            errors = recent_errors(history, targets[target], target, DAILY_LABELS[horizon])
+            errors = recent_errors(history, targets[target], target, DAILY_LABELS[horizon], entry.get("bias_errors"))
             bias = recent_bias(errors, origin)
             row[f"{target}_model"] = _rounded(value)
             row[f"{target}_bias"] = round(bias, 2)
