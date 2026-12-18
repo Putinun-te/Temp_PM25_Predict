@@ -172,6 +172,7 @@ How did the published daily city forecasts do live, against what the backtest pr
 git worktree add ../pm25-data data   # or any checkout of the data branch
 PM25_DATA_DIR=../pm25-data/data PM25_MODELS_DIR=../pm25-data/models \
     python experiments/live_report.py --out out/live_report.md
+python experiments/live_skill_chart.py out/live_report.md docs/media/live-skill.png   # the figure in docs/case-study.md
 ```
 
 A dry run on the data up to 9 December: live forecasts beat persistence in 18 of 28 slots; PM2.5 and PM10 two and three days ahead are worse (the bias correction only started on 7 December), and the temperature range for tomorrow held 54 %. On the 11 days that publish both values, the temperature correction for tomorrow raised the MAE from 0.63 to 0.85 °C; too few days to act on, but worth checking in the real report.

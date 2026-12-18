@@ -1,5 +1,7 @@
 # Case study outline (draft, 2026-12-11)
 
+Written on 18 December 2026: [case-study.md](case-study.md). Where the two differ, the article has the checked numbers. The Thai version is still to be written.
+
 Outline for an article about the project's first live month. Numbers marked **[report]** come from `experiments/live_report.py` after the 12–13 December retrain; everything else is already in [results.md](results.md), [portfolio.md](portfolio.md) and [experiments/README.md](../experiments/README.md).
 
 ## Frame
@@ -20,7 +22,7 @@ Outline for an article about the project's first live month. Numbers marked **[r
 - Question for the article: did one month of live forecasts keep the backtest's promise?
 
 ### 2. The problem and the constraints
-- PM2.5 above the Thai standard (37.5 µg/m³) most days from December to March; official forecasts rarely say how far to trust them.
+- City-average PM2.5 above the Thai standard (37.5 µg/m³) on 14 to 36 % of measured days from December to March; official forecasts rarely say how far to trust them.
 - Constraints that shaped every choice: public data only, no server of its own, a student Azure subscription, every cloud part optional.
 - Started 10 November 2026; about 150 commits and 297 Python tests a month later.
 

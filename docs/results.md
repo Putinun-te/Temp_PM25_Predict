@@ -6,7 +6,7 @@ A summary of what the Bangkok forecast does, how well it works and what was lear
 
 ## The problem
 
-Bangkok's PM2.5 rises above the Thai standard (37.5 µg/m³ as a 24-hour mean) most days from December to March. Official forecasts exist, but they are city-wide or satellite-based and say little about how far to trust them. The goal was a forecast that is honest about its own error: published only where it beats the obvious rules, with a range, and scored against what was measured every day after publication.
+Bangkok's city-average PM2.5 rises above the Thai standard (37.5 µg/m³ as a 24-hour mean) on 14 to 36 % of measured days from December to March, depending on the season. Official forecasts exist, but they are city-wide or satellite-based and say little about how far to trust them. The goal was a forecast that is honest about its own error: published only where it beats the obvious rules, with a range, and scored against what was measured every day after publication.
 
 ## What it publishes
 
