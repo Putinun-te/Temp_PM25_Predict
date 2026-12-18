@@ -73,13 +73,25 @@ jobs:
       - name: Test
         run: pytest
 
+      # Only a missing branch (exit 2) may start from nothing. Any other error stops the
+      # run: the save step force-pushes, so an empty start would erase the forecast history.
       - name: Restore data and models
+        id: restore
         run: |
-          if git ls-remote --exit-code --heads origin data; then
+          for attempt in 1 2 3; do
+            found=0
+            git ls-remote --exit-code --heads origin data || found=$?
+            if [ "$found" -eq 0 ] || [ "$found" -eq 2 ]; then break; fi
+            if [ "$attempt" -lt 3 ]; then sleep 20; fi
+          done
+          if [ "$found" -eq 0 ]; then
             git fetch --depth 1 origin data
             git worktree add --detach state FETCH_HEAD
-          else
+          elif [ "$found" -eq 2 ]; then
             mkdir -p state
+          else
+            echo "::error::Could not check for the data branch (git exit $found), so nothing was run or saved."
+            exit 1
           fi
 
       - name: Backfill
@@ -154,7 +166,7 @@ jobs:
       # The data branch keeps a single commit, so daily updates cannot grow its history.
       # Daily reports accumulate in its reports/ folder.
       - name: Save data, models and reports
-        if: ${{ !cancelled() }}
+        if: ${{ !cancelled() && steps.restore.outcome == 'success' }}
         env:
           REMOTE: https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git
         run: |
