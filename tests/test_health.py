@@ -1,6 +1,6 @@
-from datetime import date, datetime
+from datetime import date, datetime, timedelta, timezone
 
-from pm25.health import SIGNATURE_PREFIX, check_health, render, signature
+from pm25.health import SIGNATURE_PREFIX, check_health, compare_reports, render, signature
 
 TODAY = date(2026, 11, 13)
 DAYS = ("today", "tomorrow", "day2", "day3", "day4", "day5", "day6")
@@ -160,3 +160,48 @@ def test_file_sizes_are_named_from_the_branch_root(tmp_path):
     (tmp_path / "data" / "bronze").mkdir(parents=True)
     (tmp_path / "data" / "bronze" / "a.csv").write_text("12345")
     assert _file_sizes(tmp_path / "data", tmp_path / "missing") == {"data/bronze/a.csv": 5}
+
+
+NOW = datetime(2026, 12, 19, 3, 40, tzinfo=timezone.utc)
+PM = "Live accuracy: pm25 tomorrow: the 80 % range held only {}% of outcomes over the last 30 days."
+TEMP = "Live accuracy: temp_c day5: the 80 % range held only 64% of outcomes over the last 30 days."
+PIPELINE = "The hourly forecast has no hours."
+
+
+def _report(days_ago, problems, login="github-actions"):
+    created = (NOW - timedelta(days=days_ago)).strftime("%Y-%m-%dT%H:%M:%SZ")
+    return {"author": {"login": login}, "createdAt": created, "body": render(problems, TODAY)}
+
+
+def _issue(*reports):
+    return {**reports[0], "comments": list(reports[1:])}
+
+
+def test_problems_without_an_open_issue_are_new():
+    assert compare_reports([TEMP], None, NOW) == "new"
+
+
+def test_a_cleared_problem_is_a_change_but_not_new():
+    issue = _issue(_report(1, [PM.format(63), TEMP]))
+    assert compare_reports([PM.format(60), TEMP], issue, NOW) == "same"
+    assert compare_reports([PM.format(60)], issue, NOW) == "changed"
+
+
+def test_a_returning_accuracy_alert_is_known_for_a_week():
+    issue = _issue(_report(9, [TEMP]), _report(6, [PM.format(63), TEMP]), _report(1, [PM.format(63)]))
+    assert compare_reports([PM.format(63), TEMP], issue, NOW) == "changed"
+    old = _issue(_report(9, [PM.format(63), TEMP]), _report(8, [PM.format(63)]))
+    assert compare_reports([PM.format(63), TEMP], old, NOW) == "new"
+    assert compare_reports([PM.format(63)], old, NOW) == "same"
+
+
+def test_a_returning_pipeline_problem_is_always_new():
+    issue = _issue(_report(2, [PM.format(63), PIPELINE]), _report(1, [PM.format(63)]))
+    assert compare_reports([PM.format(63), PIPELINE], issue, NOW) == "new"
+    assert compare_reports([PM.format(63), PIPELINE], _issue(_report(1, [PIPELINE, PM.format(1)])), NOW) == "same"
+
+
+def test_comments_by_other_people_are_ignored():
+    issue = _issue(_report(2, [PM.format(63)], "app/github-actions"), _report(1, [PM.format(63), TEMP], "someone"))
+    assert compare_reports([PM.format(63), TEMP], issue, NOW) == "new"
+    assert compare_reports([PM.format(63)], issue, NOW) == "same"

@@ -6,15 +6,16 @@ persistence, a missing hourly forecast, missing station forecasts or an Azure
 SQL load that did not bring in today's runs each produce a problem, as does
 published data that no longer matches the API's OpenAPI description. The
 workflow turns problems into a GitHub issue, which emails the repository owner.
-It comments again only when the set of problems changes (see `signature`), so a
-known problem that lasts for weeks does not send an email every run.
+It comments again only when the set of problems changes, and fails the run only
+when a problem is new (see `compare_reports`), so a known problem that lasts for
+weeks, or one that clears, does not send a failed-run email.
 """
 
 from __future__ import annotations
 
 import hashlib
 import re
-from datetime import date, datetime, time
+from datetime import date, datetime, time, timedelta
 from typing import Any
 
 MAX_DATA_AGE_DAYS = 2
@@ -28,6 +29,11 @@ STATION_DAYS = ("today", "tomorrow", "day2", "day3", "day4", "day5", "day6")
 # Numbers, dates and times that are not part of a name such as pm25_h2.
 _NUMBER = re.compile(r"(?<![A-Za-z_\d])\d+(?:[.:\-T]\d+)*%?")
 SIGNATURE_PREFIX = "<!-- health-signature: "
+ACCURACY_PREFIX = "Live accuracy: "
+REPORT_AUTHOR = "github-actions"  # The repository is public, so comments by anyone else are ignored
+# Accuracy alerts sit near their thresholds and come and go from day to day, so one
+# that was reported this recently is not new when it returns.
+ACCURACY_MEMORY = timedelta(days=7)
 
 
 def _size_problems(file_sizes: dict[str, int]) -> list[str]:
@@ -89,7 +95,7 @@ def check_health(
         failed = [c["name"] for c in quality.get("checks", []) if not c["passed"] and c["severity"] == "error"]
         problems.append("Data quality checks failed: " + "; ".join(failed or ["see the report"]) + ".")
     if accuracy:
-        problems.extend(f"Live accuracy: {alert}." for alert in accuracy.get("alerts", []))
+        problems.extend(f"{ACCURACY_PREFIX}{alert}." for alert in accuracy.get("alerts", []))
     if contract == "failure":
         problems.append(
             "The published data no longer matches the OpenAPI description (/api/openapi.json), so clients "
@@ -104,8 +110,38 @@ def signature(problems: list[str]) -> str:
     A coverage that moves from 44 % to 47 % keeps the key; a new problem, a
     resolved one or another model name changes it.
     """
-    kinds = sorted({_NUMBER.sub("#", problem) for problem in problems})
-    return hashlib.sha256("\n".join(kinds).encode()).hexdigest()[:12]
+    return hashlib.sha256("\n".join(sorted(_kinds(problems))).encode()).hexdigest()[:12]
+
+
+def _kinds(problems: list[str]) -> set[str]:
+    return {_NUMBER.sub("#", problem) for problem in problems}
+
+
+def compare_reports(problems: list[str], issue: dict[str, Any] | None, now: datetime) -> str:
+    """Compare today's problems with the reports on the open issue: "same", "changed" or "new".
+
+    `issue` is `gh issue view --json author,body,createdAt,comments`, or None when
+    no issue is open. "new" fails the run. A pipeline problem is new when the last
+    report did not have it; an accuracy problem also counts as known when any
+    report of the last week had it. "changed" means the list differs from the last
+    report without a new problem, such as when one clears.
+    """
+    entries = [issue, *issue.get("comments", [])] if issue else []
+    reports = [
+        (datetime.fromisoformat(entry["createdAt"]), _kinds(re.findall(r"^- (.+?)\s*$", entry["body"], re.MULTILINE)))
+        for entry in entries
+        if SIGNATURE_PREFIX in entry["body"]
+        and (entry.get("author") or {}).get("login", "").removeprefix("app/") == REPORT_AUTHOR
+    ]
+    if not reports:
+        return "new"
+    reports.sort(key=lambda report: report[0])
+    last = reports[-1][1]
+    recent = set().union(*(kinds for reported, kinds in reports if now - reported <= ACCURACY_MEMORY))
+    current = _kinds(problems)
+    if any(kind not in recent or not kind.startswith(ACCURACY_PREFIX) for kind in current - last):
+        return "new"
+    return "same" if current == last else "changed"
 
 
 def _station_problems(stations: list[dict[str, Any]]) -> list[str]:

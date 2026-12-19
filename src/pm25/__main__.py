@@ -57,7 +57,7 @@ from pm25.hourly import (
     train_hourly,
 )
 from pm25.hourly import merge_pm10 as merge_hourly_pm10
-from pm25.health import check_health, render
+from pm25.health import check_health, compare_reports, render
 from pm25.warehouse import SQL_LOAD_FILENAME
 from pm25.monitor import (
     ACCURACY_FILENAME,
@@ -635,6 +635,11 @@ def _health(args: argparse.Namespace, config: Config) -> int:
     text = render(problems, _as_of().date())
     if args.output:
         Path(args.output).write_text(text, encoding="utf-8")
+    if args.status_output:
+        # An issue that could not be read counts as none, so its problems fail the run.
+        issue = _read_json(Path(args.issue)) if args.issue else None
+        status = compare_reports(problems, issue, pd.Timestamp.now(tz="UTC").to_pydatetime()) if problems else "healthy"
+        Path(args.status_output).write_text(status + "\n", encoding="utf-8")
     for line in text.splitlines():
         log.log(logging.ERROR if problems else logging.INFO, "%s", line)
     return 1 if problems else 0
@@ -825,6 +830,8 @@ def main(argv: list[str] | None = None) -> int:
         choices=("success", "failure", "skipped", "cancelled"),
         help="outcome of the OpenAPI check of the published data",
     )
+    health.add_argument("--issue", help="JSON of the open alert issue, to tell new problems from known ones")
+    health.add_argument("--status-output", help="write healthy, same, changed or new to this file")
     health.set_defaults(handler=_health)
     weekly = commands.add_parser("weekly", help="summarise the last seven days as Markdown")
     weekly.add_argument("--output", help="also write the summary to this file")

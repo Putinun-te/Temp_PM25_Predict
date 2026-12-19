@@ -6,9 +6,10 @@ name: Health check
 # forecasts are missing, an hourly run did not publish, or the live ranges hold
 # too few outcomes, the published data no longer matches the API's OpenAPI
 # description, or a file on the data branch nears GitHub's size limit, it opens (or updates) a GitHub issue labelled pipeline-health,
-# which emails the repository owner. It comments, and fails the run, only when
-# the kinds of problems change; a known problem passes with a warning while the
-# issue stays open, so it does not send an email every run. The issue is closed
+# which emails the repository owner. It comments when the kinds of problems
+# change, and fails the run only when one is new: not in the last report or, for
+# live accuracy, in no report of the last seven days. Known and cleared problems
+# pass with a warning while the issue stays open. The issue is closed
 # automatically on the next healthy run.
 on:
   workflow_dispatch:
@@ -68,35 +69,43 @@ jobs:
           npm ci
           npm run check:live
 
+      - name: Read the open alert issue
+        run: |
+          number=$(gh issue list --label "$LABEL" --state open --json number --jq '.[0].number')
+          echo "ISSUE=$number" >> "$GITHUB_ENV"
+          if [ -n "$number" ]; then
+            gh issue view "$number" --json author,body,createdAt,comments > issue.json
+          else
+            echo null > issue.json
+          fi
+
       - name: Check health
         id: health
         continue-on-error: true
-        run: python -m pm25 health --output health.md --contract "${{ steps.contract.outcome }}"
+        run: |
+          python -m pm25 health --output health.md --contract "${{ steps.contract.outcome }}" \
+            --issue issue.json --status-output status.txt
 
       - name: Open or update the alert issue
         if: ${{ steps.health.outcome == 'failure' }}
         run: |
           cat health.md >> "$GITHUB_STEP_SUMMARY"
-          gh label create "$LABEL" --color B60205 --description "Automatic pipeline alert" --force
-          number=$(gh issue list --label "$LABEL" --state open --json number --jq '.[0].number')
-          if [ -n "$number" ]; then
-            # The newest comment (or the issue itself) holds the last reported signature.
-            last=$(gh issue view "$number" --json body,comments \
-              --jq '([.body] + [.comments[].body]) | last' | grep -o 'health-signature: [0-9a-f]*' || true)
-            now=$(grep -o 'health-signature: [0-9a-f]*' health.md || true)
-            if [ -n "$now" ] && [ "$last" = "$now" ]; then
-              # Already reported and the issue is still open: pass with a warning, so GitHub
-              # does not email a failed run for a problem the owner already knows about.
-              echo "Same problems as the last report on issue #$number; no new comment." | tee -a "$GITHUB_STEP_SUMMARY"
-              echo "::warning title=Known problem::Unchanged since the last report on issue #$number"
-              exit 0
-            else
-              gh issue comment "$number" --body-file health.md
-            fi
-          else
+          status=$(cat status.txt)
+          if [ -z "$ISSUE" ]; then
+            gh label create "$LABEL" --color B60205 --description "Automatic pipeline alert" --force
             gh issue create --title "Pipeline health alert" --label "$LABEL" --body-file health.md
+            exit 1
           fi
-          exit 1
+          if [ "$status" != "same" ]; then
+            gh issue comment "$ISSUE" --body-file health.md
+          fi
+          if [ "$status" = "new" ]; then
+            exit 1
+          fi
+          # Nothing new and the issue is still open: pass with a warning, so GitHub does not
+          # email a failed run for problems the owner already knows about, or for one that cleared.
+          echo "No new problems since the reports on issue #$ISSUE ($status)." | tee -a "$GITHUB_STEP_SUMMARY"
+          echo "::warning title=Known problems::No new problems since the reports on issue #$ISSUE"
 
       - name: Close a resolved alert
         if: ${{ steps.health.outcome == 'success' }}
