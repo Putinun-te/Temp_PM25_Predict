@@ -164,6 +164,29 @@ March to May only (without fires / with fires / persistence): today 7.38 / 7.15 
 
 Decision (2026-12-10): paused. A city profile, per-city data and models, a workflow matrix and a city switch in the API and dashboard cost more than a PM2.5 forecast this close to persistence is worth. Worth reopening with more Chiang Mai stations or a selection rule tuned per city.
 
+## Anchoring PM to the last measured value (2026-12-21, adopted as candidates)
+
+Over the 30 days to 19 December 2026, PM2.5 and PM10 forecasts for one to three days after today lost to repeating the last measured value, by 9 to 30 %. Would a share of that value help the models? `anchor_to_last.py` makes the walk-forward forecasts of every candidate in those six slots, mixes in 0, 25 or 50 % of the last value, and then replays the pipeline's weekly choice over the newest two years, with and without the 25 % versions among the candidates, using only days measured by then.
+
+```bash
+python experiments/anchor_to_last.py --cache out/anchor
+```
+
+MAE of the weekly choice (µg/m³), with the 95 % range of the change from 14-day blocks:
+
+| Slot | Without | With | Change | 95 % range | Newest year | Last 30 days |
+|---|---|---|---|---|---|---|
+| PM2.5 tomorrow | 4.48 | 4.15 | −7.3 % | −12.3 to −2.5 | −7.4 % | −19.4 % |
+| PM2.5 in 2 days | 4.81 | 4.74 | −1.5 % | −3.3 to +0.4 | −2.3 % | −8.1 % |
+| PM2.5 in 3 days | 4.52 | 4.50 | −0.4 % | −0.5 to +0.2 | −0.6 % | −5.5 % |
+| PM10 tomorrow | 5.90 | 5.56 | −5.8 % | −13.4 to +3.1 | +2.2 % | −16.2 % |
+| PM10 in 2 days | 6.49 | 6.26 | −3.5 % | −8.2 to +1.3 | −2.1 % | −10.1 % |
+| PM10 in 3 days | 6.33 | 6.04 | −4.5 % | −9.3 to −0.5 | −6.0 % | −13.6 % |
+
+Better in all six slots, though only two ranges leave out zero. A quarter beats half over all folds for most models; half would have been better in the last 30 days, which is the month the question came from, so it was not chosen. The 25 % itself was set after looking at the whole history, so expect a little less than the table. Three of the six slots (PM2.5 in 2 and 3 days, PM10 in 3 days) would still have lost to the last value over those 30 days.
+
+The replay leaves out two parts of the pipeline: the rule that keeps a published model, and the bias correction. Running the real training step on the data of 21 December published an anchored model in all six slots.
+
 ## First-month live report (script ready 2026-12-11, run after the 12–13 December retrain)
 
 How did the published daily city forecasts do live, against what the backtest promised? `live_report.py` reads the live scores, the published history, the training metrics and the registry, and writes one Markdown report: live MAE and skill over persistence next to the backtest in the same season, live and backtest coverage of the 80 % ranges, what the bias correction changed on rows that publish the uncorrected value, and the model in service per slot with the newest retrain's decision.

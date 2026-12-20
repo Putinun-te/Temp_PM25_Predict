@@ -35,7 +35,14 @@ from pm25.evaluate import (
     skill,
     walk_forward_predict,
 )
-from pm25.transform import BlendWithWeekMean, ChangeFromLast, DropEmptyColumns, blend_with_week_mean  # noqa: F401  (saved models refer to pm25.train.DropEmptyColumns)
+from pm25.transform import (  # noqa: F401  (saved models refer to pm25.train.DropEmptyColumns)
+    AnchorToLast,
+    BlendWithWeekMean,
+    ChangeFromLast,
+    DropEmptyColumns,
+    anchor_to_last,
+    blend_with_week_mean,
+)
 from pm25.features import (
     ALL_TARGETS,
     build_features,
@@ -127,11 +134,21 @@ def _random_forest_blend(target: str) -> Any:
     return BlendWithWeekMean(_random_forest(), target)
 
 
+def _anchored(name: str, target: str) -> Any:
+    return AnchorToLast(make_candidate(name, target), target)
+
+
 BLEND_SUFFIX = "_blend"
 # Half the model and half the weekly mean, three to six days ahead, where the
 # weekly mean is the rule to beat. PM2.5 and PM10 only: they have that mean as a feature.
 BLEND_HORIZONS = (4, 5, 6, 7)
 BLEND_TARGETS = ("pm25", "pm10")
+ANCHOR_SUFFIX = "_anchored"
+# Three quarters of the model and a quarter of the last known value, one to three
+# days after today, where repeating the last value is the rule to beat. Added
+# 21 December 2026 (experiments/anchor_to_last.py).
+ANCHOR_HORIZONS = (2, 3, 4)
+ANCHOR_TARGETS = ("pm25", "pm10")
 CANDIDATES = {
     "gradient_boosting": _gradient_boosting,
     "random_forest": _random_forest,
@@ -140,13 +157,20 @@ CANDIDATES = {
     "gradient_boosting_blend": _gradient_boosting_blend,
     "random_forest_blend": _random_forest_blend,
 }
+# An anchored candidate comes after the model it anchors, whose forecasts it reuses.
+CANDIDATES |= {
+    f"{name}{ANCHOR_SUFFIX}": partial(_anchored, name)
+    for name in ("gradient_boosting", "random_forest", "gradient_boosting_change", "random_forest_change")
+}
 
 
 def candidates_for(horizon: int, target: str = "pm25") -> list[str]:
     """The candidate names tried for a slot."""
     names = []
     for name in CANDIDATES:
-        if name.endswith(CHANGE_SUFFIX) and horizon not in CHANGE_HORIZONS:
+        if name.endswith(ANCHOR_SUFFIX) and (horizon not in ANCHOR_HORIZONS or target not in ANCHOR_TARGETS):
+            continue
+        if name.removesuffix(ANCHOR_SUFFIX).endswith(CHANGE_SUFFIX) and horizon not in CHANGE_HORIZONS:
             continue
         if name.endswith(BLEND_SUFFIX) and (horizon not in BLEND_HORIZONS or target not in BLEND_TARGETS):
             continue
@@ -155,9 +179,32 @@ def candidates_for(horizon: int, target: str = "pm25") -> list[str]:
 
 
 def make_candidate(name: str, target: str) -> Any:
-    """A new unfitted model; models of the change and blends need to know their target."""
+    """A new unfitted model; all but the models of the level need to know their target."""
     factory = CANDIDATES[name]
-    return factory(target) if name.endswith((CHANGE_SUFFIX, BLEND_SUFFIX)) else factory()
+    return factory(target) if name.endswith((CHANGE_SUFFIX, BLEND_SUFFIX, ANCHOR_SUFFIX)) else factory()
+
+
+def candidate_predictions(
+    names: list[str], features: pd.DataFrame, labels: pd.Series, target: str, horizon: int
+) -> dict[str, pd.Series]:
+    """Walk-forward forecasts of each candidate.
+
+    A blend or an anchored candidate refits nothing when its model is in the
+    list before it: the same walk-forward forecasts are mixed with the weekly
+    mean or the last known value.
+    """
+    predictions: dict[str, pd.Series] = {}
+    for name in names:
+        for suffix, mix in ((BLEND_SUFFIX, blend_with_week_mean), (ANCHOR_SUFFIX, anchor_to_last)):
+            base = name.removesuffix(suffix)
+            if name != base and base in predictions:
+                predictions[name] = pd.Series(
+                    mix(predictions[base], features, target), index=features.index
+                ).where(predictions[base].notna())
+                break
+        else:
+            predictions[name] = walk_forward_predict(features, labels, partial(make_candidate, name, target), horizon)
+    return predictions
 
 
 def model_path(models_dir: Path, slot: str) -> Path:
@@ -192,16 +239,7 @@ def train_slot(
     """Evaluate one slot and return its registry entry, report and out-of-sample frame."""
     slot = f"{target}_h{horizon}"
     names = candidates_for(horizon, target)
-    predictions = {}
-    for name in names:
-        base = name.removesuffix(BLEND_SUFFIX)
-        if name != base and base in predictions:
-            # A blend refits nothing: the same walk-forward forecasts, averaged with the weekly mean.
-            predictions[name] = pd.Series(
-                blend_with_week_mean(predictions[base], features, target), index=features.index
-            ).where(predictions[base].notna())
-        else:
-            predictions[name] = walk_forward_predict(features, labels, partial(make_candidate, name, target), horizon)
+    predictions = candidate_predictions(names, features, labels, target, horizon)
     frame = pd.DataFrame({"actual": labels, **predictions, **baselines}).dropna()
     if frame.empty:
         raise ValueError(f"{slot}: no rows to evaluate")

@@ -246,6 +246,52 @@ def test_blend_is_half_model_and_half_weekly_mean():
     assert np.isclose(predicted[299], alone[299])
 
 
+def test_anchored_candidates_are_tried_for_pm_one_to_three_days_ahead():
+    tomorrow = train_module.candidates_for(2, "pm25")
+    assert "gradient_boosting_anchored" in tomorrow and "random_forest_change_anchored" in tomorrow
+    # A model of the change is not tried three days ahead, so neither is its anchored version.
+    three_days = train_module.candidates_for(4, "pm10")
+    assert "random_forest_anchored" in three_days and "random_forest_change_anchored" not in three_days
+    for horizon, target in ((1, "pm25"), (5, "pm10"), (2, "temp_c"), (3, "rh_pct")):
+        assert not any(n.endswith("_anchored") for n in train_module.candidates_for(horizon, target))
+
+
+@pytest.mark.parametrize("name", ["random_forest_anchored", "random_forest_change_anchored"])
+def test_anchored_is_three_quarters_model_and_one_quarter_last_value(name):
+    rng = np.random.default_rng(4)
+    x = rng.normal(size=300)
+    features = pd.DataFrame({"x": x, "pm25_lag0": 20.0, "pm25_mean3": 24.0, "pm25_mean7": 28.0})
+    labels = pd.Series(30 + 5 * x)
+    anchored = train_module.make_candidate(name, "pm25").fit(features, labels)
+    # A missing last day falls back to the recent means, as the models of the change do.
+    features.loc[298, "pm25_lag0"] = np.nan
+    features.loc[299, ["pm25_lag0", "pm25_mean3", "pm25_mean7"]] = np.nan
+    alone = anchored.model_.predict(features)
+    predicted = anchored.predict(features)
+    assert np.allclose(predicted[:298], 0.75 * alone[:298] + 0.25 * 20.0)
+    assert np.isclose(predicted[298], 0.75 * alone[298] + 0.25 * 24.0)
+    # With no recent value at all the model's forecast is used as it is.
+    assert np.isclose(predicted[299], alone[299], equal_nan=True)
+
+
+def test_anchored_walk_forward_reuses_the_models_forecasts(tmp_path, monkeypatch):
+    """Anchoring refits nothing, and its scores are those of the anchored forecast."""
+    fitted = []
+
+    def fake_walk_forward(features, labels, factory, horizon):
+        fitted.append(factory)
+        return labels + 4.0
+
+    monkeypatch.setattr(train_module, "walk_forward_predict", fake_walk_forward)
+    index = pd.date_range("2025-01-01", periods=200, freq="D")
+    features = pd.DataFrame({"pm25_lag0": 20.0, "pm25_mean3": 20.0, "pm25_mean7": 20.0}, index=index)
+    labels = pd.Series(30.0, index=index)
+    names = ["gradient_boosting", "gradient_boosting_anchored"]
+    out = train_module.candidate_predictions(names, features, labels, "pm25", 2)
+    assert len(fitted) == 1
+    assert np.allclose(out["gradient_boosting_anchored"], 0.75 * 34.0 + 0.25 * 20.0)
+
+
 @pytest.mark.parametrize("name", ["gradient_boosting_change", "random_forest_change"])
 def test_change_candidate_starts_from_the_last_value(name):
     rng = np.random.default_rng(3)
