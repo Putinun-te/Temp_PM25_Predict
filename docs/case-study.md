@@ -86,7 +86,7 @@ Then the season turned, that same week. PM2.5 reached 36 to 37 µg/m³ on 10 and
 
 The obvious move was to switch it off. Instead I replayed five alternatives over the whole backtest: no correction, shorter memories of 14 and 7 days, and two versions that hold back when recent errors disagree with older ones. For the typical dust slot, every one of them looked better in that bad week. None beat the original rule over both the full history and the newest year, so I left it alone. I don't love that answer. A correction built from past errors will always be late when the season turns, and this was about the worst turn it could have met.
 
-On 21 December I tried something blunter. For PM2.5 and PM10 from tomorrow to three days ahead, the weekly training now also considers forecasts that are 75 % model and 25 % last measured value. I replayed the weekly choice of model over two years, with and without them. The error fell in all six slots, by 7.3 % for PM2.5 tomorrow (4.48 to 4.15 µg/m³) and by as little as 0.4 % for PM2.5 in three days. Only two of the six gains are clearly more than noise, and PM10 tomorrow got 2 % worse in the newest year.
+On 21 December I added a blunter fix. For PM2.5 and PM10 from tomorrow to three days ahead, the weekly training now also considers forecasts that are 75 % model and 25 % last measured value. When I replayed two years of weekly model choices with and without them, the error fell in all six slots, by 7.3 % for PM2.5 tomorrow (4.48 to 4.15 µg/m³) and by as little as 0.4 % for PM2.5 in three days. Only two of the six gains are clearly more than noise, and PM10 tomorrow got 2 % worse in the newest year.
 
 That day's training picked one of the mixed forecasts in all six slots. I settled on 25 % after seeing the whole history, so I expect a bit less than the replay shows, and there are no live scores yet.
 
@@ -104,7 +104,7 @@ In the second half of November, the JMA weather forecast I use as an input ran 0
 
 This one was a design mistake. The random forest behind temperature tomorrow ran about 1.2 °C low for two weeks, until it was replaced on 25 November. Its replacement had almost no bias. But the correction averaged the errors of everything published in the last 30 days, whichever model had made them, so it kept warming up a forecast that did not need it. Over 16 days that raised the error from 0.70 to 0.85 °C.
 
-The backtest could not have caught it, because a backtest only ever scores one model at a time. Since 15 December, each retraining saves the new model's own backtest errors, and the correction starts from those. The first retraining to do that ran on 21 December, and it proved less than I had hoped. By then most of the old model's misses had left the 30-day window anyway. The correction had shrunk from +0.2 °C to zero by 19 December, before the fix was live, and on the 21st the old rule would have given nearly the same value as the new one (−0.01 against +0.02 °C). The real test comes the next time a slot changes model.
+The backtest could not have caught it, because a backtest only ever scores one model at a time. Since 15 December, each retraining saves the new model's own backtest errors, and the correction starts from those. The first retraining to do that ran on 21 December, too late to show much. Most of the old model's misses had already left the 30-day window, and the correction had shrunk from +0.2 °C to zero by 19 December without any help from me. On the 21st the old rule would have given nearly the same value as the new one (−0.01 against +0.02 °C). I won't know whether the fix works until another corrected slot changes model.
 
 ## What I tried and dropped
 
@@ -121,7 +121,7 @@ A scheduled job can finish with a green tick and publish nothing new. So three t
 
 On 13 December it listed eight problems, all of them about accuracy and none about a broken job. By 21 December it was down to three, all of them ranges that hold too few days. The dust forecasts were still running low, though: over the week to 20 December, PM2.5 tomorrow came in 5.5 µg/m³ under the measured value on average. I don't expect every alert to clear by itself.
 
-It also caught something the same day. The station data arrived hours late, so the afternoon job finished with a green tick and left the morning's hourly forecast in place. The health check went red, and running the job again once the data was in fixed it.
+That same afternoon the station data came in hours late. The hourly job got its green tick anyway and left the morning's forecast in place. The health check went red, and once the data was in I ran the job again.
 
 ## Limits, and what comes next
 
