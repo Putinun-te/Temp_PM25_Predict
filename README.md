@@ -2,7 +2,7 @@
 
 A pipeline that collects public air quality and weather data, forecasts PM2.5, PM10, temperature and humidity for Bangkok, and serves the forecast through a dashboard, a JSON API and Power BI. GitHub Actions runs it every day; nothing runs on a server of its own.
 
-It forecasts the next seven days as daily means (city-wide and for 20 reference stations) with a range and the chance of going above the Thai PM2.5 standard, each hour to the end of tomorrow, and the next three calendar months as monthly means. Each station has its own page on the dashboard. The results so far are summarised in [docs/results.md](docs/results.md), and in one page in [docs/portfolio.md](docs/portfolio.md). [docs/case-study.md](docs/case-study.md) is an article about the first month live.
+It forecasts the next seven days as daily means (city-wide and for 20 reference stations) with a range and the chance of going above the Thai PM2.5 standard, each hour to the end of tomorrow, and the next three calendar months as monthly means. Each station has its own page on the dashboard. The results so far are summarised in [docs/results.md](docs/results.md), and in one page in [docs/portfolio.md](docs/portfolio.md). [docs/case-study.md](docs/case-study.md) is an article about the first month live, also [in Thai](docs/case-study.th.md).
 
 ## Architecture
 

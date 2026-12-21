@@ -1,6 +1,6 @@
 # Case study outline (draft, 2026-12-11)
 
-Written on 18 December 2026: [case-study.md](case-study.md). Where the two differ, the article has the checked numbers. The Thai version is still to be written.
+Written on 18 December 2026 and updated on 21 December: [case-study.md](case-study.md), with a Thai version in [case-study.th.md](case-study.th.md). Where the outline and the article differ, the article has the checked numbers.
 
 Outline for an article about the project's first live month. Numbers marked **[report]** come from `experiments/live_report.py` after the 12–13 December retrain; everything else is already in [results.md](results.md), [portfolio.md](portfolio.md) and [experiments/README.md](../experiments/README.md).
 
