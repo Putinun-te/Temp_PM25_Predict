@@ -76,6 +76,15 @@ First look, 17 days (14 November to 1 December 2026), µg/m³:
 
 On the 9 to 10 days where CAMS could be corrected for its bias, ours had 1.97 against 4.13 today and 4.18 against 4.65 tomorrow. Today is a clear lead: the model knows yesterday's measured value, and CAMS runs low on average yet swings wide on single days (33.5 forecast against 16.7 measured on 18 November). Tomorrow is level, and in this window the model ran high for about a week (20 to 26 November), which the live accuracy page also shows. Seventeen days of one season say little. Rerun once about 60 days have both forecasts, around the end of January 2027, before deciding whether CAMS goes in as a feature (planned for February).
 
+**A plain mix, fixed on 21 December 2026.** Second look, 36 days to 20 December: today 3.48 for ours against 4.70 for CAMS, tomorrow 6.12 against 5.62. On the days where CAMS could be corrected, the average of our forecast and the corrected CAMS one did better than either:
+
+| Day | Days | Half and half | Ours | Corrected CAMS | Persistence | Days the mix was closer than ours |
+|---|---|---|---|---|---|---|
+| Today | 29 | 3.11 | 3.45 | 4.18 | 4.23 | 48 % |
+| Tomorrow | 28 | 4.55 | 5.92 | 5.56 | 5.99 | 71 % |
+
+These are the days the idea came from, four weeks around one turn of the season, so they do not count as a test. The 50 % share is now fixed in `compare_cams.py`, which scores days from 23 December separately, the first whose forecasts were all issued afterwards. Nothing published uses the mix. The model it is compared with also changed on 21 December (PM2.5 tomorrow is now anchored to the last measured value), so the gain may be smaller. Decide at the end of January 2027 from the new days alone.
+
 
 ## PM bias correction (2026-12-07, adopted per slot)
 
@@ -186,6 +195,16 @@ MAE of the weekly choice (µg/m³), with the 95 % range of the change from 14-da
 Better in all six slots, though only two ranges leave out zero. A quarter beats half over all folds for most models; half would have been better in the last 30 days, which is the month the question came from, so it was not chosen. The 25 % itself was set after looking at the whole history, so expect a little less than the table. Three of the six slots (PM2.5 in 2 and 3 days, PM10 in 3 days) would still have lost to the last value over those 30 days.
 
 The replay leaves out two parts of the pipeline: the rule that keeps a published model, and the bias correction. Running the real training step on the data of 21 December published an anchored model in all six slots.
+
+## A per-slot test for the temperature correction (2026-12-21, rejected)
+
+Temperature is always corrected; a PM slot is corrected only when that lowers MAE over all folds and over the newest year. In the training run of 21 December 2026 temperature tomorrow and two days after today would have failed that test (newest year 0.612 → 0.616 and 0.777 → 0.781 °C), and live the correction had raised the MAE for tomorrow from 0.71 to 0.85 °C over 22 scored days. Should temperature pass the same test? `temp_bias_gate.py` repeats the test every week from the third year on, with only the errors measured by then.
+
+```bash
+python experiments/temp_bias_gate.py --cache out/temp_bias
+```
+
+Mean MAE over seven horizons and two models (°C, 959 to 965 days each): never corrected 0.778, always 0.734, gated 0.737. The gate was worse than always correcting in 12 of 14 cases and better in one, by a small margin (95 % range of the difference from 14-day blocks −0.0001 to +0.0057). Always correcting beat never correcting in all 14. A likely reason is that the test switches the correction off after a bad stretch, when it is about to pay again. So temperature stays always corrected. The live loss came from another fault, a new model corrected for the errors of the one it replaced, which the saved `bias_errors` address.
 
 ## First-month live report (script ready 2026-12-11, run after the 12–13 December retrain)
 

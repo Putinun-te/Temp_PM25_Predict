@@ -11,6 +11,10 @@ days already measured when that forecast was issued, which is what a user of
 CAMS could have done. One caution in CAMS's favour: today's CAMS mean includes
 the hours from midnight to 07:00, which it saw as a short forecast or analysis.
 
+The `mix` is the plain average of our forecast and the corrected CAMS one. It was
+fixed on 21 December 2026 after a look at the days to 20 December, so only later
+days are a fair test: the last table starts at MIX_FIXED.
+
     python experiments/compare_cams.py [--out out/cams_days.csv]
 
 Reads PM25_DATA_DIR (default data/). Wait for about 60 days with both
@@ -30,6 +34,9 @@ from pm25.features import TIMEZONE
 from pm25.layers import BRONZE, DAILY_FILENAME, GOLD, SILVER
 
 LABELS = {1: "today", 2: "tomorrow"}
+MIX_SHARE = 0.5
+# First day whose forecasts were all issued after the mix was chosen.
+MIX_FIXED = pd.Timestamp("2026-12-23")
 
 
 def matched_days(archive: pd.DataFrame, history: pd.DataFrame, measured: pd.Series) -> pd.DataFrame:
@@ -56,6 +63,7 @@ def matched_days(archive: pd.DataFrame, history: pd.DataFrame, measured: pd.Seri
         bias = (known["cams_pm25"] - known["actual"]).mean() if len(known) >= 7 else float("nan")
         debiased.append(row["cams_pm25"] - bias)
     rows["cams_debiased"] = debiased
+    rows["mix"] = (1 - MIX_SHARE) * rows["ours"] + MIX_SHARE * rows["cams_debiased"]
     return rows
 
 
@@ -81,6 +89,19 @@ def summary(rows: pd.DataFrame) -> pd.DataFrame:
     return pd.DataFrame(table)
 
 
+def mix_summary(rows: pd.DataFrame) -> pd.DataFrame:
+    """MAE of the mix and what it has to beat, on the days that have all of them."""
+    table = []
+    for label, group in rows.dropna(subset=["mix", "persistence"]).groupby("label", sort=False):
+        error = {name: (group[name] - group["actual"]).abs() for name in ("mix", "ours", "cams_debiased", "persistence")}
+        table.append(
+            {"label": label, "days": len(group)}
+            | {f"{name}_mae": values.mean() for name, values in error.items()}
+            | {"mix_closer_share": (error["mix"] < error["ours"]).mean()}
+        )
+    return pd.DataFrame(table)
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--out", type=Path, help="Also write the matched days to this CSV")
@@ -96,6 +117,13 @@ def main() -> None:
         return
     print(f"Days {rows['date'].min().date()} to {rows['date'].max().date()}, PM2.5 in µg/m³\n")
     print(summary(rows).round(2).to_string(index=False))
+    for title, part in (
+        ("before the mix was fixed (it was chosen on these days)", rows[rows["date"] < MIX_FIXED]),
+        ("since the mix was fixed (the fair test)", rows[rows["date"] >= MIX_FIXED]),
+    ):
+        table = mix_summary(part)
+        print(f"\nHalf ours, half corrected CAMS, {title}:")
+        print("No scored day yet." if table.empty else table.round(2).to_string(index=False))
 
 
 if __name__ == "__main__":

@@ -80,6 +80,6 @@ GitHub Actions runs everything. A `data` branch holds the medallion layers (bron
 
 - Five years of station data hold only five haze seasons.
 - The city PM10 value rests on three stations.
-- The reported model error is slightly optimistic, because the better of two candidate models is chosen on the same walk-forward results.
+- The reported model error is slightly optimistic, because the best of up to eight candidate models is chosen on the same walk-forward results.
 - Live scores for the later days, the hourly runs and the stations started in November 2026, so for now the walk-forward results are the better guide.
 - Until 20 November 2026 seven daily slots published models without the weather forecast features (see "A safeguard can freeze an old model"), so live scores before 21 November understate the models described here.
