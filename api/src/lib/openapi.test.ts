@@ -17,6 +17,41 @@ function errors(schema: string, body: unknown): string[] {
 const SAVED = new URL("../../openapi.json", import.meta.url);
 const SAVED_TEXT = JSON.stringify(SPEC, null, 2) + "\n";
 
+// A download that fails once says nothing about the contract, so it is tried again: on
+// 28 December 2026 a single failed request reported a contract break that was not there.
+const RETRY_WAITS_MS = [2_000, 5_000, 15_000];
+
+async function download(url: string, waits = RETRY_WAITS_MS, get: typeof fetch = fetch): Promise<unknown> {
+  for (let attempt = 0; ; attempt++) {
+    let problem: string;
+    try {
+      const response = await get(url, { signal: AbortSignal.timeout(10_000) });
+      if (response.ok) return await response.json();
+      problem = `HTTP ${response.status}`;
+    } catch (error) {
+      problem = String(error);
+    }
+    if (attempt === waits.length) throw new Error(`Could not download ${url} in ${attempt + 1} tries: ${problem}`);
+    console.warn(`${url}: ${problem}, trying again`);
+    await new Promise((resolve) => setTimeout(resolve, waits[attempt]));
+  }
+}
+
+describe("download", () => {
+  const answers = (...statuses: number[]) => {
+    const get = async () => new Response("{}", { status: statuses.shift()! });
+    return get as unknown as typeof fetch;
+  };
+
+  it("tries again after a failed request", async () => {
+    expect(await download("https://example.test/a.json", [0, 0], answers(503, 429, 200))).toEqual({});
+  });
+
+  it("gives up with the status when every try fails", async () => {
+    await expect(download("https://example.test/a.json", [0], answers(503, 404))).rejects.toThrow("in 2 tries: HTTP 404");
+  });
+});
+
 describe("OpenAPI description", () => {
   it("matches the saved copy in api/openapi.json (npm run spec rewrites it)", () => {
     if (process.env.UPDATE_SPEC === "1") writeFileSync(SAVED, SAVED_TEXT);
@@ -58,8 +93,6 @@ const FILES = [
 
 describe.runIf(process.env.CHECK_LIVE === "1")("published data", () => {
   it.each(FILES)("%s matches %s", async (schema, path) => {
-    const response = await fetch(`${DATA_BASE}/${path}`);
-    expect(response.ok).toBe(true);
-    expect(errors(schema, await response.json())).toEqual([]);
-  });
+    expect(errors(schema, await download(`${DATA_BASE}/${path}`))).toEqual([]);
+  }, 90_000);
 });

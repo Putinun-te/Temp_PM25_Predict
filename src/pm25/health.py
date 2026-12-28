@@ -98,8 +98,8 @@ def check_health(
         problems.extend(f"{ACCURACY_PREFIX}{alert}." for alert in accuracy.get("alerts", []))
     if contract == "failure":
         problems.append(
-            "The published data no longer matches the OpenAPI description (/api/openapi.json), so clients "
-            "built from it may break. See the OpenAPI step of the health check run."
+            "The published data could not be downloaded, or no longer matches the OpenAPI description "
+            "(/api/openapi.json), so clients built from it may break. See the OpenAPI step of the health check run."
         )
     return problems
 
