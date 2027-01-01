@@ -636,9 +636,9 @@ def _health(args: argparse.Namespace, config: Config) -> int:
     if args.output:
         Path(args.output).write_text(text, encoding="utf-8")
     if args.status_output:
-        # An issue that could not be read counts as none, so its problems fail the run.
+        # An issue that could not be read counts as none, so its pipeline problems fail the run.
         issue = _read_json(Path(args.issue)) if args.issue else None
-        status = compare_reports(problems, issue, pd.Timestamp.now(tz="UTC").to_pydatetime()) if problems else "healthy"
+        status = compare_reports(problems, issue) if problems else "healthy"
         Path(args.status_output).write_text(status + "\n", encoding="utf-8")
     for line in text.splitlines():
         log.log(logging.ERROR if problems else logging.INFO, "%s", line)

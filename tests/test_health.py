@@ -177,31 +177,39 @@ def _issue(*reports):
     return {**reports[0], "comments": list(reports[1:])}
 
 
-def test_problems_without_an_open_issue_are_new():
-    assert compare_reports([TEMP], None, NOW) == "new"
+def test_pipeline_problems_without_an_open_issue_are_new():
+    assert compare_reports([PIPELINE], None) == "new"
+    assert compare_reports([PIPELINE, TEMP], None) == "new"
+
+
+def test_accuracy_alerts_never_fail_the_run():
+    assert compare_reports([TEMP], None) == "changed"
+    issue = _issue(_report(9, [PM.format(63)]))
+    assert compare_reports([PM.format(63), TEMP], issue) == "changed"
+    assert compare_reports([TEMP], _issue(_report(1, [PIPELINE]))) == "changed"
+
+
+def test_the_accuracy_alerts_of_check_health_are_recognised():
+    alert = "pm25 tomorrow: the 80 % range held only 63% of outcomes over the last 30 days"
+    problems = check_health(FORECAST, QUALITY, {"alerts": [alert]}, TODAY, HOURLY)
+    assert len(problems) == 1 and compare_reports(problems, None) == "changed"
+    stale = check_health({**FORECAST, "as_of": "2026-11-12"}, QUALITY, {"alerts": [alert]}, TODAY, HOURLY)
+    assert compare_reports(stale, None) == "new"
 
 
 def test_a_cleared_problem_is_a_change_but_not_new():
     issue = _issue(_report(1, [PM.format(63), TEMP]))
-    assert compare_reports([PM.format(60), TEMP], issue, NOW) == "same"
-    assert compare_reports([PM.format(60)], issue, NOW) == "changed"
-
-
-def test_a_returning_accuracy_alert_is_known_for_a_week():
-    issue = _issue(_report(9, [TEMP]), _report(6, [PM.format(63), TEMP]), _report(1, [PM.format(63)]))
-    assert compare_reports([PM.format(63), TEMP], issue, NOW) == "changed"
-    old = _issue(_report(9, [PM.format(63), TEMP]), _report(8, [PM.format(63)]))
-    assert compare_reports([PM.format(63), TEMP], old, NOW) == "new"
-    assert compare_reports([PM.format(63)], old, NOW) == "same"
+    assert compare_reports([PM.format(60), TEMP], issue) == "same"
+    assert compare_reports([PM.format(60)], issue) == "changed"
 
 
 def test_a_returning_pipeline_problem_is_always_new():
     issue = _issue(_report(2, [PM.format(63), PIPELINE]), _report(1, [PM.format(63)]))
-    assert compare_reports([PM.format(63), PIPELINE], issue, NOW) == "new"
-    assert compare_reports([PM.format(63), PIPELINE], _issue(_report(1, [PIPELINE, PM.format(1)])), NOW) == "same"
+    assert compare_reports([PM.format(63), PIPELINE], issue) == "new"
+    assert compare_reports([PM.format(63), PIPELINE], _issue(_report(1, [PIPELINE, PM.format(1)]))) == "same"
 
 
 def test_comments_by_other_people_are_ignored():
-    issue = _issue(_report(2, [PM.format(63)], "app/github-actions"), _report(1, [PM.format(63), TEMP], "someone"))
-    assert compare_reports([PM.format(63), TEMP], issue, NOW) == "new"
-    assert compare_reports([PM.format(63)], issue, NOW) == "same"
+    issue = _issue(_report(2, [PM.format(63)], "app/github-actions"), _report(1, [PM.format(63), PIPELINE], "someone"))
+    assert compare_reports([PM.format(63), PIPELINE], issue) == "new"
+    assert compare_reports([PM.format(63)], issue) == "same"

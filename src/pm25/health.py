@@ -7,15 +7,16 @@ SQL load that did not bring in today's runs each produce a problem, as does
 published data that no longer matches the API's OpenAPI description. The
 workflow turns problems into a GitHub issue, which emails the repository owner.
 It comments again only when the set of problems changes, and fails the run only
-when a problem is new (see `compare_reports`), so a known problem that lasts for
-weeks, or one that clears, does not send a failed-run email.
+when a pipeline problem is new (see `compare_reports`), so a known problem that
+lasts for weeks, one that clears, or an accuracy alert does not send a failed-run
+email.
 """
 
 from __future__ import annotations
 
 import hashlib
 import re
-from datetime import date, datetime, time, timedelta
+from datetime import date, datetime, time
 from typing import Any
 
 MAX_DATA_AGE_DAYS = 2
@@ -29,11 +30,10 @@ STATION_DAYS = ("today", "tomorrow", "day2", "day3", "day4", "day5", "day6")
 # Numbers, dates and times that are not part of a name such as pm25_h2.
 _NUMBER = re.compile(r"(?<![A-Za-z_\d])\d+(?:[.:\-T]\d+)*%?")
 SIGNATURE_PREFIX = "<!-- health-signature: "
+# Accuracy alerts go in the issue but never fail the run: misses come in runs of days, so
+# with some 50 ranges checked a few sit under the alert threshold while nothing is broken.
 ACCURACY_PREFIX = "Live accuracy: "
 REPORT_AUTHOR = "github-actions"  # The repository is public, so comments by anyone else are ignored
-# Accuracy alerts sit near their thresholds and come and go from day to day, so one
-# that was reported this recently is not new when it returns.
-ACCURACY_MEMORY = timedelta(days=7)
 
 
 def _size_problems(file_sizes: dict[str, int]) -> list[str]:
@@ -117,14 +117,13 @@ def _kinds(problems: list[str]) -> set[str]:
     return {_NUMBER.sub("#", problem) for problem in problems}
 
 
-def compare_reports(problems: list[str], issue: dict[str, Any] | None, now: datetime) -> str:
+def compare_reports(problems: list[str], issue: dict[str, Any] | None) -> str:
     """Compare today's problems with the reports on the open issue: "same", "changed" or "new".
 
     `issue` is `gh issue view --json author,body,createdAt,comments`, or None when
-    no issue is open. "new" fails the run. A pipeline problem is new when the last
-    report did not have it; an accuracy problem also counts as known when any
-    report of the last week had it. "changed" means the list differs from the last
-    report without a new problem, such as when one clears.
+    no issue is open. "new" fails the run: the last report did not have one of the
+    pipeline problems. "changed" means the list differs from the last report only
+    by a problem that cleared or by accuracy alerts, which never fail the run.
     """
     entries = [issue, *issue.get("comments", [])] if issue else []
     reports = [
@@ -133,13 +132,9 @@ def compare_reports(problems: list[str], issue: dict[str, Any] | None, now: date
         if SIGNATURE_PREFIX in entry["body"]
         and (entry.get("author") or {}).get("login", "").removeprefix("app/") == REPORT_AUTHOR
     ]
-    if not reports:
-        return "new"
-    reports.sort(key=lambda report: report[0])
-    last = reports[-1][1]
-    recent = set().union(*(kinds for reported, kinds in reports if now - reported <= ACCURACY_MEMORY))
+    last = max(reports, key=lambda report: report[0])[1] if reports else set()
     current = _kinds(problems)
-    if any(kind not in recent or not kind.startswith(ACCURACY_PREFIX) for kind in current - last):
+    if any(not kind.startswith(ACCURACY_PREFIX) for kind in current - last):
         return "new"
     return "same" if current == last else "changed"
 

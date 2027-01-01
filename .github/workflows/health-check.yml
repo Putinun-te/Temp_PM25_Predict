@@ -7,10 +7,10 @@ name: Health check
 # too few outcomes, the published data no longer matches the API's OpenAPI
 # description, or a file on the data branch nears GitHub's size limit, it opens (or updates) a GitHub issue labelled pipeline-health,
 # which emails the repository owner. It comments when the kinds of problems
-# change, and fails the run only when one is new: not in the last report or, for
-# live accuracy, in no report of the last seven days. Known and cleared problems
-# pass with a warning while the issue stays open. The issue is closed
-# automatically on the next healthy run.
+# change, and fails the run only when a pipeline problem is not in the last report.
+# Live accuracy alerts go in the issue but never fail the run. They, and known or
+# cleared problems, pass with a warning while the issue stays open. The issue is
+# closed automatically on the next healthy run.
 on:
   workflow_dispatch:
   schedule:
@@ -93,19 +93,18 @@ jobs:
           status=$(cat status.txt)
           if [ -z "$ISSUE" ]; then
             gh label create "$LABEL" --color B60205 --description "Automatic pipeline alert" --force
-            gh issue create --title "Pipeline health alert" --label "$LABEL" --body-file health.md
-            exit 1
-          fi
-          if [ "$status" != "same" ]; then
+            url=$(gh issue create --title "Pipeline health alert" --label "$LABEL" --body-file health.md)
+            ISSUE=${url##*/}
+          elif [ "$status" != "same" ]; then
             gh issue comment "$ISSUE" --body-file health.md
           fi
           if [ "$status" = "new" ]; then
             exit 1
           fi
-          # Nothing new and the issue is still open: pass with a warning, so GitHub does not
-          # email a failed run for problems the owner already knows about, or for one that cleared.
-          echo "No new problems since the reports on issue #$ISSUE ($status)." | tee -a "$GITHUB_STEP_SUMMARY"
-          echo "::warning title=Known problems::No new problems since the reports on issue #$ISSUE"
+          # No new pipeline problem: pass with a warning, so GitHub does not email a failed run for
+          # accuracy alerts, for problems the owner already knows about, or for one that cleared.
+          echo "No new pipeline problems ($status). See issue #$ISSUE." | tee -a "$GITHUB_STEP_SUMMARY"
+          echo "::warning title=Known problems or accuracy alerts::No new pipeline problems. See issue #$ISSUE"
 
       - name: Close a resolved alert
         if: ${{ steps.health.outcome == 'success' }}
