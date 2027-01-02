@@ -1,0 +1,3696 @@
+{
+  "schema_version": 2,
+  "generated_at": "2027-01-02T07:44:40+07:00",
+  "as_of": "2027-01-02",
+  "latest_data_date": "2027-01-01",
+  "data_age_days": 0,
+  "status": "ok",
+  "units": {
+    "pm25": "ug/m3",
+    "pm10": "ug/m3",
+    "temp_c": "C",
+    "rh_pct": "%"
+  },
+  "daily": [
+    {
+      "date": "2027-01-02",
+      "label": "today",
+      "horizon_days": 1,
+      "pm25_drivers": {
+        "typical": 32.5,
+        "typical_days": 236,
+        "parts": {
+          "recent": 10.8,
+          "modelled": 0.3,
+          "wind": 0.6,
+          "rain": 5.2,
+          "temperature": -0.8,
+          "fires": -0.2,
+          "calendar": -0.5
+        }
+      },
+      "pm25_model": 47.9,
+      "pm25_bias": 0.41,
+      "pm25": 48.3,
+      "pm25_low": 39.0,
+      "pm25_high": 52.7,
+      "pm25_method": "gradient_boosting",
+      "pm25_p_above_standard": 0.96,
+      "pm25_p_above": [
+        {
+          "threshold": 25.0,
+          "p": 1.0
+        },
+        {
+          "threshold": 37.5,
+          "p": 0.96
+        }
+      ],
+      "pm10_drivers": {
+        "typical": 51.8,
+        "typical_days": 234,
+        "parts": {
+          "recent": 12.9,
+          "modelled": 0.6,
+          "wind": -2.8,
+          "rain": 2.4,
+          "temperature": -1.3,
+          "fires": -0.1,
+          "calendar": -0.4
+        }
+      },
+      "pm10_model": 63.2,
+      "pm10_bias": 0.41,
+      "pm10": 63.6,
+      "pm10_low": 53.3,
+      "pm10_high": 72.4,
+      "pm10_method": "random_forest",
+      "temp_c_model": 29.6,
+      "temp_c_bias": 0.03,
+      "temp_c": 29.7,
+      "temp_c_low": 28.6,
+      "temp_c_high": 30.7,
+      "temp_c_method": "gradient_boosting_change",
+      "rh_pct": 49.8,
+      "rh_pct_low": 44.9,
+      "rh_pct_high": 57.4,
+      "rh_pct_method": "gradient_boosting",
+      "tmd_temp_c": 28.5,
+      "tmd_temp_c_min": 23.6,
+      "tmd_temp_c_max": 33.5,
+      "tmd_rh_pct": 49.6
+    },
+    {
+      "date": "2027-01-03",
+      "label": "tomorrow",
+      "horizon_days": 2,
+      "pm25_drivers": {
+        "typical": 32.3,
+        "typical_days": 236,
+        "parts": {
+          "recent": 9.8,
+          "modelled": -0.1,
+          "wind": -2.2,
+          "rain": 2.5,
+          "temperature": -1.1,
+          "fires": 0.1,
+          "calendar": -0.2
+        }
+      },
+      "pm25_model": 41.1,
+      "pm25_bias": 1.0,
+      "pm25": 42.1,
+      "pm25_low": 31.5,
+      "pm25_high": 52.7,
+      "pm25_method": "random_forest_anchored",
+      "pm25_p_above_standard": 0.62,
+      "pm25_p_above": [
+        {
+          "threshold": 25.0,
+          "p": 1.0
+        },
+        {
+          "threshold": 37.5,
+          "p": 0.62
+        }
+      ],
+      "pm10_drivers": {
+        "typical": 51.8,
+        "typical_days": 234,
+        "parts": {
+          "recent": 8.5,
+          "modelled": -0.1,
+          "wind": -3.3,
+          "rain": 2.1,
+          "temperature": -3.4,
+          "fires": 2.0,
+          "calendar": -2.0
+        }
+      },
+      "pm10_model": 55.5,
+      "pm10_bias": 1.31,
+      "pm10": 56.8,
+      "pm10_low": 43.7,
+      "pm10_high": 69.9,
+      "pm10_method": "gradient_boosting_anchored",
+      "temp_c_model": 28.6,
+      "temp_c_bias": 0.15,
+      "temp_c": 28.8,
+      "temp_c_low": 27.7,
+      "temp_c_high": 29.9,
+      "temp_c_method": "random_forest",
+      "rh_pct": 55.8,
+      "rh_pct_low": 48.1,
+      "rh_pct_high": 66.1,
+      "rh_pct_method": "gradient_boosting_change",
+      "tmd_temp_c": 28.8,
+      "tmd_temp_c_min": 24.4,
+      "tmd_temp_c_max": 33.1,
+      "tmd_rh_pct": 48.6
+    },
+    {
+      "date": "2027-01-04",
+      "label": "day2",
+      "horizon_days": 3,
+      "pm25_drivers": {
+        "typical": 32.4,
+        "typical_days": 236,
+        "parts": {
+          "recent": 8.4,
+          "modelled": 1.0,
+          "wind": -2.2,
+          "rain": 2.3,
+          "temperature": -1.5,
+          "fires": 1.0,
+          "calendar": -0.2
+        }
+      },
+      "pm25_model": 41.2,
+      "pm25_bias": 0.92,
+      "pm25": 42.1,
+      "pm25_low": 31.7,
+      "pm25_high": 52.6,
+      "pm25_method": "gradient_boosting_anchored",
+      "pm25_p_above_standard": 0.54,
+      "pm25_p_above": [
+        {
+          "threshold": 25.0,
+          "p": 0.98
+        },
+        {
+          "threshold": 37.5,
+          "p": 0.54
+        }
+      ],
+      "pm10_drivers": {
+        "typical": 51.8,
+        "typical_days": 234,
+        "parts": {
+          "recent": 7.3,
+          "modelled": 2.1,
+          "wind": -5.7,
+          "rain": 1.5,
+          "temperature": -1.9,
+          "fires": 1.4,
+          "calendar": -2.3
+        }
+      },
+      "pm10_model": 54.3,
+      "pm10_bias": 1.15,
+      "pm10": 55.4,
+      "pm10_low": 44.3,
+      "pm10_high": 66.6,
+      "pm10_method": "gradient_boosting_anchored",
+      "temp_c_model": 28.9,
+      "temp_c_bias": 0.11,
+      "temp_c": 29.0,
+      "temp_c_low": 27.7,
+      "temp_c_high": 30.3,
+      "temp_c_method": "gradient_boosting",
+      "rh_pct": 58.6,
+      "rh_pct_low": 50.3,
+      "rh_pct_high": 66.9,
+      "rh_pct_method": "random_forest"
+    },
+    {
+      "date": "2027-01-05",
+      "label": "day3",
+      "horizon_days": 4,
+      "pm25_drivers": {
+        "typical": 32.5,
+        "typical_days": 236,
+        "parts": {
+          "recent": 8.0,
+          "modelled": 0.4,
+          "wind": -3.5,
+          "rain": 0.8,
+          "temperature": -1.5,
+          "fires": 1.0,
+          "calendar": 0.1
+        }
+      },
+      "pm25": 37.7,
+      "pm25_low": 26.0,
+      "pm25_high": 49.3,
+      "pm25_method": "gradient_boosting_anchored",
+      "pm25_p_above_standard": 0.4,
+      "pm25_p_above": [
+        {
+          "threshold": 25.0,
+          "p": 0.88
+        },
+        {
+          "threshold": 37.5,
+          "p": 0.4
+        }
+      ],
+      "pm10_drivers": {
+        "typical": 51.6,
+        "typical_days": 234,
+        "parts": {
+          "recent": 8.4,
+          "modelled": 1.1,
+          "wind": -6.1,
+          "rain": 1.5,
+          "temperature": -1.9,
+          "fires": 0.1,
+          "calendar": -1.7
+        }
+      },
+      "pm10_model": 52.9,
+      "pm10_bias": 1.5,
+      "pm10": 54.4,
+      "pm10_low": 40.9,
+      "pm10_high": 67.9,
+      "pm10_method": "gradient_boosting_anchored",
+      "temp_c_model": 28.2,
+      "temp_c_bias": 0.22,
+      "temp_c": 28.4,
+      "temp_c_low": 27.1,
+      "temp_c_high": 29.7,
+      "temp_c_method": "random_forest",
+      "rh_pct": 58.3,
+      "rh_pct_low": 48.4,
+      "rh_pct_high": 68.3,
+      "rh_pct_method": "random_forest"
+    },
+    {
+      "date": "2027-01-06",
+      "label": "day4",
+      "horizon_days": 5,
+      "pm25_drivers": {
+        "typical": 32.1,
+        "typical_days": 236,
+        "parts": {
+          "recent": 3.7,
+          "modelled": 0.1,
+          "wind": -1.9,
+          "rain": 0.6,
+          "temperature": -0.6,
+          "fires": 0.3,
+          "calendar": 0.1
+        }
+      },
+      "pm25": 34.5,
+      "pm25_low": 23.1,
+      "pm25_high": 39.4,
+      "pm25_method": "random_forest_blend",
+      "pm25_p_above_standard": 0.3,
+      "pm25_p_above": [
+        {
+          "threshold": 25.0,
+          "p": 0.76
+        },
+        {
+          "threshold": 37.5,
+          "p": 0.3
+        }
+      ],
+      "pm10_drivers": {
+        "typical": 51.2,
+        "typical_days": 234,
+        "parts": {
+          "recent": 3.0,
+          "modelled": 0.7,
+          "wind": -3.3,
+          "rain": 0.6,
+          "temperature": -0.6,
+          "fires": 0.4,
+          "calendar": 0.2
+        }
+      },
+      "pm10": 52.2,
+      "pm10_low": 36.0,
+      "pm10_high": 56.4,
+      "pm10_method": "random_forest_blend",
+      "temp_c_model": 27.8,
+      "temp_c_bias": 0.21,
+      "temp_c": 28.0,
+      "temp_c_low": 26.4,
+      "temp_c_high": 29.7,
+      "temp_c_method": "gradient_boosting",
+      "rh_pct": 57.0,
+      "rh_pct_low": 47.3,
+      "rh_pct_high": 66.6,
+      "rh_pct_method": "gradient_boosting"
+    },
+    {
+      "date": "2027-01-07",
+      "label": "day5",
+      "horizon_days": 6,
+      "pm25_drivers": {
+        "typical": 32.2,
+        "typical_days": 236,
+        "parts": {
+          "recent": 3.6,
+          "modelled": 0.1,
+          "wind": -2.2,
+          "rain": 0.3,
+          "temperature": -0.6,
+          "fires": 0.3,
+          "calendar": 0.1
+        }
+      },
+      "pm25": 33.8,
+      "pm25_low": 22.0,
+      "pm25_high": 36.8,
+      "pm25_method": "random_forest_blend",
+      "pm25_p_above_standard": 0.28,
+      "pm25_p_above": [
+        {
+          "threshold": 25.0,
+          "p": 0.74
+        },
+        {
+          "threshold": 37.5,
+          "p": 0.28
+        }
+      ],
+      "pm10_drivers": {
+        "typical": 51.2,
+        "typical_days": 234,
+        "parts": {
+          "recent": 2.0,
+          "modelled": 1.0,
+          "wind": -4.0,
+          "rain": 0.2,
+          "temperature": -0.3,
+          "fires": 0.7,
+          "calendar": 0.1
+        }
+      },
+      "pm10": 51.0,
+      "pm10_low": 32.7,
+      "pm10_high": 58.3,
+      "pm10_method": "random_forest_blend",
+      "temp_c_model": 27.0,
+      "temp_c_bias": 0.17,
+      "temp_c": 27.2,
+      "temp_c_low": 25.5,
+      "temp_c_high": 28.6,
+      "temp_c_method": "random_forest",
+      "rh_pct": 56.9,
+      "rh_pct_low": 48.6,
+      "rh_pct_high": 65.1,
+      "rh_pct_method": "gradient_boosting"
+    },
+    {
+      "date": "2027-01-08",
+      "label": "day6",
+      "horizon_days": 7,
+      "pm25_drivers": {
+        "typical": 32.2,
+        "typical_days": 236,
+        "parts": {
+          "recent": 3.4,
+          "modelled": 0.1,
+          "wind": -2.0,
+          "rain": 0.6,
+          "temperature": -0.1,
+          "fires": 0.2,
+          "calendar": 0.0
+        }
+      },
+      "pm25": 34.5,
+      "pm25_low": 25.5,
+      "pm25_high": 37.9,
+      "pm25_method": "random_forest_blend",
+      "pm25_p_above_standard": 0.28,
+      "pm25_p_above": [
+        {
+          "threshold": 25.0,
+          "p": 0.78
+        },
+        {
+          "threshold": 37.5,
+          "p": 0.28
+        }
+      ],
+      "pm10_drivers": {
+        "typical": 51.2,
+        "typical_days": 234,
+        "parts": {
+          "recent": 1.8,
+          "modelled": 0.5,
+          "wind": -3.3,
+          "rain": 0.2,
+          "temperature": -0.1,
+          "fires": 0.3,
+          "calendar": 0.1
+        }
+      },
+      "pm10": 50.8,
+      "pm10_low": 35.0,
+      "pm10_high": 61.4,
+      "pm10_method": "random_forest_blend",
+      "temp_c_model": 26.2,
+      "temp_c_bias": 0.09,
+      "temp_c": 26.3,
+      "temp_c_low": 24.5,
+      "temp_c_high": 28.1,
+      "temp_c_method": "gradient_boosting",
+      "rh_pct": 52.5,
+      "rh_pct_low": 43.3,
+      "rh_pct_high": 61.8,
+      "rh_pct_method": "random_forest"
+    }
+  ],
+  "monthly": [
+    {
+      "month": "2027-02",
+      "months_ahead": 1,
+      "pm25": 29.7,
+      "pm25_low": 24.7,
+      "pm25_high": 34.8,
+      "pm25_method": "climatology",
+      "pm10": 44.9,
+      "pm10_low": 36.9,
+      "pm10_high": 53.0,
+      "pm10_method": "climatology",
+      "temp_c": 28.8,
+      "temp_c_low": 27.6,
+      "temp_c_high": 30.1,
+      "temp_c_method": "anomaly",
+      "rh_pct": 69.5,
+      "rh_pct_low": 63.8,
+      "rh_pct_high": 75.2,
+      "rh_pct_method": "anomaly"
+    },
+    {
+      "month": "2027-03",
+      "months_ahead": 2,
+      "pm25": 24.8,
+      "pm25_low": 19.6,
+      "pm25_high": 30.0,
+      "pm25_method": "climatology",
+      "pm10": 38.1,
+      "pm10_low": 29.8,
+      "pm10_high": 46.5,
+      "pm10_method": "climatology",
+      "temp_c": 29.8,
+      "temp_c_low": 28.6,
+      "temp_c_high": 31.1,
+      "temp_c_method": "anomaly",
+      "rh_pct": 69.9,
+      "rh_pct_low": 64.2,
+      "rh_pct_high": 75.7,
+      "rh_pct_method": "climatology"
+    },
+    {
+      "month": "2027-04",
+      "months_ahead": 3,
+      "pm25": 25.8,
+      "pm25_low": 21.4,
+      "pm25_high": 30.3,
+      "pm25_method": "climatology",
+      "pm10": 39.4,
+      "pm10_low": 30.8,
+      "pm10_high": 48.0,
+      "pm10_method": "climatology",
+      "temp_c": 30.7,
+      "temp_c_low": 29.4,
+      "temp_c_high": 32.0,
+      "temp_c_method": "climatology",
+      "rh_pct": 69.9,
+      "rh_pct_low": 64.1,
+      "rh_pct_high": 75.7,
+      "rh_pct_method": "climatology"
+    }
+  ],
+  "gistda": {
+    "source": "GISTDA satellite estimate",
+    "observed_at": "2027-01-02T07:00+07:00",
+    "pm25_hourly": 56.2,
+    "pm25_24h_mean": 67.9
+  },
+  "station_forecasts": [
+    {
+      "location_id": 701,
+      "today": {
+        "pm25": 54.3,
+        "low": 47.4,
+        "high": 61.2,
+        "method": "gradient_boosting_change",
+        "p_above_standard": 1.0,
+        "p_above": [
+          {
+            "threshold": 25.0,
+            "p": 1.0
+          },
+          {
+            "threshold": 37.5,
+            "p": 1.0
+          }
+        ]
+      },
+      "tomorrow": {
+        "pm25": 39.2,
+        "low": 28.9,
+        "high": 49.5,
+        "method": "gradient_boosting_change",
+        "p_above_standard": 0.46,
+        "p_above": [
+          {
+            "threshold": 25.0,
+            "p": 0.94
+          },
+          {
+            "threshold": 37.5,
+            "p": 0.46
+          }
+        ]
+      },
+      "day2": {
+        "pm25": 40.2,
+        "low": 28.8,
+        "high": 51.6,
+        "method": "gradient_boosting",
+        "p_above_standard": 0.48,
+        "p_above": [
+          {
+            "threshold": 25.0,
+            "p": 0.94
+          },
+          {
+            "threshold": 37.5,
+            "p": 0.48
+          }
+        ]
+      },
+      "day3": {
+        "pm25": 33.5,
+        "low": 22.6,
+        "high": 44.4,
+        "method": "gradient_boosting_change",
+        "p_above_standard": 0.26,
+        "p_above": [
+          {
+            "threshold": 25.0,
+            "p": 0.74
+          },
+          {
+            "threshold": 37.5,
+            "p": 0.26
+          }
+        ]
+      },
+      "day4": {
+        "pm25": 35.2,
+        "low": 20.4,
+        "high": 50.1,
+        "method": "gradient_boosting",
+        "p_above_standard": 0.28,
+        "p_above": [
+          {
+            "threshold": 25.0,
+            "p": 0.72
+          },
+          {
+            "threshold": 37.5,
+            "p": 0.28
+          }
+        ]
+      },
+      "day5": {
+        "pm25": 29.0,
+        "low": 20.5,
+        "high": 37.6,
+        "method": "gradient_boosting",
+        "p_above_standard": 0.12,
+        "p_above": [
+          {
+            "threshold": 25.0,
+            "p": 0.6
+          },
+          {
+            "threshold": 37.5,
+            "p": 0.12
+          }
+        ]
+      },
+      "day6": {
+        "pm25": 34.1,
+        "low": 20.1,
+        "high": 48.0,
+        "method": "gradient_boosting",
+        "p_above_standard": 0.22,
+        "p_above": [
+          {
+            "threshold": 25.0,
+            "p": 0.7
+          },
+          {
+            "threshold": 37.5,
+            "p": 0.22
+          }
+        ]
+      }
+    },
+    {
+      "location_id": 2375,
+      "today": {
+        "pm25": 39.9,
+        "low": 33.0,
+        "high": 46.8,
+        "method": "gradient_boosting_change",
+        "p_above_standard": 0.58,
+        "p_above": [
+          {
+            "threshold": 25.0,
+            "p": 0.98
+          },
+          {
+            "threshold": 37.5,
+            "p": 0.58
+          }
+        ]
+      },
+      "tomorrow": {
+        "pm25": 29.3,
+        "low": 19.0,
+        "high": 39.6,
+        "method": "gradient_boosting_change",
+        "p_above_standard": 0.16,
+        "p_above": [
+          {
+            "threshold": 25.0,
+            "p": 0.58
+          },
+          {
+            "threshold": 37.5,
+            "p": 0.16
+          }
+        ]
+      },
+      "day2": {
+        "pm25": 30.6,
+        "low": 19.1,
+        "high": 42.0,
+        "method": "gradient_boosting",
+        "p_above_standard": 0.16,
+        "p_above": [
+          {
+            "threshold": 25.0,
+            "p": 0.6
+          },
+          {
+            "threshold": 37.5,
+            "p": 0.16
+          }
+        ]
+      },
+      "day3": {
+        "pm25": 27.0,
+        "low": 19.0,
+        "high": 34.9,
+        "method": "gradient_boosting_change",
+        "p_above_standard": 0.08,
+        "p_above": [
+          {
+            "threshold": 25.0,
+            "p": 0.56
+          },
+          {
+            "threshold": 37.5,
+            "p": 0.08
+          }
+        ]
+      },
+      "day4": {
+        "pm25": 27.9,
+        "low": 18.6,
+        "high": 37.2,
+        "method": "gradient_boosting",
+        "p_above_standard": 0.1,
+        "p_above": [
+          {
+            "threshold": 25.0,
+            "p": 0.58
+          },
+          {
+            "threshold": 37.5,
+            "p": 0.1
+          }
+        ]
+      },
+      "day5": {
+        "pm25": 22.1,
+        "low": 15.6,
+        "high": 28.7,
+        "method": "gradient_boosting",
+        "p_above_standard": 0.04,
+        "p_above": [
+          {
+            "threshold": 25.0,
+            "p": 0.24
+          },
+          {
+            "threshold": 37.5,
+            "p": 0.04
+          }
+        ]
+      },
+      "day6": {
+        "pm25": 24.9,
+        "low": 14.8,
+        "high": 35.0,
+        "method": "gradient_boosting",
+        "p_above_standard": 0.06,
+        "p_above": [
+          {
+            "threshold": 25.0,
+            "p": 0.36
+          },
+          {
+            "threshold": 37.5,
+            "p": 0.06
+          }
+        ]
+      }
+    },
+    {
+      "location_id": 906,
+      "today": {
+        "pm25": 52.3,
+        "low": 45.4,
+        "high": 59.2,
+        "method": "gradient_boosting_change",
+        "p_above_standard": 0.98,
+        "p_above": [
+          {
+            "threshold": 25.0,
+            "p": 1.0
+          },
+          {
+            "threshold": 37.5,
+            "p": 0.98
+          }
+        ]
+      },
+      "tomorrow": {
+        "pm25": 36.9,
+        "low": 26.7,
+        "high": 47.2,
+        "method": "gradient_boosting_change",
+        "p_above_standard": 0.38,
+        "p_above": [
+          {
+            "threshold": 25.0,
+            "p": 0.88
+          },
+          {
+            "threshold": 37.5,
+            "p": 0.38
+          }
+        ]
+      },
+      "day2": {
+        "pm25": 34.3,
+        "low": 22.9,
+        "high": 45.7,
+        "method": "gradient_boosting",
+        "p_above_standard": 0.24,
+        "p_above": [
+          {
+            "threshold": 25.0,
+            "p": 0.76
+          },
+          {
+            "threshold": 37.5,
+            "p": 0.24
+          }
+        ]
+      },
+      "day3": {
+        "pm25": 32.9,
+        "low": 22.0,
+        "high": 43.8,
+        "method": "gradient_boosting_change",
+        "p_above_standard": 0.24,
+        "p_above": [
+          {
+            "threshold": 25.0,
+            "p": 0.72
+          },
+          {
+            "threshold": 37.5,
+            "p": 0.24
+          }
+        ]
+      },
+      "day4": {
+        "pm25": 29.6,
+        "low": 14.8,
+        "high": 44.4,
+        "method": "gradient_boosting",
+        "p_above_standard": 0.16,
+        "p_above": [
+          {
+            "threshold": 25.0,
+            "p": 0.5
+          },
+          {
+            "threshold": 37.5,
+            "p": 0.16
+          }
+        ]
+      },
+      "day5": {
+        "pm25": 23.2,
+        "low": 14.6,
+        "high": 31.8,
+        "method": "gradient_boosting",
+        "p_above_standard": 0.06,
+        "p_above": [
+          {
+            "threshold": 25.0,
+            "p": 0.28
+          },
+          {
+            "threshold": 37.5,
+            "p": 0.06
+          }
+        ]
+      },
+      "day6": {
+        "pm25": 27.8,
+        "low": 17.7,
+        "high": 37.9,
+        "method": "gradient_boosting",
+        "p_above_standard": 0.1,
+        "p_above": [
+          {
+            "threshold": 25.0,
+            "p": 0.52
+          },
+          {
+            "threshold": 37.5,
+            "p": 0.1
+          }
+        ]
+      }
+    },
+    {
+      "location_id": 2167,
+      "today": {
+        "pm25": 61.7,
+        "low": 54.8,
+        "high": 68.6,
+        "method": "gradient_boosting_change",
+        "p_above_standard": 1.0,
+        "p_above": [
+          {
+            "threshold": 25.0,
+            "p": 1.0
+          },
+          {
+            "threshold": 37.5,
+            "p": 1.0
+          }
+        ]
+      },
+      "tomorrow": {
+        "pm25": 44.0,
+        "low": 33.7,
+        "high": 54.3,
+        "method": "gradient_boosting_change",
+        "p_above_standard": 0.68,
+        "p_above": [
+          {
+            "threshold": 25.0,
+            "p": 0.98
+          },
+          {
+            "threshold": 37.5,
+            "p": 0.68
+          }
+        ]
+      },
+      "day2": {
+        "pm25": 42.2,
+        "low": 30.8,
+        "high": 53.7,
+        "method": "gradient_boosting",
+        "p_above_standard": 0.56,
+        "p_above": [
+          {
+            "threshold": 25.0,
+            "p": 0.96
+          },
+          {
+            "threshold": 37.5,
+            "p": 0.56
+          }
+        ]
+      },
+      "day3": {
+        "pm25": 36.9,
+        "low": 26.0,
+        "high": 47.8,
+        "method": "gradient_boosting_change",
+        "p_above_standard": 0.38,
+        "p_above": [
+          {
+            "threshold": 25.0,
+            "p": 0.86
+          },
+          {
+            "threshold": 37.5,
+            "p": 0.38
+          }
+        ]
+      },
+      "day4": {
+        "pm25": 37.7,
+        "low": 22.8,
+        "high": 52.5,
+        "method": "gradient_boosting",
+        "p_above_standard": 0.36,
+        "p_above": [
+          {
+            "threshold": 25.0,
+            "p": 0.8
+          },
+          {
+            "threshold": 37.5,
+            "p": 0.36
+          }
+        ]
+      },
+      "day5": {
+        "pm25": 33.9,
+        "low": 21.8,
+        "high": 46.0,
+        "method": "gradient_boosting",
+        "p_above_standard": 0.24,
+        "p_above": [
+          {
+            "threshold": 25.0,
+            "p": 0.7
+          },
+          {
+            "threshold": 37.5,
+            "p": 0.24
+          }
+        ]
+      },
+      "day6": {
+        "pm25": 39.2,
+        "low": 25.2,
+        "high": 53.1,
+        "method": "gradient_boosting",
+        "p_above_standard": 0.38,
+        "p_above": [
+          {
+            "threshold": 25.0,
+            "p": 0.88
+          },
+          {
+            "threshold": 37.5,
+            "p": 0.38
+          }
+        ]
+      }
+    },
+    {
+      "location_id": 5545,
+      "today": {
+        "pm25": 53.8,
+        "low": 46.9,
+        "high": 60.7,
+        "method": "gradient_boosting_change",
+        "p_above_standard": 1.0,
+        "p_above": [
+          {
+            "threshold": 25.0,
+            "p": 1.0
+          },
+          {
+            "threshold": 37.5,
+            "p": 1.0
+          }
+        ]
+      },
+      "tomorrow": {
+        "pm25": 39.6,
+        "low": 29.4,
+        "high": 49.9,
+        "method": "gradient_boosting_change",
+        "p_above_standard": 0.5,
+        "p_above": [
+          {
+            "threshold": 25.0,
+            "p": 0.94
+          },
+          {
+            "threshold": 37.5,
+            "p": 0.5
+          }
+        ]
+      },
+      "day2": {
+        "pm25": 38.9,
+        "low": 27.5,
+        "high": 50.4,
+        "method": "gradient_boosting",
+        "p_above_standard": 0.42,
+        "p_above": [
+          {
+            "threshold": 25.0,
+            "p": 0.92
+          },
+          {
+            "threshold": 37.5,
+            "p": 0.42
+          }
+        ]
+      },
+      "day3": {
+        "pm25": 34.2,
+        "low": 23.3,
+        "high": 45.1,
+        "method": "gradient_boosting_change",
+        "p_above_standard": 0.3,
+        "p_above": [
+          {
+            "threshold": 25.0,
+            "p": 0.76
+          },
+          {
+            "threshold": 37.5,
+            "p": 0.3
+          }
+        ]
+      },
+      "day4": {
+        "pm25": 34.5,
+        "low": 19.6,
+        "high": 49.3,
+        "method": "gradient_boosting",
+        "p_above_standard": 0.26,
+        "p_above": [
+          {
+            "threshold": 25.0,
+            "p": 0.7
+          },
+          {
+            "threshold": 37.5,
+            "p": 0.26
+          }
+        ]
+      },
+      "day5": {
+        "pm25": 27.9,
+        "low": 19.3,
+        "high": 36.5,
+        "method": "gradient_boosting",
+        "p_above_standard": 0.1,
+        "p_above": [
+          {
+            "threshold": 25.0,
+            "p": 0.54
+          },
+          {
+            "threshold": 37.5,
+            "p": 0.1
+          }
+        ]
+      },
+      "day6": {
+        "pm25": 33.3,
+        "low": 19.3,
+        "high": 47.2,
+        "method": "gradient_boosting",
+        "p_above_standard": 0.22,
+        "p_above": [
+          {
+            "threshold": 25.0,
+            "p": 0.66
+          },
+          {
+            "threshold": 37.5,
+            "p": 0.22
+          }
+        ]
+      }
+    },
+    {
+      "location_id": 225612,
+      "today": {
+        "pm25": 48.0,
+        "low": 41.1,
+        "high": 54.9,
+        "method": "gradient_boosting_change",
+        "p_above_standard": 0.96,
+        "p_above": [
+          {
+            "threshold": 25.0,
+            "p": 1.0
+          },
+          {
+            "threshold": 37.5,
+            "p": 0.96
+          }
+        ]
+      },
+      "tomorrow": {
+        "pm25": 35.2,
+        "low": 24.9,
+        "high": 45.5,
+        "method": "gradient_boosting_change",
+        "p_above_standard": 0.32,
+        "p_above": [
+          {
+            "threshold": 25.0,
+            "p": 0.82
+          },
+          {
+            "threshold": 37.5,
+            "p": 0.32
+          }
+        ]
+      },
+      "day2": {
+        "pm25": 32.6,
+        "low": 21.1,
+        "high": 44.0,
+        "method": "gradient_boosting",
+        "p_above_standard": 0.2,
+        "p_above": [
+          {
+            "threshold": 25.0,
+            "p": 0.68
+          },
+          {
+            "threshold": 37.5,
+            "p": 0.2
+          }
+        ]
+      },
+      "day3": {
+        "pm25": 32.6,
+        "low": 21.7,
+        "high": 43.5,
+        "method": "gradient_boosting_change",
+        "p_above_standard": 0.24,
+        "p_above": [
+          {
+            "threshold": 25.0,
+            "p": 0.72
+          },
+          {
+            "threshold": 37.5,
+            "p": 0.24
+          }
+        ]
+      },
+      "day4": {
+        "pm25": 30.4,
+        "low": 15.6,
+        "high": 45.2,
+        "method": "gradient_boosting",
+        "p_above_standard": 0.16,
+        "p_above": [
+          {
+            "threshold": 25.0,
+            "p": 0.54
+          },
+          {
+            "threshold": 37.5,
+            "p": 0.16
+          }
+        ]
+      },
+      "day5": {
+        "pm25": 23.4,
+        "low": 14.8,
+        "high": 32.0,
+        "method": "gradient_boosting",
+        "p_above_standard": 0.06,
+        "p_above": [
+          {
+            "threshold": 25.0,
+            "p": 0.3
+          },
+          {
+            "threshold": 37.5,
+            "p": 0.06
+          }
+        ]
+      },
+      "day6": {
+        "pm25": 27.5,
+        "low": 17.4,
+        "high": 37.7,
+        "method": "gradient_boosting",
+        "p_above_standard": 0.1,
+        "p_above": [
+          {
+            "threshold": 25.0,
+            "p": 0.5
+          },
+          {
+            "threshold": 37.5,
+            "p": 0.1
+          }
+        ]
+      }
+    },
+    {
+      "location_id": 225629,
+      "today": {
+        "pm25": 48.3,
+        "low": 41.4,
+        "high": 55.2,
+        "method": "gradient_boosting_change",
+        "p_above_standard": 0.96,
+        "p_above": [
+          {
+            "threshold": 25.0,
+            "p": 1.0
+          },
+          {
+            "threshold": 37.5,
+            "p": 0.96
+          }
+        ],
+        "pm10": {
+          "pm10": 70.9,
+          "low": 61.0,
+          "high": 80.8,
+          "method": "gradient_boosting_change",
+          "p_above_standard": null,
+          "p_above": [
+            {
+              "threshold": 80.0,
+              "p": 0.1
+            }
+          ]
+        }
+      },
+      "tomorrow": {
+        "pm25": 35.6,
+        "low": 25.3,
+        "high": 45.8,
+        "method": "gradient_boosting_change",
+        "p_above_standard": 0.32,
+        "p_above": [
+          {
+            "threshold": 25.0,
+            "p": 0.82
+          },
+          {
+            "threshold": 37.5,
+            "p": 0.32
+          }
+        ],
+        "pm10": {
+          "pm10": 54.8,
+          "low": 40.1,
+          "high": 69.5,
+          "method": "gradient_boosting",
+          "p_above_standard": null,
+          "p_above": [
+            {
+              "threshold": 80.0,
+              "p": 0.02
+            }
+          ]
+        }
+      },
+      "day2": {
+        "pm25": 32.8,
+        "low": 21.3,
+        "high": 44.2,
+        "method": "gradient_boosting",
+        "p_above_standard": 0.2,
+        "p_above": [
+          {
+            "threshold": 25.0,
+            "p": 0.7
+          },
+          {
+            "threshold": 37.5,
+            "p": 0.2
+          }
+        ],
+        "pm10": {
+          "pm10": 53.8,
+          "low": 37.1,
+          "high": 70.5,
+          "method": "gradient_boosting",
+          "p_above_standard": null,
+          "p_above": [
+            {
+              "threshold": 80.0,
+              "p": 0.02
+            }
+          ]
+        }
+      },
+      "day3": {
+        "pm25": 32.8,
+        "low": 21.9,
+        "high": 43.7,
+        "method": "gradient_boosting_change",
+        "p_above_standard": 0.24,
+        "p_above": [
+          {
+            "threshold": 25.0,
+            "p": 0.72
+          },
+          {
+            "threshold": 37.5,
+            "p": 0.24
+          }
+        ],
+        "pm10": {
+          "pm10": 57.2,
+          "low": 41.9,
+          "high": 72.5,
+          "method": "gradient_boosting_change",
+          "p_above_standard": null,
+          "p_above": [
+            {
+              "threshold": 80.0,
+              "p": 0.04
+            }
+          ]
+        }
+      },
+      "day4": {
+        "pm25": 31.1,
+        "low": 16.3,
+        "high": 46.0,
+        "method": "gradient_boosting",
+        "p_above_standard": 0.18,
+        "p_above": [
+          {
+            "threshold": 25.0,
+            "p": 0.56
+          },
+          {
+            "threshold": 37.5,
+            "p": 0.18
+          }
+        ],
+        "pm10": {
+          "pm10": 52.9,
+          "low": 35.7,
+          "high": 70.2,
+          "method": "gradient_boosting",
+          "p_above_standard": null,
+          "p_above": [
+            {
+              "threshold": 80.0,
+              "p": 0.02
+            }
+          ]
+        }
+      },
+      "day5": {
+        "pm25": 24.2,
+        "low": 15.6,
+        "high": 32.7,
+        "method": "gradient_boosting",
+        "p_above_standard": 0.06,
+        "p_above": [
+          {
+            "threshold": 25.0,
+            "p": 0.32
+          },
+          {
+            "threshold": 37.5,
+            "p": 0.06
+          }
+        ],
+        "pm10": {
+          "pm10": 52.4,
+          "low": 33.7,
+          "high": 71.1,
+          "method": "gradient_boosting",
+          "p_above_standard": null,
+          "p_above": [
+            {
+              "threshold": 80.0,
+              "p": 0.02
+            }
+          ]
+        }
+      },
+      "day6": {
+        "pm25": 28.2,
+        "low": 18.0,
+        "high": 38.3,
+        "method": "gradient_boosting",
+        "p_above_standard": 0.1,
+        "p_above": [
+          {
+            "threshold": 25.0,
+            "p": 0.54
+          },
+          {
+            "threshold": 37.5,
+            "p": 0.1
+          }
+        ],
+        "pm10": {
+          "pm10": 55.5,
+          "low": 38.2,
+          "high": 72.8,
+          "method": "gradient_boosting",
+          "p_above_standard": null,
+          "p_above": [
+            {
+              "threshold": 80.0,
+              "p": 0.04
+            }
+          ]
+        }
+      }
+    },
+    {
+      "location_id": 225637,
+      "today": {
+        "pm25": 52.3,
+        "low": 45.4,
+        "high": 59.2,
+        "method": "gradient_boosting_change",
+        "p_above_standard": 0.98,
+        "p_above": [
+          {
+            "threshold": 25.0,
+            "p": 1.0
+          },
+          {
+            "threshold": 37.5,
+            "p": 0.98
+          }
+        ],
+        "pm10": {
+          "pm10": 75.0,
+          "low": 65.1,
+          "high": 84.9,
+          "method": "gradient_boosting_change",
+          "p_above_standard": null,
+          "p_above": [
+            {
+              "threshold": 80.0,
+              "p": 0.2
+            }
+          ]
+        }
+      },
+      "tomorrow": {
+        "pm25": 37.1,
+        "low": 26.8,
+        "high": 47.4,
+        "method": "gradient_boosting_change",
+        "p_above_standard": 0.38,
+        "p_above": [
+          {
+            "threshold": 25.0,
+            "p": 0.88
+          },
+          {
+            "threshold": 37.5,
+            "p": 0.38
+          }
+        ],
+        "pm10": {
+          "pm10": 49.7,
+          "low": 35.0,
+          "high": 64.4,
+          "method": "gradient_boosting",
+          "p_above_standard": null,
+          "p_above": [
+            {
+              "threshold": 80.0,
+              "p": 0.0
+            }
+          ]
+        }
+      },
+      "day2": {
+        "pm25": 32.9,
+        "low": 21.5,
+        "high": 44.4,
+        "method": "gradient_boosting",
+        "p_above_standard": 0.2,
+        "p_above": [
+          {
+            "threshold": 25.0,
+            "p": 0.7
+          },
+          {
+            "threshold": 37.5,
+            "p": 0.2
+          }
+        ],
+        "pm10": {
+          "pm10": 45.9,
+          "low": 33.5,
+          "high": 58.3,
+          "method": "gradient_boosting",
+          "p_above_standard": null,
+          "p_above": [
+            {
+              "threshold": 80.0,
+              "p": 0.0
+            }
+          ]
+        }
+      },
+      "day3": {
+        "pm25": 32.3,
+        "low": 21.4,
+        "high": 43.2,
+        "method": "gradient_boosting_change",
+        "p_above_standard": 0.24,
+        "p_above": [
+          {
+            "threshold": 25.0,
+            "p": 0.7
+          },
+          {
+            "threshold": 37.5,
+            "p": 0.24
+          }
+        ],
+        "pm10": {
+          "pm10": 61.6,
+          "low": 46.2,
+          "high": 76.9,
+          "method": "gradient_boosting_change",
+          "p_above_standard": null,
+          "p_above": [
+            {
+              "threshold": 80.0,
+              "p": 0.06
+            }
+          ]
+        }
+      },
+      "day4": {
+        "pm25": 29.5,
+        "low": 14.7,
+        "high": 44.4,
+        "method": "gradient_boosting",
+        "p_above_standard": 0.16,
+        "p_above": [
+          {
+            "threshold": 25.0,
+            "p": 0.5
+          },
+          {
+            "threshold": 37.5,
+            "p": 0.16
+          }
+        ],
+        "pm10": {
+          "pm10": 47.5,
+          "low": 33.4,
+          "high": 61.5,
+          "method": "gradient_boosting",
+          "p_above_standard": null,
+          "p_above": [
+            {
+              "threshold": 80.0,
+              "p": 0.02
+            }
+          ]
+        }
+      },
+      "day5": {
+        "pm25": 23.3,
+        "low": 14.7,
+        "high": 31.8,
+        "method": "gradient_boosting",
+        "p_above_standard": 0.06,
+        "p_above": [
+          {
+            "threshold": 25.0,
+            "p": 0.28
+          },
+          {
+            "threshold": 37.5,
+            "p": 0.06
+          }
+        ],
+        "pm10": {
+          "pm10": 46.9,
+          "low": 32.8,
+          "high": 61.0,
+          "method": "gradient_boosting",
+          "p_above_standard": null,
+          "p_above": [
+            {
+              "threshold": 80.0,
+              "p": 0.0
+            }
+          ]
+        }
+      },
+      "day6": {
+        "pm25": 27.2,
+        "low": 17.1,
+        "high": 37.4,
+        "method": "gradient_boosting",
+        "p_above_standard": 0.1,
+        "p_above": [
+          {
+            "threshold": 25.0,
+            "p": 0.48
+          },
+          {
+            "threshold": 37.5,
+            "p": 0.1
+          }
+        ],
+        "pm10": {
+          "pm10": 47.2,
+          "low": 34.0,
+          "high": 60.3,
+          "method": "gradient_boosting",
+          "p_above_standard": null,
+          "p_above": [
+            {
+              "threshold": 80.0,
+              "p": 0.02
+            }
+          ]
+        }
+      }
+    },
+    {
+      "location_id": 225650,
+      "today": {
+        "pm25": 40.2,
+        "low": 33.3,
+        "high": 47.1,
+        "method": "gradient_boosting_change",
+        "p_above_standard": 0.6,
+        "p_above": [
+          {
+            "threshold": 25.0,
+            "p": 0.98
+          },
+          {
+            "threshold": 37.5,
+            "p": 0.6
+          }
+        ],
+        "pm10": {
+          "pm10": 60.6,
+          "low": 50.7,
+          "high": 70.5,
+          "method": "gradient_boosting_change",
+          "p_above_standard": null,
+          "p_above": [
+            {
+              "threshold": 80.0,
+              "p": 0.02
+            }
+          ]
+        }
+      },
+      "tomorrow": {
+        "pm25": 30.0,
+        "low": 19.7,
+        "high": 40.3,
+        "method": "gradient_boosting_change",
+        "p_above_standard": 0.18,
+        "p_above": [
+          {
+            "threshold": 25.0,
+            "p": 0.62
+          },
+          {
+            "threshold": 37.5,
+            "p": 0.18
+          }
+        ],
+        "pm10": {
+          "pm10": 45.0,
+          "low": 32.9,
+          "high": 57.0,
+          "method": "gradient_boosting",
+          "p_above_standard": null,
+          "p_above": [
+            {
+              "threshold": 80.0,
+              "p": 0.0
+            }
+          ]
+        }
+      },
+      "day2": {
+        "pm25": 30.4,
+        "low": 18.9,
+        "high": 41.8,
+        "method": "gradient_boosting",
+        "p_above_standard": 0.14,
+        "p_above": [
+          {
+            "threshold": 25.0,
+            "p": 0.58
+          },
+          {
+            "threshold": 37.5,
+            "p": 0.14
+          }
+        ],
+        "pm10": {
+          "pm10": 40.9,
+          "low": 28.5,
+          "high": 53.4,
+          "method": "gradient_boosting",
+          "p_above_standard": null,
+          "p_above": [
+            {
+              "threshold": 80.0,
+              "p": 0.0
+            }
+          ]
+        }
+      },
+      "day3": {
+        "pm25": 26.9,
+        "low": 19.0,
+        "high": 34.9,
+        "method": "gradient_boosting_change",
+        "p_above_standard": 0.08,
+        "p_above": [
+          {
+            "threshold": 25.0,
+            "p": 0.56
+          },
+          {
+            "threshold": 37.5,
+            "p": 0.08
+          }
+        ],
+        "pm10": {
+          "pm10": 48.8,
+          "low": 33.5,
+          "high": 64.1,
+          "method": "gradient_boosting_change",
+          "p_above_standard": null,
+          "p_above": [
+            {
+              "threshold": 80.0,
+              "p": 0.0
+            }
+          ]
+        }
+      },
+      "day4": {
+        "pm25": 27.8,
+        "low": 18.4,
+        "high": 37.1,
+        "method": "gradient_boosting",
+        "p_above_standard": 0.1,
+        "p_above": [
+          {
+            "threshold": 25.0,
+            "p": 0.58
+          },
+          {
+            "threshold": 37.5,
+            "p": 0.1
+          }
+        ],
+        "pm10": {
+          "pm10": 39.8,
+          "low": 25.8,
+          "high": 53.8,
+          "method": "gradient_boosting",
+          "p_above_standard": null,
+          "p_above": [
+            {
+              "threshold": 80.0,
+              "p": 0.0
+            }
+          ]
+        }
+      },
+      "day5": {
+        "pm25": 21.8,
+        "low": 15.2,
+        "high": 28.4,
+        "method": "gradient_boosting",
+        "p_above_standard": 0.04,
+        "p_above": [
+          {
+            "threshold": 25.0,
+            "p": 0.24
+          },
+          {
+            "threshold": 37.5,
+            "p": 0.04
+          }
+        ],
+        "pm10": {
+          "pm10": 40.3,
+          "low": 26.2,
+          "high": 54.3,
+          "method": "gradient_boosting",
+          "p_above_standard": null,
+          "p_above": [
+            {
+              "threshold": 80.0,
+              "p": 0.0
+            }
+          ]
+        }
+      },
+      "day6": {
+        "pm25": 24.4,
+        "low": 14.3,
+        "high": 34.6,
+        "method": "gradient_boosting",
+        "p_above_standard": 0.06,
+        "p_above": [
+          {
+            "threshold": 25.0,
+            "p": 0.34
+          },
+          {
+            "threshold": 37.5,
+            "p": 0.06
+          }
+        ],
+        "pm10": {
+          "pm10": 40.8,
+          "low": 27.7,
+          "high": 54.0,
+          "method": "gradient_boosting",
+          "p_above_standard": null,
+          "p_above": [
+            {
+              "threshold": 80.0,
+              "p": 0.0
+            }
+          ]
+        }
+      }
+    },
+    {
+      "location_id": 225653,
+      "today": {
+        "pm25": 51.5,
+        "low": 44.6,
+        "high": 58.4,
+        "method": "gradient_boosting_change",
+        "p_above_standard": 0.98,
+        "p_above": [
+          {
+            "threshold": 25.0,
+            "p": 1.0
+          },
+          {
+            "threshold": 37.5,
+            "p": 0.98
+          }
+        ]
+      },
+      "tomorrow": {
+        "pm25": 40.1,
+        "low": 29.8,
+        "high": 50.4,
+        "method": "gradient_boosting_change",
+        "p_above_standard": 0.52,
+        "p_above": [
+          {
+            "threshold": 25.0,
+            "p": 0.94
+          },
+          {
+            "threshold": 37.5,
+            "p": 0.52
+          }
+        ]
+      },
+      "day2": {
+        "pm25": 36.5,
+        "low": 25.0,
+        "high": 47.9,
+        "method": "gradient_boosting",
+        "p_above_standard": 0.32,
+        "p_above": [
+          {
+            "threshold": 25.0,
+            "p": 0.84
+          },
+          {
+            "threshold": 37.5,
+            "p": 0.32
+          }
+        ]
+      },
+      "day3": {
+        "pm25": 35.7,
+        "low": 24.8,
+        "high": 46.6,
+        "method": "gradient_boosting_change",
+        "p_above_standard": 0.34,
+        "p_above": [
+          {
+            "threshold": 25.0,
+            "p": 0.82
+          },
+          {
+            "threshold": 37.5,
+            "p": 0.34
+          }
+        ]
+      },
+      "day4": {
+        "pm25": 33.3,
+        "low": 18.4,
+        "high": 48.1,
+        "method": "gradient_boosting",
+        "p_above_standard": 0.24,
+        "p_above": [
+          {
+            "threshold": 25.0,
+            "p": 0.66
+          },
+          {
+            "threshold": 37.5,
+            "p": 0.24
+          }
+        ]
+      },
+      "day5": {
+        "pm25": 26.2,
+        "low": 17.6,
+        "high": 34.8,
+        "method": "gradient_boosting",
+        "p_above_standard": 0.08,
+        "p_above": [
+          {
+            "threshold": 25.0,
+            "p": 0.42
+          },
+          {
+            "threshold": 37.5,
+            "p": 0.08
+          }
+        ]
+      },
+      "day6": {
+        "pm25": 30.5,
+        "low": 16.6,
+        "high": 44.5,
+        "method": "gradient_boosting",
+        "p_above_standard": 0.16,
+        "p_above": [
+          {
+            "threshold": 25.0,
+            "p": 0.54
+          },
+          {
+            "threshold": 37.5,
+            "p": 0.16
+          }
+        ]
+      }
+    },
+    {
+      "location_id": 225568,
+      "today": {
+        "pm25": 59.8,
+        "low": 52.9,
+        "high": 66.7,
+        "method": "gradient_boosting_change",
+        "p_above_standard": 1.0,
+        "p_above": [
+          {
+            "threshold": 25.0,
+            "p": 1.0
+          },
+          {
+            "threshold": 37.5,
+            "p": 1.0
+          }
+        ]
+      },
+      "tomorrow": {
+        "pm25": 44.4,
+        "low": 34.1,
+        "high": 54.6,
+        "method": "gradient_boosting_change",
+        "p_above_standard": 0.7,
+        "p_above": [
+          {
+            "threshold": 25.0,
+            "p": 1.0
+          },
+          {
+            "threshold": 37.5,
+            "p": 0.7
+          }
+        ]
+      },
+      "day2": {
+        "pm25": 40.8,
+        "low": 29.4,
+        "high": 52.3,
+        "method": "gradient_boosting",
+        "p_above_standard": 0.5,
+        "p_above": [
+          {
+            "threshold": 25.0,
+            "p": 0.94
+          },
+          {
+            "threshold": 37.5,
+            "p": 0.5
+          }
+        ]
+      },
+      "day3": {
+        "pm25": 35.1,
+        "low": 24.2,
+        "high": 46.0,
+        "method": "gradient_boosting_change",
+        "p_above_standard": 0.32,
+        "p_above": [
+          {
+            "threshold": 25.0,
+            "p": 0.8
+          },
+          {
+            "threshold": 37.5,
+            "p": 0.32
+          }
+        ]
+      },
+      "day4": {
+        "pm25": 35.2,
+        "low": 20.3,
+        "high": 50.0,
+        "method": "gradient_boosting",
+        "p_above_standard": 0.28,
+        "p_above": [
+          {
+            "threshold": 25.0,
+            "p": 0.72
+          },
+          {
+            "threshold": 37.5,
+            "p": 0.28
+          }
+        ]
+      },
+      "day5": {
+        "pm25": 29.5,
+        "low": 17.4,
+        "high": 41.6,
+        "method": "gradient_boosting",
+        "p_above_standard": 0.14,
+        "p_above": [
+          {
+            "threshold": 25.0,
+            "p": 0.5
+          },
+          {
+            "threshold": 37.5,
+            "p": 0.14
+          }
+        ]
+      },
+      "day6": {
+        "pm25": 34.2,
+        "low": 20.2,
+        "high": 48.1,
+        "method": "gradient_boosting",
+        "p_above_standard": 0.24,
+        "p_above": [
+          {
+            "threshold": 25.0,
+            "p": 0.7
+          },
+          {
+            "threshold": 37.5,
+            "p": 0.24
+          }
+        ]
+      }
+    },
+    {
+      "location_id": 225677,
+      "today": {
+        "pm25": 58.7,
+        "low": 51.8,
+        "high": 65.6,
+        "method": "gradient_boosting_change",
+        "p_above_standard": 1.0,
+        "p_above": [
+          {
+            "threshold": 25.0,
+            "p": 1.0
+          },
+          {
+            "threshold": 37.5,
+            "p": 1.0
+          }
+        ]
+      },
+      "tomorrow": {
+        "pm25": 42.1,
+        "low": 31.8,
+        "high": 52.4,
+        "method": "gradient_boosting_change",
+        "p_above_standard": 0.6,
+        "p_above": [
+          {
+            "threshold": 25.0,
+            "p": 0.98
+          },
+          {
+            "threshold": 37.5,
+            "p": 0.6
+          }
+        ]
+      },
+      "day2": {
+        "pm25": 41.3,
+        "low": 29.9,
+        "high": 52.7,
+        "method": "gradient_boosting",
+        "p_above_standard": 0.52,
+        "p_above": [
+          {
+            "threshold": 25.0,
+            "p": 0.96
+          },
+          {
+            "threshold": 37.5,
+            "p": 0.52
+          }
+        ]
+      },
+      "day3": {
+        "pm25": 34.6,
+        "low": 23.7,
+        "high": 45.5,
+        "method": "gradient_boosting_change",
+        "p_above_standard": 0.3,
+        "p_above": [
+          {
+            "threshold": 25.0,
+            "p": 0.78
+          },
+          {
+            "threshold": 37.5,
+            "p": 0.3
+          }
+        ]
+      },
+      "day4": {
+        "pm25": 36.4,
+        "low": 21.5,
+        "high": 51.2,
+        "method": "gradient_boosting",
+        "p_above_standard": 0.32,
+        "p_above": [
+          {
+            "threshold": 25.0,
+            "p": 0.76
+          },
+          {
+            "threshold": 37.5,
+            "p": 0.32
+          }
+        ]
+      },
+      "day5": {
+        "pm25": 31.4,
+        "low": 19.3,
+        "high": 43.5,
+        "method": "gradient_boosting",
+        "p_above_standard": 0.18,
+        "p_above": [
+          {
+            "threshold": 25.0,
+            "p": 0.58
+          },
+          {
+            "threshold": 37.5,
+            "p": 0.18
+          }
+        ]
+      },
+      "day6": {
+        "pm25": 36.6,
+        "low": 22.6,
+        "high": 50.5,
+        "method": "gradient_boosting",
+        "p_above_standard": 0.3,
+        "p_above": [
+          {
+            "threshold": 25.0,
+            "p": 0.8
+          },
+          {
+            "threshold": 37.5,
+            "p": 0.3
+          }
+        ]
+      }
+    },
+    {
+      "location_id": 225671,
+      "today": {
+        "pm25": 60.3,
+        "low": 53.4,
+        "high": 67.2,
+        "method": "gradient_boosting_change",
+        "p_above_standard": 1.0,
+        "p_above": [
+          {
+            "threshold": 25.0,
+            "p": 1.0
+          },
+          {
+            "threshold": 37.5,
+            "p": 1.0
+          }
+        ],
+        "pm10": {
+          "pm10": 88.7,
+          "low": 78.8,
+          "high": 98.6,
+          "method": "gradient_boosting_change",
+          "p_above_standard": null,
+          "p_above": [
+            {
+              "threshold": 80.0,
+              "p": 0.82
+            }
+          ]
+        }
+      },
+      "tomorrow": {
+        "pm25": 43.6,
+        "low": 33.3,
+        "high": 53.9,
+        "method": "gradient_boosting_change",
+        "p_above_standard": 0.66,
+        "p_above": [
+          {
+            "threshold": 25.0,
+            "p": 0.98
+          },
+          {
+            "threshold": 37.5,
+            "p": 0.66
+          }
+        ],
+        "pm10": {
+          "pm10": 61.8,
+          "low": 47.1,
+          "high": 76.5,
+          "method": "gradient_boosting",
+          "p_above_standard": null,
+          "p_above": [
+            {
+              "threshold": 80.0,
+              "p": 0.04
+            }
+          ]
+        }
+      },
+      "day2": {
+        "pm25": 37.9,
+        "low": 26.5,
+        "high": 49.3,
+        "method": "gradient_boosting",
+        "p_above_standard": 0.38,
+        "p_above": [
+          {
+            "threshold": 25.0,
+            "p": 0.88
+          },
+          {
+            "threshold": 37.5,
+            "p": 0.38
+          }
+        ],
+        "pm10": {
+          "pm10": 57.3,
+          "low": 40.5,
+          "high": 74.0,
+          "method": "gradient_boosting",
+          "p_above_standard": null,
+          "p_above": [
+            {
+              "threshold": 80.0,
+              "p": 0.02
+            }
+          ]
+        }
+      },
+      "day3": {
+        "pm25": 36.0,
+        "low": 25.1,
+        "high": 46.9,
+        "method": "gradient_boosting_change",
+        "p_above_standard": 0.34,
+        "p_above": [
+          {
+            "threshold": 25.0,
+            "p": 0.82
+          },
+          {
+            "threshold": 37.5,
+            "p": 0.34
+          }
+        ],
+        "pm10": {
+          "pm10": 64.6,
+          "low": 49.3,
+          "high": 79.9,
+          "method": "gradient_boosting_change",
+          "p_above_standard": null,
+          "p_above": [
+            {
+              "threshold": 80.0,
+              "p": 0.1
+            }
+          ]
+        }
+      },
+      "day4": {
+        "pm25": 33.3,
+        "low": 18.4,
+        "high": 48.1,
+        "method": "gradient_boosting",
+        "p_above_standard": 0.24,
+        "p_above": [
+          {
+            "threshold": 25.0,
+            "p": 0.66
+          },
+          {
+            "threshold": 37.5,
+            "p": 0.24
+          }
+        ],
+        "pm10": {
+          "pm10": 57.0,
+          "low": 39.8,
+          "high": 74.3,
+          "method": "gradient_boosting",
+          "p_above_standard": null,
+          "p_above": [
+            {
+              "threshold": 80.0,
+              "p": 0.02
+            }
+          ]
+        }
+      },
+      "day5": {
+        "pm25": 27.5,
+        "low": 18.9,
+        "high": 36.1,
+        "method": "gradient_boosting",
+        "p_above_standard": 0.08,
+        "p_above": [
+          {
+            "threshold": 25.0,
+            "p": 0.5
+          },
+          {
+            "threshold": 37.5,
+            "p": 0.08
+          }
+        ],
+        "pm10": {
+          "pm10": 56.8,
+          "low": 38.1,
+          "high": 75.5,
+          "method": "gradient_boosting",
+          "p_above_standard": null,
+          "p_above": [
+            {
+              "threshold": 80.0,
+              "p": 0.04
+            }
+          ]
+        }
+      },
+      "day6": {
+        "pm25": 32.5,
+        "low": 18.6,
+        "high": 46.5,
+        "method": "gradient_boosting",
+        "p_above_standard": 0.2,
+        "p_above": [
+          {
+            "threshold": 25.0,
+            "p": 0.62
+          },
+          {
+            "threshold": 37.5,
+            "p": 0.2
+          }
+        ],
+        "pm10": {
+          "pm10": 59.9,
+          "low": 42.6,
+          "high": 77.2,
+          "method": "gradient_boosting",
+          "p_above_standard": null,
+          "p_above": [
+            {
+              "threshold": 80.0,
+              "p": 0.06
+            }
+          ]
+        }
+      }
+    },
+    {
+      "location_id": 225651,
+      "today": {
+        "pm25": 53.6,
+        "low": 46.7,
+        "high": 60.5,
+        "method": "gradient_boosting_change",
+        "p_above_standard": 1.0,
+        "p_above": [
+          {
+            "threshold": 25.0,
+            "p": 1.0
+          },
+          {
+            "threshold": 37.5,
+            "p": 1.0
+          }
+        ]
+      },
+      "tomorrow": {
+        "pm25": 38.3,
+        "low": 28.0,
+        "high": 48.6,
+        "method": "gradient_boosting_change",
+        "p_above_standard": 0.42,
+        "p_above": [
+          {
+            "threshold": 25.0,
+            "p": 0.9
+          },
+          {
+            "threshold": 37.5,
+            "p": 0.42
+          }
+        ]
+      },
+      "day2": {
+        "pm25": 32.2,
+        "low": 20.7,
+        "high": 43.6,
+        "method": "gradient_boosting",
+        "p_above_standard": 0.18,
+        "p_above": [
+          {
+            "threshold": 25.0,
+            "p": 0.66
+          },
+          {
+            "threshold": 37.5,
+            "p": 0.18
+          }
+        ]
+      },
+      "day3": {
+        "pm25": 33.0,
+        "low": 22.1,
+        "high": 43.9,
+        "method": "gradient_boosting_change",
+        "p_above_standard": 0.26,
+        "p_above": [
+          {
+            "threshold": 25.0,
+            "p": 0.74
+          },
+          {
+            "threshold": 37.5,
+            "p": 0.26
+          }
+        ]
+      },
+      "day4": {
+        "pm25": 29.2,
+        "low": 14.3,
+        "high": 44.0,
+        "method": "gradient_boosting",
+        "p_above_standard": 0.14,
+        "p_above": [
+          {
+            "threshold": 25.0,
+            "p": 0.48
+          },
+          {
+            "threshold": 37.5,
+            "p": 0.14
+          }
+        ]
+      },
+      "day5": {
+        "pm25": 23.3,
+        "low": 14.8,
+        "high": 31.9,
+        "method": "gradient_boosting",
+        "p_above_standard": 0.06,
+        "p_above": [
+          {
+            "threshold": 25.0,
+            "p": 0.28
+          },
+          {
+            "threshold": 37.5,
+            "p": 0.06
+          }
+        ]
+      },
+      "day6": {
+        "pm25": 27.9,
+        "low": 17.7,
+        "high": 38.0,
+        "method": "gradient_boosting",
+        "p_above_standard": 0.1,
+        "p_above": [
+          {
+            "threshold": 25.0,
+            "p": 0.52
+          },
+          {
+            "threshold": 37.5,
+            "p": 0.1
+          }
+        ]
+      }
+    },
+    {
+      "location_id": 225604,
+      "today": {
+        "pm25": 64.7,
+        "low": 57.8,
+        "high": 71.6,
+        "method": "gradient_boosting_change",
+        "p_above_standard": 1.0,
+        "p_above": [
+          {
+            "threshold": 25.0,
+            "p": 1.0
+          },
+          {
+            "threshold": 37.5,
+            "p": 1.0
+          }
+        ]
+      },
+      "tomorrow": {
+        "pm25": 48.1,
+        "low": 37.9,
+        "high": 58.4,
+        "method": "gradient_boosting_change",
+        "p_above_standard": 0.82,
+        "p_above": [
+          {
+            "threshold": 25.0,
+            "p": 1.0
+          },
+          {
+            "threshold": 37.5,
+            "p": 0.82
+          }
+        ]
+      },
+      "day2": {
+        "pm25": 41.6,
+        "low": 30.2,
+        "high": 53.1,
+        "method": "gradient_boosting",
+        "p_above_standard": 0.54,
+        "p_above": [
+          {
+            "threshold": 25.0,
+            "p": 0.96
+          },
+          {
+            "threshold": 37.5,
+            "p": 0.54
+          }
+        ]
+      },
+      "day3": {
+        "pm25": 41.6,
+        "low": 30.7,
+        "high": 52.5,
+        "method": "gradient_boosting_change",
+        "p_above_standard": 0.56,
+        "p_above": [
+          {
+            "threshold": 25.0,
+            "p": 0.96
+          },
+          {
+            "threshold": 37.5,
+            "p": 0.56
+          }
+        ]
+      },
+      "day4": {
+        "pm25": 36.9,
+        "low": 22.1,
+        "high": 51.8,
+        "method": "gradient_boosting",
+        "p_above_standard": 0.34,
+        "p_above": [
+          {
+            "threshold": 25.0,
+            "p": 0.78
+          },
+          {
+            "threshold": 37.5,
+            "p": 0.34
+          }
+        ]
+      },
+      "day5": {
+        "pm25": 31.8,
+        "low": 19.7,
+        "high": 43.9,
+        "method": "gradient_boosting",
+        "p_above_standard": 0.18,
+        "p_above": [
+          {
+            "threshold": 25.0,
+            "p": 0.6
+          },
+          {
+            "threshold": 37.5,
+            "p": 0.18
+          }
+        ]
+      },
+      "day6": {
+        "pm25": 37.5,
+        "low": 23.6,
+        "high": 51.4,
+        "method": "gradient_boosting",
+        "p_above_standard": 0.32,
+        "p_above": [
+          {
+            "threshold": 25.0,
+            "p": 0.82
+          },
+          {
+            "threshold": 37.5,
+            "p": 0.32
+          }
+        ]
+      }
+    },
+    {
+      "location_id": 225678,
+      "today": {
+        "pm25": 46.7,
+        "low": 39.8,
+        "high": 53.6,
+        "method": "gradient_boosting_change",
+        "p_above_standard": 0.92,
+        "p_above": [
+          {
+            "threshold": 25.0,
+            "p": 1.0
+          },
+          {
+            "threshold": 37.5,
+            "p": 0.92
+          }
+        ],
+        "pm10": {
+          "pm10": 76.8,
+          "low": 66.9,
+          "high": 86.7,
+          "method": "gradient_boosting_change",
+          "p_above_standard": null,
+          "p_above": [
+            {
+              "threshold": 80.0,
+              "p": 0.26
+            }
+          ]
+        }
+      },
+      "tomorrow": {
+        "pm25": 34.2,
+        "low": 23.9,
+        "high": 44.4,
+        "method": "gradient_boosting_change",
+        "p_above_standard": 0.28,
+        "p_above": [
+          {
+            "threshold": 25.0,
+            "p": 0.78
+          },
+          {
+            "threshold": 37.5,
+            "p": 0.28
+          }
+        ],
+        "pm10": {
+          "pm10": 57.8,
+          "low": 43.1,
+          "high": 72.5,
+          "method": "gradient_boosting",
+          "p_above_standard": null,
+          "p_above": [
+            {
+              "threshold": 80.0,
+              "p": 0.02
+            }
+          ]
+        }
+      },
+      "day2": {
+        "pm25": 32.1,
+        "low": 20.7,
+        "high": 43.6,
+        "method": "gradient_boosting",
+        "p_above_standard": 0.18,
+        "p_above": [
+          {
+            "threshold": 25.0,
+            "p": 0.66
+          },
+          {
+            "threshold": 37.5,
+            "p": 0.18
+          }
+        ],
+        "pm10": {
+          "pm10": 56.0,
+          "low": 39.3,
+          "high": 72.7,
+          "method": "gradient_boosting",
+          "p_above_standard": null,
+          "p_above": [
+            {
+              "threshold": 80.0,
+              "p": 0.02
+            }
+          ]
+        }
+      },
+      "day3": {
+        "pm25": 31.1,
+        "low": 20.2,
+        "high": 42.0,
+        "method": "gradient_boosting_change",
+        "p_above_standard": 0.2,
+        "p_above": [
+          {
+            "threshold": 25.0,
+            "p": 0.64
+          },
+          {
+            "threshold": 37.5,
+            "p": 0.2
+          }
+        ],
+        "pm10": {
+          "pm10": 59.7,
+          "low": 44.4,
+          "high": 75.0,
+          "method": "gradient_boosting_change",
+          "p_above_standard": null,
+          "p_above": [
+            {
+              "threshold": 80.0,
+              "p": 0.04
+            }
+          ]
+        }
+      },
+      "day4": {
+        "pm25": 29.6,
+        "low": 14.8,
+        "high": 44.5,
+        "method": "gradient_boosting",
+        "p_above_standard": 0.16,
+        "p_above": [
+          {
+            "threshold": 25.0,
+            "p": 0.5
+          },
+          {
+            "threshold": 37.5,
+            "p": 0.16
+          }
+        ],
+        "pm10": {
+          "pm10": 53.0,
+          "low": 35.7,
+          "high": 70.2,
+          "method": "gradient_boosting",
+          "p_above_standard": null,
+          "p_above": [
+            {
+              "threshold": 80.0,
+              "p": 0.02
+            }
+          ]
+        }
+      },
+      "day5": {
+        "pm25": 23.0,
+        "low": 14.5,
+        "high": 31.6,
+        "method": "gradient_boosting",
+        "p_above_standard": 0.06,
+        "p_above": [
+          {
+            "threshold": 25.0,
+            "p": 0.28
+          },
+          {
+            "threshold": 37.5,
+            "p": 0.06
+          }
+        ],
+        "pm10": {
+          "pm10": 53.4,
+          "low": 34.7,
+          "high": 72.1,
+          "method": "gradient_boosting",
+          "p_above_standard": null,
+          "p_above": [
+            {
+              "threshold": 80.0,
+              "p": 0.02
+            }
+          ]
+        }
+      },
+      "day6": {
+        "pm25": 27.4,
+        "low": 17.3,
+        "high": 37.5,
+        "method": "gradient_boosting",
+        "p_above_standard": 0.1,
+        "p_above": [
+          {
+            "threshold": 25.0,
+            "p": 0.5
+          },
+          {
+            "threshold": 37.5,
+            "p": 0.1
+          }
+        ],
+        "pm10": {
+          "pm10": 57.5,
+          "low": 40.2,
+          "high": 74.8,
+          "method": "gradient_boosting",
+          "p_above_standard": null,
+          "p_above": [
+            {
+              "threshold": 80.0,
+              "p": 0.04
+            }
+          ]
+        }
+      }
+    },
+    {
+      "location_id": 225621,
+      "today": {
+        "pm25": 57.4,
+        "low": 50.5,
+        "high": 64.3,
+        "method": "gradient_boosting_change",
+        "p_above_standard": 1.0,
+        "p_above": [
+          {
+            "threshold": 25.0,
+            "p": 1.0
+          },
+          {
+            "threshold": 37.5,
+            "p": 1.0
+          }
+        ],
+        "pm10": {
+          "pm10": 82.2,
+          "low": 72.3,
+          "high": 92.0,
+          "method": "gradient_boosting_change",
+          "p_above_standard": null,
+          "p_above": [
+            {
+              "threshold": 80.0,
+              "p": 0.5
+            }
+          ]
+        }
+      },
+      "tomorrow": {
+        "pm25": 43.3,
+        "low": 33.1,
+        "high": 53.6,
+        "method": "gradient_boosting_change",
+        "p_above_standard": 0.64,
+        "p_above": [
+          {
+            "threshold": 25.0,
+            "p": 0.98
+          },
+          {
+            "threshold": 37.5,
+            "p": 0.64
+          }
+        ],
+        "pm10": {
+          "pm10": 58.9,
+          "low": 44.2,
+          "high": 73.6,
+          "method": "gradient_boosting",
+          "p_above_standard": null,
+          "p_above": [
+            {
+              "threshold": 80.0,
+              "p": 0.02
+            }
+          ]
+        }
+      },
+      "day2": {
+        "pm25": 40.5,
+        "low": 29.1,
+        "high": 51.9,
+        "method": "gradient_boosting",
+        "p_above_standard": 0.48,
+        "p_above": [
+          {
+            "threshold": 25.0,
+            "p": 0.94
+          },
+          {
+            "threshold": 37.5,
+            "p": 0.48
+          }
+        ],
+        "pm10": {
+          "pm10": 57.5,
+          "low": 40.8,
+          "high": 74.3,
+          "method": "gradient_boosting",
+          "p_above_standard": null,
+          "p_above": [
+            {
+              "threshold": 80.0,
+              "p": 0.02
+            }
+          ]
+        }
+      },
+      "day3": {
+        "pm25": 38.2,
+        "low": 27.3,
+        "high": 49.1,
+        "method": "gradient_boosting_change",
+        "p_above_standard": 0.42,
+        "p_above": [
+          {
+            "threshold": 25.0,
+            "p": 0.88
+          },
+          {
+            "threshold": 37.5,
+            "p": 0.42
+          }
+        ],
+        "pm10": {
+          "pm10": 65.5,
+          "low": 50.2,
+          "high": 80.8,
+          "method": "gradient_boosting_change",
+          "p_above_standard": null,
+          "p_above": [
+            {
+              "threshold": 80.0,
+              "p": 0.1
+            }
+          ]
+        }
+      },
+      "day4": {
+        "pm25": 34.9,
+        "low": 20.0,
+        "high": 49.7,
+        "method": "gradient_boosting",
+        "p_above_standard": 0.28,
+        "p_above": [
+          {
+            "threshold": 25.0,
+            "p": 0.72
+          },
+          {
+            "threshold": 37.5,
+            "p": 0.28
+          }
+        ],
+        "pm10": {
+          "pm10": 58.0,
+          "low": 40.8,
+          "high": 75.3,
+          "method": "gradient_boosting",
+          "p_above_standard": null,
+          "p_above": [
+            {
+              "threshold": 80.0,
+              "p": 0.04
+            }
+          ]
+        }
+      },
+      "day5": {
+        "pm25": 29.1,
+        "low": 20.5,
+        "high": 37.6,
+        "method": "gradient_boosting",
+        "p_above_standard": 0.12,
+        "p_above": [
+          {
+            "threshold": 25.0,
+            "p": 0.6
+          },
+          {
+            "threshold": 37.5,
+            "p": 0.12
+          }
+        ],
+        "pm10": {
+          "pm10": 57.5,
+          "low": 38.8,
+          "high": 76.2,
+          "method": "gradient_boosting",
+          "p_above_standard": null,
+          "p_above": [
+            {
+              "threshold": 80.0,
+              "p": 0.04
+            }
+          ]
+        }
+      },
+      "day6": {
+        "pm25": 34.2,
+        "low": 20.2,
+        "high": 48.1,
+        "method": "gradient_boosting",
+        "p_above_standard": 0.24,
+        "p_above": [
+          {
+            "threshold": 25.0,
+            "p": 0.7
+          },
+          {
+            "threshold": 37.5,
+            "p": 0.24
+          }
+        ],
+        "pm10": {
+          "pm10": 63.0,
+          "low": 45.7,
+          "high": 80.3,
+          "method": "gradient_boosting",
+          "p_above_standard": null,
+          "p_above": [
+            {
+              "threshold": 80.0,
+              "p": 0.08
+            }
+          ]
+        }
+      }
+    },
+    {
+      "location_id": 225595,
+      "today": {
+        "pm25": 60.7,
+        "low": 53.8,
+        "high": 67.6,
+        "method": "gradient_boosting_change",
+        "p_above_standard": 1.0,
+        "p_above": [
+          {
+            "threshold": 25.0,
+            "p": 1.0
+          },
+          {
+            "threshold": 37.5,
+            "p": 1.0
+          }
+        ]
+      },
+      "tomorrow": {
+        "pm25": 44.4,
+        "low": 34.1,
+        "high": 54.7,
+        "method": "gradient_boosting_change",
+        "p_above_standard": 0.7,
+        "p_above": [
+          {
+            "threshold": 25.0,
+            "p": 1.0
+          },
+          {
+            "threshold": 37.5,
+            "p": 0.7
+          }
+        ]
+      },
+      "day2": {
+        "pm25": 41.3,
+        "low": 29.8,
+        "high": 52.7,
+        "method": "gradient_boosting",
+        "p_above_standard": 0.52,
+        "p_above": [
+          {
+            "threshold": 25.0,
+            "p": 0.96
+          },
+          {
+            "threshold": 37.5,
+            "p": 0.52
+          }
+        ]
+      },
+      "day3": {
+        "pm25": 36.1,
+        "low": 25.2,
+        "high": 47.0,
+        "method": "gradient_boosting_change",
+        "p_above_standard": 0.34,
+        "p_above": [
+          {
+            "threshold": 25.0,
+            "p": 0.82
+          },
+          {
+            "threshold": 37.5,
+            "p": 0.34
+          }
+        ]
+      },
+      "day4": {
+        "pm25": 36.5,
+        "low": 21.6,
+        "high": 51.3,
+        "method": "gradient_boosting",
+        "p_above_standard": 0.32,
+        "p_above": [
+          {
+            "threshold": 25.0,
+            "p": 0.76
+          },
+          {
+            "threshold": 37.5,
+            "p": 0.32
+          }
+        ]
+      },
+      "day5": {
+        "pm25": 30.9,
+        "low": 18.8,
+        "high": 43.1,
+        "method": "gradient_boosting",
+        "p_above_standard": 0.16,
+        "p_above": [
+          {
+            "threshold": 25.0,
+            "p": 0.56
+          },
+          {
+            "threshold": 37.5,
+            "p": 0.16
+          }
+        ]
+      },
+      "day6": {
+        "pm25": 35.4,
+        "low": 21.4,
+        "high": 49.3,
+        "method": "gradient_boosting",
+        "p_above_standard": 0.26,
+        "p_above": [
+          {
+            "threshold": 25.0,
+            "p": 0.76
+          },
+          {
+            "threshold": 37.5,
+            "p": 0.26
+          }
+        ]
+      }
+    },
+    {
+      "location_id": 225622,
+      "today": {
+        "pm25": 43.8,
+        "low": 36.9,
+        "high": 50.7,
+        "method": "gradient_boosting_change",
+        "p_above_standard": 0.8,
+        "p_above": [
+          {
+            "threshold": 25.0,
+            "p": 1.0
+          },
+          {
+            "threshold": 37.5,
+            "p": 0.8
+          }
+        ],
+        "pm10": {
+          "pm10": 80.7,
+          "low": 70.8,
+          "high": 90.6,
+          "method": "gradient_boosting_change",
+          "p_above_standard": null,
+          "p_above": [
+            {
+              "threshold": 80.0,
+              "p": 0.44
+            }
+          ]
+        }
+      },
+      "tomorrow": {
+        "pm25": 31.7,
+        "low": 21.4,
+        "high": 42.0,
+        "method": "gradient_boosting_change",
+        "p_above_standard": 0.22,
+        "p_above": [
+          {
+            "threshold": 25.0,
+            "p": 0.68
+          },
+          {
+            "threshold": 37.5,
+            "p": 0.22
+          }
+        ],
+        "pm10": {
+          "pm10": 58.6,
+          "low": 43.9,
+          "high": 73.3,
+          "method": "gradient_boosting",
+          "p_above_standard": null,
+          "p_above": [
+            {
+              "threshold": 80.0,
+              "p": 0.02
+            }
+          ]
+        }
+      },
+      "day2": {
+        "pm25": 31.5,
+        "low": 20.1,
+        "high": 42.9,
+        "method": "gradient_boosting",
+        "p_above_standard": 0.18,
+        "p_above": [
+          {
+            "threshold": 25.0,
+            "p": 0.64
+          },
+          {
+            "threshold": 37.5,
+            "p": 0.18
+          }
+        ],
+        "pm10": {
+          "pm10": 58.1,
+          "low": 41.3,
+          "high": 74.8,
+          "method": "gradient_boosting",
+          "p_above_standard": null,
+          "p_above": [
+            {
+              "threshold": 80.0,
+              "p": 0.02
+            }
+          ]
+        }
+      },
+      "day3": {
+        "pm25": 27.6,
+        "low": 19.7,
+        "high": 35.6,
+        "method": "gradient_boosting_change",
+        "p_above_standard": 0.08,
+        "p_above": [
+          {
+            "threshold": 25.0,
+            "p": 0.6
+          },
+          {
+            "threshold": 37.5,
+            "p": 0.08
+          }
+        ],
+        "pm10": {
+          "pm10": 63.8,
+          "low": 48.5,
+          "high": 79.1,
+          "method": "gradient_boosting_change",
+          "p_above_standard": null,
+          "p_above": [
+            {
+              "threshold": 80.0,
+              "p": 0.08
+            }
+          ]
+        }
+      },
+      "day4": {
+        "pm25": 28.6,
+        "low": 19.3,
+        "high": 37.9,
+        "method": "gradient_boosting",
+        "p_above_standard": 0.12,
+        "p_above": [
+          {
+            "threshold": 25.0,
+            "p": 0.62
+          },
+          {
+            "threshold": 37.5,
+            "p": 0.12
+          }
+        ],
+        "pm10": {
+          "pm10": 57.8,
+          "low": 40.5,
+          "high": 75.0,
+          "method": "gradient_boosting",
+          "p_above_standard": null,
+          "p_above": [
+            {
+              "threshold": 80.0,
+              "p": 0.02
+            }
+          ]
+        }
+      },
+      "day5": {
+        "pm25": 22.7,
+        "low": 14.1,
+        "high": 31.3,
+        "method": "gradient_boosting",
+        "p_above_standard": 0.04,
+        "p_above": [
+          {
+            "threshold": 25.0,
+            "p": 0.26
+          },
+          {
+            "threshold": 37.5,
+            "p": 0.04
+          }
+        ],
+        "pm10": {
+          "pm10": 57.1,
+          "low": 38.4,
+          "high": 75.8,
+          "method": "gradient_boosting",
+          "p_above_standard": null,
+          "p_above": [
+            {
+              "threshold": 80.0,
+              "p": 0.04
+            }
+          ]
+        }
+      },
+      "day6": {
+        "pm25": 25.8,
+        "low": 15.7,
+        "high": 36.0,
+        "method": "gradient_boosting",
+        "p_above_standard": 0.08,
+        "p_above": [
+          {
+            "threshold": 25.0,
+            "p": 0.4
+          },
+          {
+            "threshold": 37.5,
+            "p": 0.08
+          }
+        ],
+        "pm10": {
+          "pm10": 62.8,
+          "low": 45.5,
+          "high": 80.1,
+          "method": "gradient_boosting",
+          "p_above_standard": null,
+          "p_above": [
+            {
+              "threshold": 80.0,
+              "p": 0.08
+            }
+          ]
+        }
+      }
+    },
+    {
+      "location_id": 225679,
+      "today": {
+        "pm25": 43.0,
+        "low": 36.1,
+        "high": 49.9,
+        "method": "gradient_boosting_change",
+        "p_above_standard": 0.78,
+        "p_above": [
+          {
+            "threshold": 25.0,
+            "p": 1.0
+          },
+          {
+            "threshold": 37.5,
+            "p": 0.78
+          }
+        ],
+        "pm10": {
+          "pm10": 83.2,
+          "low": 73.3,
+          "high": 93.1,
+          "method": "gradient_boosting_change",
+          "p_above_standard": null,
+          "p_above": [
+            {
+              "threshold": 80.0,
+              "p": 0.56
+            }
+          ]
+        }
+      },
+      "tomorrow": {
+        "pm25": 32.1,
+        "low": 21.8,
+        "high": 42.3,
+        "method": "gradient_boosting_change",
+        "p_above_standard": 0.22,
+        "p_above": [
+          {
+            "threshold": 25.0,
+            "p": 0.7
+          },
+          {
+            "threshold": 37.5,
+            "p": 0.22
+          }
+        ],
+        "pm10": {
+          "pm10": 62.2,
+          "low": 47.5,
+          "high": 76.9,
+          "method": "gradient_boosting",
+          "p_above_standard": null,
+          "p_above": [
+            {
+              "threshold": 80.0,
+              "p": 0.04
+            }
+          ]
+        }
+      },
+      "day2": {
+        "pm25": 30.8,
+        "low": 19.4,
+        "high": 42.3,
+        "method": "gradient_boosting",
+        "p_above_standard": 0.16,
+        "p_above": [
+          {
+            "threshold": 25.0,
+            "p": 0.6
+          },
+          {
+            "threshold": 37.5,
+            "p": 0.16
+          }
+        ],
+        "pm10": {
+          "pm10": 60.2,
+          "low": 43.5,
+          "high": 76.9,
+          "method": "gradient_boosting",
+          "p_above_standard": null,
+          "p_above": [
+            {
+              "threshold": 80.0,
+              "p": 0.04
+            }
+          ]
+        }
+      },
+      "day3": {
+        "pm25": 29.4,
+        "low": 18.5,
+        "high": 40.3,
+        "method": "gradient_boosting_change",
+        "p_above_standard": 0.18,
+        "p_above": [
+          {
+            "threshold": 25.0,
+            "p": 0.58
+          },
+          {
+            "threshold": 37.5,
+            "p": 0.18
+          }
+        ],
+        "pm10": {
+          "pm10": 66.8,
+          "low": 51.5,
+          "high": 82.2,
+          "method": "gradient_boosting_change",
+          "p_above_standard": null,
+          "p_above": [
+            {
+              "threshold": 80.0,
+              "p": 0.12
+            }
+          ]
+        }
+      },
+      "day4": {
+        "pm25": 28.5,
+        "low": 19.2,
+        "high": 37.8,
+        "method": "gradient_boosting",
+        "p_above_standard": 0.12,
+        "p_above": [
+          {
+            "threshold": 25.0,
+            "p": 0.62
+          },
+          {
+            "threshold": 37.5,
+            "p": 0.12
+          }
+        ],
+        "pm10": {
+          "pm10": 58.3,
+          "low": 41.0,
+          "high": 75.5,
+          "method": "gradient_boosting",
+          "p_above_standard": null,
+          "p_above": [
+            {
+              "threshold": 80.0,
+              "p": 0.04
+            }
+          ]
+        }
+      },
+      "day5": {
+        "pm25": 22.5,
+        "low": 13.9,
+        "high": 31.0,
+        "method": "gradient_boosting",
+        "p_above_standard": 0.04,
+        "p_above": [
+          {
+            "threshold": 25.0,
+            "p": 0.26
+          },
+          {
+            "threshold": 37.5,
+            "p": 0.04
+          }
+        ],
+        "pm10": {
+          "pm10": 58.0,
+          "low": 39.3,
+          "high": 76.6,
+          "method": "gradient_boosting",
+          "p_above_standard": null,
+          "p_above": [
+            {
+              "threshold": 80.0,
+              "p": 0.04
+            }
+          ]
+        }
+      },
+      "day6": {
+        "pm25": 25.8,
+        "low": 15.7,
+        "high": 36.0,
+        "method": "gradient_boosting",
+        "p_above_standard": 0.08,
+        "p_above": [
+          {
+            "threshold": 25.0,
+            "p": 0.4
+          },
+          {
+            "threshold": 37.5,
+            "p": 0.08
+          }
+        ],
+        "pm10": {
+          "pm10": 63.7,
+          "low": 46.4,
+          "high": 81.0,
+          "method": "gradient_boosting",
+          "p_above_standard": null,
+          "p_above": [
+            {
+              "threshold": 80.0,
+              "p": 0.08
+            }
+          ]
+        }
+      }
+    }
+  ]
+}
